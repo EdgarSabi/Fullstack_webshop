@@ -1,21 +1,17 @@
-import {inject, Injectable, signal} from '@angular/core';
-import {Login} from '../models/login';
-import {HttpClient} from '@angular/common/http';
-import {Token} from '../models/token';
-import {tap} from 'rxjs';
-import {environment} from '../../environments/environment';
-
-
-
+import { inject, Injectable, signal } from "@angular/core";
+import { Login } from "../models/login";
+import { HttpClient } from "@angular/common/http";
+import { Token } from "../models/token";
+import { tap } from "rxjs";
+import { environment } from "../../environments/environment";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class LoginService {
-  private httpClient=  inject(HttpClient);
+  private httpClient = inject(HttpClient);
   private loggedIn: boolean = false;
   private token: string | null = null;
-
 
   public isLoggedIn() {
     return this.loggedIn;
@@ -32,34 +28,48 @@ export class LoginService {
 
   constructor() {
     this.loadTokenFromLocalStorage();
-    if(this.token!=null){
-      this.loggedIn=true;
+    if (this.token != null) {
+      this.loggedIn = true;
     }
   }
 
   private loadTokenFromLocalStorage() {
-    this.token = localStorage.getItem('authToken');
+    this.token = localStorage.getItem("authToken");
   }
 
   public login(login: Login) {
-    const subscription = this.httpClient.post<Token>(
-      `${environment.apiUrl}/auth/login`, login
-    ).pipe(
-      tap(Token => {
-        if (Token.token) {
-          this.loggedIn = true;
-          this.saveTokenInLocalStorage(Token.token);
-          this.token=Token.token;
-        }
-      })
-    )
+    const subscription = this.httpClient
+      .post<Token>(`${environment.apiUrl}/auth/login`, login)
+      .pipe(
+        tap((Token) => {
+          if (Token.token) {
+            this.loggedIn = true;
+            this.saveTokenInLocalStorage(Token.token);
+            this.token = Token.token;
+          }
+        })
+      );
 
     return subscription;
   }
+
+  public getLoggedInEmail(): string | null {
+    const token = this.getAuthToken();
+    if (!token) return null;
+
+    try {
+      const payload = JSON.parse(atob(token.split(".")[1]));
+      return payload.email || null;
+    } catch (e) {
+      console.error("Invalid token", e);
+      return null;
+    }
+  }
+
   private saveTokenInLocalStorage(token: string) {
-    localStorage.setItem('authToken', token);
+    localStorage.setItem("authToken", token);
   }
   private removeTokenFromLocalStorage() {
-    localStorage.removeItem('authToken');
+    localStorage.removeItem("authToken");
   }
 }

@@ -1,0 +1,92 @@
+<div class="giftcards-container">
+  <div class="giftcards-header">
+    <h2>My Giftcards</h2>
+    <div class="tab-buttons">
+      <button
+        [class.active]="activeTab === 'purchased'"
+        (click)="switchTab('purchased')"
+      >
+        <i class="fas fa-gift"></i>
+        Purchased Giftcards
+      </button>
+      <button [class.active]="activeTab === 'used'" (click)="switchTab('used')">
+        <i class="fas fa-history"></i>
+        Used Giftcards
+      </button>
+    </div>
+  </div>
+
+  <div class="loading-spinner" *ngIf="isLoading">
+    <i class="fas fa-spinner fa-spin"></i>
+    Loading...
+  </div>
+
+  <div class="error-message" *ngIf="error">
+    <i class="fas fa-exclamation-circle"></i>
+    {{ error }}
+  </div>
+
+  <div class="giftcards-grid" *ngIf="!isLoading && !error">
+    <ng-container *ngIf="activeTab === 'purchased'">
+      <div class="no-cards" *ngIf="purchasedGiftcards.length === 0">
+        <i class="fas fa-box-open"></i>
+        <p>You haven't purchased any giftcards yet.</p>
+      </div>
+      <div class="giftcard-card" *ngFor="let card of purchasedGiftcards">
+        <div class="card-header">
+          <i class="fas fa-gift"></i>
+          <span class="code">{{ card.code }}</span>
+          <span class="status" [class.active]="card.active">
+            {{ card.active ? "Active" : "Inactive" }}
+          </span>
+        </div>
+        <div class="card-body">
+          <div class="amount-info">
+            <div class="original">
+              <span>Original Amount:</span>
+              <span class="value">€{{ card.originalAmount }}</span>
+            </div>
+            <div class="current">
+              <span>Current Balance:</span>
+              <span class="value">€{{ card.currentBalance }}</span>
+            </div>
+          </div>
+          <div class="expiry">
+            Expires: {{ formatExpiryDate(card.expiryDate) }}
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="activeTab === 'used'">
+      <div class="no-cards" *ngIf="usedGiftcards.length === 0">
+        <i class="fas fa-history"></i>
+        <p>You haven't used any giftcards yet.</p>
+      </div>
+      <div class="giftcard-card used" *ngFor="let card of usedGiftcards">
+        <div class="card-header">
+          <i class="fas fa-gift"></i>
+          <span class="code">{{ card.code }}</span>
+          <span class="status" [class.active]="card.active">
+            {{ card.active ? "Active" : "Inactive" }}
+          </span>
+        </div>
+        <div class="card-body">
+          <div class="amount-info">
+            <div class="original">
+              <span>Original Amount:</span>
+              <span class="value">€{{ card.originalAmount }}</span>
+            </div>
+            <div class="current">
+              <span>Current Balance:</span>
+              <span class="value">€{{ card.currentBalance }}</span>
+            </div>
+          </div>
+          <div class="expiry">
+            Expires: {{ formatExpiryDate(card.expiryDate) }}
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>

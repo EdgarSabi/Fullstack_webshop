@@ -1,0 +1,29 @@
+[
+  {
+    "orderId": 1,
+    "totalPrice": 500.0,
+    "date": "2025-06-02T11:14:18.138Z",
+    "status": "Pending",
+    "orderItems": [
+      {
+        "orderItemId": 123456,
+        "quantity": 1,
+        "subtotal": 500.0,
+        "product": {
+          "id": 99,
+          "name": "Giftcard $500",
+          "manufacturer_code": "GIFT500",
+          "price": 500.0,
+          "description": "Giftcard ter waarde van $500",
+          "brand": "Giftco",
+          "warranty": "N.v.t.",
+          "amount": 0,
+          "productSpecifications": [],
+          "giftcards": [],
+          "giftcard": true,
+          "imageUrls": []
+        }
+      }
+    ]
+  }
+]

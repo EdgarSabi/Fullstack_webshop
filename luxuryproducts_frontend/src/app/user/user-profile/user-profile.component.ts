@@ -1,15 +1,19 @@
-import {Component, DestroyRef, inject, OnInit, signal} from '@angular/core';
-import {CustomUserService} from '../../services/customUser.service.';
-import {ActivatedRoute, Router} from '@angular/router';
-import {OrderService} from '../../services/order.service';
-import {LoginService} from '../../services/login.service';
-
+import { Component, DestroyRef, inject, OnInit, signal } from "@angular/core";
+import { CustomUserService } from "../../services/customUser.service.";
+import { ActivatedRoute, Router } from "@angular/router";
+import { OrderService } from "../../services/order.service";
+import { LoginService } from "../../services/login.service";
+import { GiftcardService } from "../../services/giftcard.service";
+import { Giftcard } from "../../models/giftcard";
+import { FormsModule } from "@angular/forms";
+import { CommonModule } from "@angular/common";
+import { UsedGiftcard } from "../../models/used-giftcard";
 
 @Component({
-  selector: 'app-user-profile',
-  imports: [],
-  templateUrl: './user-profile.component.html',
-  styleUrl: './user-profile.component.scss'
+  selector: "app-user-profile",
+  imports: [FormsModule, CommonModule],
+  templateUrl: "./user-profile.component.html",
+  styleUrl: "./user-profile.component.scss",
 })
 export class UserProfileComponent implements OnInit {
   private customUserService = inject(CustomUserService);
@@ -19,52 +23,69 @@ export class UserProfileComponent implements OnInit {
   private router = inject(Router);
   private destroyRef = inject(DestroyRef);
   private loggedInUser = this.loginService.getAuthToken();
-  error = signal('');
+  error = signal("");
+  private giftcardService = inject(GiftcardService);
+  protected purchasedGiftcards = signal<Giftcard[]>([]);
+  protected usedGiftcards = signal<Giftcard[]>([]);
+  protected activeTab: "purchased" | "used" = "purchased";
+
+  protected switchTab(tab: "purchased" | "used"): void {
+    this.activeTab = tab;
+  }
 
   protected userInfo = this.customUserService.getUserInfo();
-  protected usersOrders = this.orderService.getOrders()
+  protected usersOrders = this.orderService.getOrders();
 
   ngOnInit() {
-    this.route.paramMap.subscribe(params => {
-      const email = params.get('email');
+    this.route.paramMap.subscribe((params) => {
+      const email = params.get("email");
 
       if (email) {
-        const subscription =
-          this.customUserService.loadUserByEmail(email).subscribe({
+        const subscription = this.customUserService
+          .loadUserByEmail(email)
+          .subscribe({
             error: (error: Error) => {
-
               this.error.set(error.message);
             },
             complete: () => {
               const user = this.userInfo();
-              const userId = user?.userId
+              const userId = user?.userId;
               if (userId !== undefined) {
                 this.loadOrdersByUserId(userId);
+                this.loadGiftcards(userId);
               }
-
-            }
+            },
           });
         this.destroyRef.onDestroy(() => {
           subscription.unsubscribe();
-        })
-
-
+        });
       }
-
-
     });
-
   }
 
   loadOrdersByUserId(userId: number) {
     this.orderService.loadOrdersByUserId(userId);
   }
 
+  loadGiftcards(userId: number): void {
+    this.giftcardService.getAllUserGiftcards(userId).subscribe({
+      next: (response) => {
+        this.purchasedGiftcards.set(response.purchased);
+        this.usedGiftcards.set(response.using);
+      },
+      error: (error) => {
+        console.error("Error loading giftcards:", error);
+        this.error.set("Failed to load giftcards");
+      },
+    });
+  }
+
+  formatExpiryDate(date: string): string {
+    return new Date(date).toLocaleDateString();
+  }
+
   onLogout() {
     this.loginService.logout();
     this.router.navigate([`/login`]);
   }
-
-
-
 }

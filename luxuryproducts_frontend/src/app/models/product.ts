@@ -4,7 +4,7 @@ import {OrderItem} from './orderItem';
 import {ImageUrl} from './imageUrl';
 
 export interface Product{
-  product_id?: number;
+  id?: number;
   name: string;
   manufacturer_code: string;
   price: number;

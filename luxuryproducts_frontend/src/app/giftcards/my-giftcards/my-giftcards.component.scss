@@ -1,0 +1,176 @@
+.giftcards-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+
+  .giftcards-header {
+    margin-bottom: 30px;
+    
+    h2 {
+      color: #120e47;
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+
+    .tab-buttons {
+      display: flex;
+      gap: 15px;
+
+      button {
+        padding: 12px 24px;
+        border: none;
+        border-radius: 50px;
+        background: #f0f0f0;
+        color: #333;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        i {
+          font-size: 1.1rem;
+        }
+
+        &.active {
+          background: #120e47;
+          color: white;
+        }
+
+        &:hover:not(.active) {
+          background: #e0e0e0;
+        }
+      }
+    }
+  }
+
+  .loading-spinner {
+    text-align: center;
+    padding: 40px;
+    color: #120e47;
+    font-size: 1.2rem;
+
+    i {
+      margin-right: 10px;
+    }
+  }
+
+  .error-message {
+    background: #fff1f0;
+    color: #cf1322;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .giftcards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+
+    .no-cards {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px;
+      color: #666;
+
+      i {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        color: #120e47;
+      }
+
+      p {
+        font-size: 1.1rem;
+      }
+    }
+
+    .giftcard-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: translateY(-5px);
+      }
+
+      &.used {
+        background: #f8f8f8;
+      }
+
+      .card-header {
+        background: #120e47;
+        color: white;
+        padding: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        .code {
+          flex: 1;
+          font-weight: bold;
+        }
+
+        .status {
+          padding: 4px 8px;
+          border-radius: 20px;
+          font-size: 0.9rem;
+          background: #ff4d4f;
+
+          &.active {
+            background: #52c41a;
+          }
+        }
+      }
+
+      .card-body {
+        padding: 15px;
+
+        .amount-info {
+          margin-bottom: 15px;
+
+          .original, .current {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+
+            .value {
+              font-weight: bold;
+              color: #120e47;
+            }
+          }
+        }
+
+        .expiry {
+          color: #666;
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .giftcards-container {
+    padding: 15px;
+
+    .giftcards-header {
+      .tab-buttons {
+        flex-direction: column;
+
+        button {
+          width: 100%;
+        }
+      }
+    }
+
+    .giftcards-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

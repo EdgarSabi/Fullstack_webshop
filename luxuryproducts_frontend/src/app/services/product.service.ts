@@ -20,14 +20,11 @@ export class ProductService {
   }
 
 
-
-
   public loadProductById(id:number){
       this.httpClient.get<Product>(environment.apiUrl + `/products/${id}`).subscribe({
         next: (data) => this.product.set(data),
         error: (err) => console.error('Error loading product:', err)
       });
-
 
   }
 
