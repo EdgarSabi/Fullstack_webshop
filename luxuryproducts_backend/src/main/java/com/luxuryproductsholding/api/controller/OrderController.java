@@ -2,13 +2,17 @@ package com.luxuryproductsholding.api.controller;
 
 import com.luxuryproductsholding.api.dao.OrderDAO;
 import com.luxuryproductsholding.api.dao.OrderItemDAO;
+import com.luxuryproductsholding.api.dao.UserDAO;
 import com.luxuryproductsholding.api.dto.OrderDTO;
+import com.luxuryproductsholding.api.models.CustomUser;
 import com.luxuryproductsholding.api.models.Order;
 import com.luxuryproductsholding.api.models.OrderItem;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
+import java.security.Principal;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -20,10 +24,12 @@ public class OrderController {
 
     private final OrderDAO orderDAO;
     private final OrderItemDAO orderItemDAO;
+    private final UserDAO userDAO;
 
-    public OrderController(OrderDAO orderDAO, OrderItemDAO orderItemDAO) {
+    public OrderController(OrderDAO orderDAO, OrderItemDAO orderItemDAO, UserDAO userDAO) {
         this.orderDAO = orderDAO;
-        this.orderItemDAO= orderItemDAO;
+        this.orderItemDAO = orderItemDAO;
+        this.userDAO = userDAO;
     }
 
     @GetMapping
@@ -43,16 +49,21 @@ public class OrderController {
     }
 
     @GetMapping(params = "userId")
-    public ResponseEntity<List<Order>> getOrdersByUserId(@RequestParam Long userId) {
+    public ResponseEntity<List<Order>> getOrdersByUserId(@RequestParam Long userId, Principal principal) {
+        String email = principal.getName();
+        CustomUser currentUser = userDAO.getUserByEmail(email);
+
+        if (!currentUser.getUserId().equals(userId)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You can only view your own orders.");
+        }
+
         return ResponseEntity.ok(this.orderDAO.getAllOrdersByUserId(userId));
     }
 
     @PostMapping
-    public ResponseEntity<Map<String, String>> createOrder(@RequestBody OrderDTO orderDTO) {
-        this.orderDAO.creatOrder(orderDTO);
-        Map<String, String> response = new HashMap<>();
-        response.put("message", "Created an Order");
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    public ResponseEntity<Order> createOrder(@RequestBody OrderDTO orderDTO) {
+        Order createdOrder = this.orderDAO.creatOrder(orderDTO);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdOrder);
     }
 
 

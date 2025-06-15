@@ -2,14 +2,14 @@ package com.luxuryproductsholding.api.dao;
 
 import com.luxuryproductsholding.api.dto.OrderDTO;
 import com.luxuryproductsholding.api.dto.OrderItemDTO;
-import com.luxuryproductsholding.api.models.Order;
-import com.luxuryproductsholding.api.models.OrderItem;
-import com.luxuryproductsholding.api.models.Product;
-import com.luxuryproductsholding.api.models.CustomUser;
+import com.luxuryproductsholding.api.dto.UsedGiftcardDTO;
+import com.luxuryproductsholding.api.models.*;
+import com.luxuryproductsholding.api.services.GiftcardService;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -20,13 +20,18 @@ public class OrderDAO {
     private final UserRepository userRepository;
     private final ProductRepository productRepository;
     private final OrderItemRepository orderItemRepository;
+    private final GiftcardService giftcardService;
+    private final UsedGiftcardRepository usedGiftcardRepository;
 
-    public OrderDAO(OrderRepository orderRepository, UserRepository userRepository,
-                    ProductRepository productRepository, OrderItemRepository orderItemRepository) {
+    public OrderDAO(OrderRepository orderRepository, UserRepository userRepository, 
+                   ProductRepository productRepository, OrderItemRepository orderItemRepository, 
+                   GiftcardService giftcardService, UsedGiftcardRepository usedGiftcardRepository) {
         this.orderRepository = orderRepository;
         this.userRepository = userRepository;
         this.productRepository = productRepository;
         this.orderItemRepository = orderItemRepository;
+        this.giftcardService = giftcardService;
+        this.usedGiftcardRepository = usedGiftcardRepository;
     }
 
     public List<Order> getAllOrders() {
@@ -48,29 +53,6 @@ public class OrderDAO {
 
 
     }
-
-//    public void creatOrder(OrderDTO orderDTO) {
-//        Optional<CustomUser> user = this.userRepository.findById(orderDTO.userId);
-//        if (user.isPresent()) {
-//            Order order = new Order(
-//                    orderDTO.totalPrice,
-//                    orderDTO.date,
-//                    orderDTO.status,
-//                    user.get()
-//            );
-//            order = this.orderRepository.save(order);
-//            for(OrderItemDTO orderItemDTO: orderDTO.orderItemDTO) {
-//                Optional<Product> product = this.productRepository.findById(orderItemDTO.productId);
-//                OrderItem orderItem = new OrderItem(orderItemDTO.quantity, orderItemDTO.subtotal, order, product.get());
-//                this.orderItemRepository.save(orderItem);
-//            }
-//
-//            return;
-//        }
-//        throw new ResponseStatusException(
-//                HttpStatus.NOT_FOUND, "coudn't create order"
-//        );
-//    }
 
     public Order creatOrder(OrderDTO orderDTO) {
         Optional<CustomUser> userOptional = this.userRepository.findById(orderDTO.userId);
@@ -97,9 +79,67 @@ public class OrderDAO {
 
             Product product = productOptional.get();
             OrderItem orderItem = new OrderItem(orderItemDTO.orderItemId, orderItemDTO.quantity, orderItemDTO.subtotal, order, product);
-            this.orderItemRepository.save(orderItem);
+
+            if (product.isGiftcard()) {
+                List<Giftcard> giftcards = new ArrayList<>();
+                OrderItem savedOrderItem = orderItemRepository.save(orderItem);
+
+                for (int i = 0; i < orderItemDTO.quantity; i++) {
+                    Giftcard giftcard = giftcardService.createGiftcard(
+                            product.getId(),
+                            user.getUserId(),
+                            product.getPrice(),
+                            savedOrderItem
+                    );
+                    giftcards.add(giftcard);
+                }
+                orderItem.setGiftcards(giftcards);
+            }
+
+            if (orderDTO.appliedGiftcardCode != null && orderDTO.giftcardAmount != null) {
+                try {
+                    Giftcard giftcard = giftcardService.updateGiftcardBalance(
+                            orderDTO.appliedGiftcardCode,
+                            orderDTO.giftcardAmount
+                    );
+
+                    UsedGiftcard usedGiftcard = new UsedGiftcard(giftcard, order, orderDTO.giftcardAmount);
+                    usedGiftcardRepository.save(usedGiftcard);
+                    order.addUsedGiftcard(usedGiftcard);
+                } catch (RuntimeException e) {
+                    throw new ResponseStatusException(
+                            HttpStatus.BAD_REQUEST,
+                            "Gift card error: " + e.getMessage()
+                    );
+                }
+            }
+
+            if (orderDTO.usedGiftcards != null && !orderDTO.usedGiftcards.isEmpty()) {
+                for (UsedGiftcardDTO usedGiftcardDTO : orderDTO.usedGiftcards) {
+                    try {
+                        Giftcard giftcard = giftcardService.updateGiftcardBalance(
+                                usedGiftcardDTO.giftcardCode,
+                                usedGiftcardDTO.amountUsed
+                        );
+
+                        UsedGiftcard usedGiftcard = new UsedGiftcard(giftcard, order, usedGiftcardDTO.amountUsed);
+                        usedGiftcardRepository.save(usedGiftcard);
+                        order.addUsedGiftcard(usedGiftcard);
+                    } catch (RuntimeException e) {
+                        throw new ResponseStatusException(
+                                HttpStatus.BAD_REQUEST,
+                                "Gift card error: " + e.getMessage()
+                        );
+                    }
+                }
+            }
+
+
+
+            orderItemRepository.save(orderItem);
         }
 
         return order;
     }
+
 }
