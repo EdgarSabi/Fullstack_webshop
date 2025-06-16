@@ -58,22 +58,33 @@ public class AuthController {
         }
         String encodedPassword = passwordEncoder.encode(authenticationDTO.password);
 
+        String role = authenticationDTO.isAdmin() ? "ROLE_ADMIN" : "ROLE_USER";
+
+//        CustomUser registerdCustomUser = new CustomUser(
+//                authenticationDTO.firstName,
+//                authenticationDTO.infix,
+//                authenticationDTO.lastName,
+//                authenticationDTO.address,
+//                authenticationDTO.houseNumber,
+//                authenticationDTO.postcode,
+//                authenticationDTO.dateOfBirth,
+//                authenticationDTO.phoneNumber,
+//                authenticationDTO.isAdmin,
+//                authenticationDTO.email,
+//                encodedPassword
+//                );
+
         CustomUser registerdCustomUser = new CustomUser(
-                authenticationDTO.firstName,
-                authenticationDTO.infix,
-                authenticationDTO.lastName,
-                authenticationDTO.address,
-                authenticationDTO.houseNumber,
-                authenticationDTO.postcode,
-                authenticationDTO.dateOfBirth,
-                authenticationDTO.phoneNumber,
-                authenticationDTO.userType,
                 authenticationDTO.email,
-                encodedPassword
-                );
+                encodedPassword,
+                authenticationDTO.isAdmin()
+        );
+
+
+        String token = jwtUtil.generateToken(registerdCustomUser.getEmail(), registerdCustomUser.getUserType());
         userDAO.save(registerdCustomUser);
-        String token = jwtUtil.generateToken(registerdCustomUser.getEmail());
-        LoginResponse loginResponse = new LoginResponse(registerdCustomUser.getEmail(), token);
+
+        LoginResponse loginResponse = new LoginResponse(registerdCustomUser.getEmail(), token, registerdCustomUser.getUserType());
         return ResponseEntity.ok(loginResponse);
     }
 
@@ -84,12 +95,12 @@ public class AuthController {
                     new UsernamePasswordAuthenticationToken(body.email, body.password);
 
             authManager.authenticate(authInputToken);
+            CustomUser customUser = userDAO.findByEmail(body.getEmail());
 
-            String token = jwtUtil.generateToken(body.email);
+            String role = customUser.getUserType();
+            String token = jwtUtil.generateToken(body.email, role);
 
-            CustomUser customUser = userDAO.findByEmail(body.email);
-            LoginResponse loginResponse = new LoginResponse(customUser.getEmail(), token);
-
+            LoginResponse loginResponse = new LoginResponse(customUser.getEmail(), token, role);
 
             return ResponseEntity.ok(loginResponse);
 

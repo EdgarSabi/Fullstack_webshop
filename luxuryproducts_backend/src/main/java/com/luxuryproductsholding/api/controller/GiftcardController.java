@@ -83,4 +83,5 @@ public class GiftcardController {
         return ResponseEntity.ok(giftCards);
     }
 
+
 }

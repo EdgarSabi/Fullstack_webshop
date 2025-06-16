@@ -10,11 +10,12 @@ public class AuthenticationDTO {
     public String dateOfBirth;
     public String phoneNumber;
     public String userType;
+    public boolean isAdmin;
     public String email;
     public String password;
 
     public AuthenticationDTO(String firstName, String infix, String lastName, String address, Integer houseNumber,
-                             String postcode, String dateOfBirth, String phoneNumber, String userType, String email,
+                             String postcode, String dateOfBirth, String phoneNumber, boolean isAdmin, String email,
                              String password) {
         this.firstName = firstName;
         this.infix = infix;
@@ -24,8 +25,25 @@ public class AuthenticationDTO {
         this.postcode = postcode;
         this.dateOfBirth = dateOfBirth;
         this.phoneNumber = phoneNumber;
-        this.userType = userType;
+        this.isAdmin = isAdmin;
+        this.userType = isAdmin ? "ROLE_ADMIN" : "ROLE_USER";
         this.email = email;
         this.password = password;
+    }
+
+    public boolean isAdmin() {
+        return isAdmin;
+    }
+
+    public void setAdmin(boolean admin) {
+        isAdmin = admin;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 }
