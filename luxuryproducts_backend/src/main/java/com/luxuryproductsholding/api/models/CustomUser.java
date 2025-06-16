@@ -2,8 +2,12 @@ package com.luxuryproductsholding.api.models;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 
 @Entity(name= "users")
@@ -37,7 +41,7 @@ public class CustomUser {
     public CustomUser() {}
 
     public CustomUser(String firstName, String infix, String lastName, String address, Integer houseNumber, String postcode,
-                      String dateOfBirth, String phoneNumber, String userType, String email, String password
+                      String dateOfBirth, String phoneNumber, String userType, boolean isAdmin, String email, String password
                 ) {
         this.firstName = firstName;
         this.infix = infix;
@@ -47,7 +51,8 @@ public class CustomUser {
         this.postcode = postcode;
         this.dateOfBirth = dateOfBirth;
         this.phoneNumber = phoneNumber;
-        this.userType = userType;
+        this.userType = isAdmin ? "ROLE_ADMIN" : "ROLE_USER";;
+        this.isAdmin = isAdmin;
         this.email = email;
         this.password = password;
 
@@ -56,7 +61,8 @@ public class CustomUser {
     public CustomUser(String email, String password, boolean isAdmin) {
         this.email = email;
         this.password = password;
-        this.userType = isAdmin ? "ADMIN" : "USER";
+        this.isAdmin = isAdmin;
+        this.userType = isAdmin ? "ROLE_ADMIN" : "ROLE_USER";
         this.firstName = "Default";
         this.lastName = "User";
         this.infix = "";
@@ -177,5 +183,17 @@ public class CustomUser {
 
     public void setGiftcards(List<Giftcard> giftcards) {
         this.giftcards = giftcards;
+    }
+
+    public Collection<GrantedAuthority> getAuthorities() {
+        return Collections.singletonList(new SimpleGrantedAuthority(userType));
+    }
+
+    public boolean isAdmin() {
+        return isAdmin;
+    }
+
+    public void setAdmin(boolean admin) {
+        isAdmin = admin;
     }
 }

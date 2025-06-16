@@ -36,13 +36,18 @@ public class SecurityConfig {
                 .userDetailsService(userService)
                 .addFilterBefore(filter, UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests((auth) -> auth
+                    .requestMatchers("/products/create").hasAuthority("ROLE_ADMIN")
+
                     .requestMatchers("/auth/**").permitAll()
                     .requestMatchers("/products/**").permitAll()
                     .requestMatchers("/productCategories/**").permitAll()
                     .requestMatchers("/images/**").permitAll()
                     .requestMatchers("/giftcards/**").permitAll()
+
                     .requestMatchers("/error").anonymous()
+
                     .requestMatchers("/orders").authenticated()
+
                     .anyRequest().authenticated()
                 )
                 .build();
