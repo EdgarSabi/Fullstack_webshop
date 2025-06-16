@@ -40,7 +40,9 @@ public class SecurityConfig {
                     .requestMatchers("/products/**").permitAll()
                     .requestMatchers("/productCategories/**").permitAll()
                     .requestMatchers("/images/**").permitAll()
+                    .requestMatchers("/giftcards/**").permitAll()
                     .requestMatchers("/error").anonymous()
+                    .requestMatchers("/orders").authenticated()
                     .anyRequest().authenticated()
                 )
                 .build();

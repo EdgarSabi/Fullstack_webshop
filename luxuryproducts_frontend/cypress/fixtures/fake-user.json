@@ -1,0 +1,11 @@
+{
+  "token": "fake-jwt-token",
+  "user": {
+    "id": 1,
+    "name": "Test Gebruiker",
+    "email": "fake@useremail.com",
+    "isAdmin": false
+  },
+  "email": "fake@useremail.com",
+  "password": "Ducks123!"
+}

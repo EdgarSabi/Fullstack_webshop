@@ -10,6 +10,8 @@ import {LoginService} from './services/login.service';
 import {ProductDetailComponent} from './products/product-detail/product-detail.component';
 import {ProductsByCategoryComponent} from './categories/products-by-category/products-by-category.component';
 import {RegisterComponent} from './user/register/register.component';
+import { MyGiftcardsComponent } from './giftcards/my-giftcards/my-giftcards.component';
+import { UserAuthGuard } from './guards/user-auth.guard';
 
 
 const canAccessUserProfile: CanMatchFn = (route, segments) => {
@@ -23,6 +25,10 @@ const canAccessUserProfile: CanMatchFn = (route, segments) => {
 
 export const routes: Routes = [
   {
+    path: "my-giftcards",
+    component: MyGiftcardsComponent,
+  },
+  {
     path: "",
     component: HomeComponent,
   },
@@ -31,7 +37,7 @@ export const routes: Routes = [
     component: AllProductsComponent,
   },
   {
-    path: 'products/:productId',
+    path: 'products/:id',
     component: ProductDetailComponent,
   },
   {
@@ -54,6 +60,7 @@ export const routes: Routes = [
     path: 'userProfile/:email',
     canMatch: [canAccessUserProfile],
     component: UserProfileComponent,
+    canActivate: [UserAuthGuard]
   },
   {
     path: 'register',

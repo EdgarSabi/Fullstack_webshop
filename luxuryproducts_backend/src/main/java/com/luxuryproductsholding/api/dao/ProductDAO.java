@@ -72,7 +72,8 @@ public class ProductDAO {
                     productDTO.brand,
                     productDTO.warranty,
                     productDTO.amount,
-                    productCategory.get()
+                    productCategory.get(),
+                    productDTO.isGiftcard
             );
 
              product = this.productRepository.save(product);

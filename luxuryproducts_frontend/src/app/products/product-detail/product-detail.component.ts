@@ -21,16 +21,19 @@ export class ProductDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);
   protected product = this.productService.getProduct();
 
-  ngOnInit()  {
+ngOnInit() {
+  this.route.paramMap.subscribe((params) => {
+    const productIdParam = params.get('id');
+    const parsedId = Number(productIdParam);
 
-    this.route.paramMap.subscribe((params) => {
-      const productId = params.get('productId');
-      if (productId) {
-        this.productId.set(+productId);
-        this.productService.loadProductById(this.productId()!)
-      }
-    });
-  }
+    if (!isNaN(parsedId)) {
+      this.productId.set(parsedId);
+      this.productService.loadProductById(parsedId);
+    } else {
+      console.error('Ongeldige productId in route:', productIdParam);
+    }
+  });
+}
 
   onSelectBuyNow(){
     this.cartService.addToCart(this.product()!);

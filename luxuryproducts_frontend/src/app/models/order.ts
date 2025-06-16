@@ -1,5 +1,6 @@
 import {OrderItem} from './orderItem';
-import {User} from './customUser';
+import { SimpleUsedGiftcard } from './simple-used-giftcard';
+
 
 export interface Order {
   orderId?: number;
@@ -8,4 +9,7 @@ export interface Order {
   status: string;
   userId: number;
   orderItems?: OrderItem[];
+  appliedGiftcardCode?: string | undefined;
+  giftcardAmount?: number;
+  usedGiftcards?: SimpleUsedGiftcard[];
 }

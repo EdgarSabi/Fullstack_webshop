@@ -11,7 +11,8 @@ import java.util.List;
 public class Product {
     @Id
     @GeneratedValue
-    private Long product_id;
+    @Column(name = "product_id")
+    private Long id;
 
     private String name;
     private String manufacturer_code;
@@ -30,6 +31,12 @@ public class Product {
     @JsonManagedReference
     private List<ProductSpecifications> productSpecifications;
 
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL)
+    @JsonManagedReference
+    private List<Giftcard> giftcards;
+
+    private boolean isGiftcard;
+
 //    @OneToMany(mappedBy = "product")
 //    @JsonManagedReference
 //    private List<OrderItem> orderItems;
@@ -43,8 +50,7 @@ public class Product {
     public Product() {}
 
     public Product(String name, String manufacturer_code, Double price, String description, String brand,
-                   String warranty, Integer amount, ProductCategory productCategory
-                   ) {
+                   String warranty, Integer amount, ProductCategory productCategory, boolean isGiftcard) {
         this.name = name;
         this.manufacturer_code = manufacturer_code;
         this.price = price;
@@ -53,9 +59,9 @@ public class Product {
         this.warranty = warranty;
         this.amount = amount;
         this.productCategory = productCategory;
-
-
+        this.isGiftcard = isGiftcard;
     }
+
 
 
     public ProductCategory getProductCategory() {
@@ -66,12 +72,12 @@ public class Product {
         this.productCategory = productCategory;
     }
 
-    public Long getProduct_id() {
-        return product_id;
+    public Long getId() {
+        return id;
     }
 
-    public void setProduct_id(Long product_id) {
-        this.product_id = product_id;
+    public void setId(Long product_id) {
+        this.id = product_id;
     }
 
     public String getName() {
@@ -130,5 +136,35 @@ public class Product {
         this.amount = amount;
     }
 
+    public List<ImageUrl> getImageUrls() {
+        return imageUrls;
+    }
 
+    public void setImageUrls(List<ImageUrl> imageUrls) {
+        this.imageUrls = imageUrls;
+    }
+
+    public boolean isGiftcard() {
+        return isGiftcard;
+    }
+
+    public void setGiftcard(boolean giftcard) {
+        isGiftcard = giftcard;
+    }
+
+    public List<Giftcard> getGiftcards() {
+        return giftcards;
+    }
+
+    public void setGiftcards(List<Giftcard> giftcards) {
+        this.giftcards = giftcards;
+    }
+
+    public List<ProductSpecifications> getProductSpecifications() {
+        return productSpecifications;
+    }
+
+    public void setProductSpecifications(List<ProductSpecifications> productSpecifications) {
+        this.productSpecifications = productSpecifications;
+    }
 }

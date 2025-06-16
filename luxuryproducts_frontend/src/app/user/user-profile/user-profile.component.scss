@@ -104,6 +104,121 @@
   }
 }
 
+.used-giftcards {
+  margin-top: 10px; // Voegt extra ruimte boven de lijst toe
+}
+
+.giftcards-section {
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+
+  .tab-buttons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    justify-content: center;
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+
+      &.active {
+        background: #120e47;
+        color: white;
+        font-weight: bold;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      &:hover:not(.active) {
+        background: #e0e0e0;
+      }
+    }
+  }
+
+  .giftcards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+
+    .no-cards {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 1.1rem;
+      color: #666;
+      padding: 20px;
+    }
+
+    .giftcard-item {
+      background: linear-gradient(135deg, #120e47, #462397);
+      color: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: translateY(-5px);
+      }
+
+      &.used {
+        background: #ccc;
+        color: #333;
+      }
+
+      .card-header {
+        padding: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 1.2rem;
+        font-weight: bold;
+
+        .status {
+          padding: 6px 12px;
+          border-radius: 15px;
+          font-size: 0.9rem;
+          font-weight: bold;
+
+          &.active {
+            background: #52c41a;
+            color: white;
+          }
+
+          &.inactive {
+            background: #ff4d4f;
+            color: white;
+          }
+        }
+      }
+
+      .card-body {
+        padding: 16px;
+        font-size: 1rem;
+
+        .amount {
+          display: flex;
+          justify-content: space-between;
+          font-weight: bold;
+        }
+
+        .expiry {
+          color: rgba(255, 255, 255, 0.8);
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
+}
+
+
 @media (max-width: 768px) {
   .profile-container {
     flex-direction: column;
