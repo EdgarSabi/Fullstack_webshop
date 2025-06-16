@@ -2,24 +2,64 @@
   <h2><i class="fas fa-shopping-cart"></i> Shopping cart</h2>
 
   <ul class="items-container">
-    @for(item of cartItems(); track item.product.product_id){
-
-      <li>
-        <app-cart-item [item]="item"></app-cart-item>
-      </li>
-
+    @for(item of cartItems(); track item.product.id){
+    <li>
+      <app-cart-item [item]="item"></app-cart-item>
+    </li>
     }
-
   </ul>
 
+  <div class="giftcard-section" *ngIf="totalPrice() > 0">
+    <h3>Apply Gift Cards</h3>
 
-<div class="cart-total">
-  <strong>Total: €{{totalPrice()}}</strong>
-  <section class="cart-action-btns">
-    <button class="remove-items-btn" (click)="removeAllItemsFromCart()"><i class="fa-solid fa-trash-can"></i> Remove all item</button>
-    <button class="checkout-button" routerLink="/checkout"  > checkout</button>
-  </section>
+    <div class="giftcard-form">
+      <input
+        type="text"
+        [(ngModel)]="giftcardCode"
+        placeholder="Enter gift card code"
+        class="giftcard-input"
+      />
+      <button (click)="applyGiftcard()" [disabled]="!giftcardCode">
+        Apply Gift Card
+      </button>
+    </div>
 
-</div>
+    @if (giftcardMessage()) {
+    <div class="giftcard-message" [class.error]="giftcardError()">
+      {{ giftcardMessage() }}
+    </div>
+    } @if (appliedGiftcards().length > 0) {
+    <div class="applied-giftcards">
+      <ul class="giftcard-list">
+        @for (giftcard of appliedGiftcards(); track giftcard.code) {
+        <li class="applied-giftcard">
+          <span>{{ giftcard.code }}: -€{{ giftcard.currentBalance }}</span>
+          <button (click)="removeGiftcard(giftcard.code)">Remove</button>
+        </li>
+        }
+      </ul>
+      @if (appliedGiftcards().length > 1) {
+      <button class="remove-all-btn" (click)="removeAllGiftcards()">
+        Remove All Gift Cards
+      </button>
+      }
+    </div>
+    }
+  </div>
 
+  <div class="cart-total">
+    <strong>Total: ${{ totalPrice() }}</strong>
+    <div class="subtotal">Subtotal: ${{ totalPrice() }}</div>
+    @if (giftcardDiscount() > 0) {
+    <div class="discount">Gift Card Discount: -${{ giftcardDiscount() }}</div>
+    }
+    <strong>Final Total: ${{ finalTotal() }}</strong>
+
+    <section class="cart-action-btns">
+      <button class="remove-items-btn" (click)="removeAllItemsFromCart()">
+        <i class="fa-solid fa-trash-can"></i> Remove all item
+      </button>
+      <button class="checkout-button" routerLink="/checkout">checkout</button>
+    </section>
+  </div>
 </div>

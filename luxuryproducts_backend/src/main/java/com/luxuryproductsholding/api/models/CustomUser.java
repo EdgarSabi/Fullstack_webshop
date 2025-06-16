@@ -3,6 +3,7 @@ package com.luxuryproductsholding.api.models;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity(name= "users")
@@ -10,6 +11,7 @@ public class CustomUser {
     @Id
     @GeneratedValue
     private Long userId;
+
     private String firstName;
     private String infix;
     private String lastName;
@@ -25,6 +27,12 @@ public class CustomUser {
     @OneToMany(mappedBy = "user")
     @JsonManagedReference
     private List<Order> orders;
+
+    @OneToMany(mappedBy = "cardUser", cascade = CascadeType.ALL)
+    @JsonManagedReference
+    private List<Giftcard> giftcards = new ArrayList<>();
+
+    private boolean isAdmin;
 
     public CustomUser() {}
 
@@ -43,6 +51,20 @@ public class CustomUser {
         this.email = email;
         this.password = password;
 
+    }
+
+    public CustomUser(String email, String password, boolean isAdmin) {
+        this.email = email;
+        this.password = password;
+        this.userType = isAdmin ? "ADMIN" : "USER";
+        this.firstName = "Default";
+        this.lastName = "User";
+        this.infix = "";
+        this.address = "Defaultstraat";
+        this.houseNumber = 1;
+        this.postcode = "1234AB";
+        this.dateOfBirth = "2000-01-01";
+        this.phoneNumber = "0612345678";
     }
 
     public Long getUserId() {
@@ -147,5 +169,13 @@ public class CustomUser {
 
     public void setOrders(List<Order> orders) {
         this.orders = orders;
+    }
+
+    public List<Giftcard> getGiftcards() {
+        return giftcards;
+    }
+
+    public void setGiftcards(List<Giftcard> giftcards) {
+        this.giftcards = giftcards;
     }
 }

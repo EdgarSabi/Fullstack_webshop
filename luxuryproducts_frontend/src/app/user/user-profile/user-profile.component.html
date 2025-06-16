@@ -1,56 +1,79 @@
-
-
-
 <article class="profile-container">
-
   <section class="container-leftside">
-
-    <div class="user-card" >
-
-      <h2> {{ userInfo()?.firstName }} {{ userInfo()?.lastName }} </h2>
-<!--      <p><strong>Name:</strong> {{ userInfo()?.firstName }} {{ userInfo()?.lastName }}</p>-->
+    <div class="user-card">
+      <h2>{{ userInfo()?.firstName }} {{ userInfo()?.lastName }}</h2>
+      <!--      <p><strong>Name:</strong> {{ userInfo()?.firstName }} {{ userInfo()?.lastName }}</p>-->
       <div class="user-info">
-      <p><strong>Date of birth:</strong> {{ userInfo()?.dateOfBirth}}</p>
-      <p><strong>Email:</strong> {{ userInfo()?.email }}</p>
-      <p><strong>Phone:</strong> {{ userInfo()?.phoneNumber }}</p>
-      <p><strong>Address:</strong> {{ userInfo()?.address }}</p>
-      <p><strong>House number:</strong> {{ userInfo()?.houseNumber }}</p>
-      <p><strong>Postcode:</strong> {{ userInfo()?.postcode }}</p>
-      <button type="button" class="logout-button" (click)="onLogout()"> Logout</button>
+        <p><strong>Date of birth:</strong> {{ userInfo()?.dateOfBirth }}</p>
+        <p><strong>Email:</strong> {{ userInfo()?.email }}</p>
+        <p><strong>Phone:</strong> {{ userInfo()?.phoneNumber }}</p>
+        <p><strong>Address:</strong> {{ userInfo()?.address }}</p>
+        <p><strong>House number:</strong> {{ userInfo()?.houseNumber }}</p>
+        <p><strong>Postcode:</strong> {{ userInfo()?.postcode }}</p>
+        <button type="button" class="logout-button" (click)="onLogout()">
+          Logout
+        </button>
       </div>
-
-
     </div>
   </section>
 
   <section class="container-rightside">
-  <h3>Order History</h3>
-  <div class="order-history" >
-    <ul class="order">
-      @for(order of usersOrders(); track order.orderId){
-        <li >
+    <h3>Order History</h3>
+    <div class="order-history">
+      <ul class="order">
+        @for(order of usersOrders(); track order.orderId){
+        <li>
           <p class="order-info">
-            <span>Order ID: {{ order.orderId }}</span>
+            <strong><span>Order ID: {{ order.orderId }}</span></strong>
             <span>Date: {{ order.date }}</span>
-            <span>Total: €{{ order.totalPrice }} </span>
+            <strong><span>Total: ${{ order.totalPrice }} </span></strong>
           </p>
           <ul class="order-item">
             @for( orderItem of order.orderItems; track orderItem.orderItemId){
-              <li>
-                {{ orderItem.product?.name }} - Quantity: {{ orderItem.quantity }} - Price: €{{ orderItem.subtotal }}
-              </li>
+            <li>
+              {{ orderItem.product?.name }} - Quantity:
+              {{ orderItem.quantity }} - Price: ${{ orderItem.subtotal }}
+              @if (order.usedGiftcards && order.usedGiftcards.length > 0) {
+              <ul class="used-giftcards">
+                @for (gc of order.usedGiftcards; track gc.giftcardCode) {
+                <li>
+                  Amount paid with giftcard:<strong> ${{ gc.amountUsed }}</strong>
+                </li>
+                }
+              </ul>
+              }
+            </li>
             }
-
           </ul>
         </li>
-      }
-
-    </ul>
-  </div>
+        }
+      </ul>
+    </div>
+    <h3>My Giftcards</h3>
+    <div class="giftcards-section">
+      <div class="giftcards-grid">
+        @if (activeTab === 'purchased') { @if (!purchasedGiftcards().length) {
+        <p class="no-cards">You haven't purchased any giftcards yet.</p>
+        } @else { @for (card of purchasedGiftcards(); track card.id) {
+        <div class="giftcard-item">
+          <div class="card-header">
+            <span class="code">{{ card.code }}</span>
+            <span class="status" [class.active]="card.active">
+              {{ card.active ? "Active" : "Inactive" }}
+            </span>
+          </div>
+          <div class="card-body">
+            <p class="amount">
+              <span>Original: ${{ card.originalAmount }}</span>
+              <span>Current: ${{ card.currentBalance }}</span>
+            </p>
+            <p class="expiry">
+              Expires: {{ formatExpiryDate(card.expiryDate) }}
+            </p>
+          </div>
+        </div>
+        } } }
+      </div>
+    </div>
   </section>
-
-
 </article>
-
-
-

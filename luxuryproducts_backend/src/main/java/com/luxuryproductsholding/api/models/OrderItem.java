@@ -3,6 +3,9 @@ package com.luxuryproductsholding.api.models;
 import com.fasterxml.jackson.annotation.*;
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "orderItemId")
 
@@ -21,6 +24,9 @@ public class OrderItem {
 //    @JsonBackReference
     private Order order;
 
+    @OneToMany(cascade = CascadeType.ALL)
+    @JoinColumn(name = "order_item_id")
+    private List<Giftcard> giftcards = new ArrayList<>();
 
 
     public OrderItem() {}
@@ -32,6 +38,15 @@ public class OrderItem {
         this.order = order;
         this.product = product;
     }
+
+    public void setGiftcards(List<Giftcard> giftcards) {
+        this.giftcards = giftcards;
+    }
+
+    public void addGiftcard(Giftcard giftcard) {
+        this.giftcards.add(giftcard);
+    }
+
 
     public Long getOrderItemId() {
         return orderItemId;

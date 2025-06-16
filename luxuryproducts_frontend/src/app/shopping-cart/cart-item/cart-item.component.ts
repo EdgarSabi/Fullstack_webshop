@@ -23,11 +23,11 @@ export class CartItemComponent implements OnInit {
     this.cartService.removeFromCart(productID)
   }
 
-  increaseQuantity(productId: number) {
-    this.cartService.increaseQuantity(productId)
+  increaseQuantity(id: number) {
+    this.cartService.increaseQuantity(id)
   }
-  decreaseQuantity(productId: number) {
-    this.cartService.decreaseQuantity(productId)
+  decreaseQuantity(id: number) {
+    this.cartService.decreaseQuantity(id)
   }
 
 

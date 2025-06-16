@@ -1,91 +1,156 @@
-import {Component, DestroyRef, inject, OnInit, signal} from '@angular/core';
-import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import {Router, RouterLink} from '@angular/router';
-import {LoginService} from '../services/login.service';
-import {CustomUserService} from '../services/customUser.service.';
-import {CartService} from '../services/cart.service';
-import {User} from '../models/customUser';
-
+import { Component, DestroyRef, inject, OnInit, signal } from "@angular/core";
+import {
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from "@angular/forms";
+import { Router, RouterLink } from "@angular/router";
+import { LoginService } from "../services/login.service";
+import { CustomUserService } from "../services/customUser.service.";
+import { CartService } from "../services/cart.service";
+import { User } from "../models/customUser";
+import { forkJoin, of } from "rxjs";
+import { catchError } from "rxjs/operators";
 
 @Component({
-  selector: 'app-checkout',
+  selector: "app-checkout",
   imports: [ReactiveFormsModule, RouterLink],
-  templateUrl: './checkout.component.html',
-  styleUrl: './checkout.component.scss'
+  templateUrl: "./checkout.component.html",
+  styleUrl: "./checkout.component.scss",
 })
-export class CheckoutComponent {
+export class CheckoutComponent implements OnInit {
   private router = inject(Router);
   private loginService = inject(LoginService);
   private customUserService = inject(CustomUserService);
   private cartService = inject(CartService);
   protected user = this.customUserService.getUserInfo();
-  error = signal('');
-  protected loginRequest = false
+  error = signal("");
+  protected loginRequest = false;
   private destroyRef = inject(DestroyRef);
 
-
-
   protected checkoutForm = new FormGroup({
-    "firstName": new FormControl("",[Validators.required, Validators.minLength(2)]),
-    "lastName": new FormControl("",[Validators.required, Validators.minLength(2)]),
-    "infix": new FormControl("",[ Validators.minLength(2)]),
-    "address": new FormControl("",[Validators.required, Validators.minLength(2)]),
-    "houseNumber": new FormControl("",[Validators.required, Validators.minLength(1)]),
-    "postcode": new FormControl("",[Validators.required, Validators.minLength(6)]),
-    "phoneNumber": new FormControl("",[Validators.required, Validators.pattern("[0-9 ]{9}")]),
-    "email": new FormControl("",[Validators.required, Validators.email]),
-
+    firstName: new FormControl("", [
+      Validators.required,
+      Validators.minLength(2),
+    ]),
+    lastName: new FormControl("", [
+      Validators.required,
+      Validators.minLength(2),
+    ]),
+    infix: new FormControl("", [Validators.minLength(2)]),
+    address: new FormControl("", [
+      Validators.required,
+      Validators.minLength(2),
+    ]),
+    houseNumber: new FormControl("", [
+      Validators.required,
+      Validators.minLength(1),
+    ]),
+    postcode: new FormControl("", [
+      Validators.required,
+      Validators.minLength(6),
+    ]),
+    phoneNumber: new FormControl("", [
+      Validators.required,
+      Validators.pattern("[0-9 ]{9}"),
+    ]),
+    email: new FormControl("", [Validators.required, Validators.email]),
   });
-  get firstName() {return this.checkoutForm.get("firstName");}
-  get lastName() {return this.checkoutForm.get("lastName");}
-  get infix() {return this.checkoutForm.get("infix");}
-  get address() {return this.checkoutForm.get("address");}
-  get houseNumber() {return this.checkoutForm.get("houseNumber");}
-  get postcode() {return this.checkoutForm.get("postcode");}
-  get phoneNumber() {return this.checkoutForm.get("phoneNumber");}
-  get email() {return this.checkoutForm.get("email");}
 
+  get firstName() {
+    return this.checkoutForm.get("firstName");
+  }
+  get lastName() {
+    return this.checkoutForm.get("lastName");
+  }
+  get infix() {
+    return this.checkoutForm.get("infix");
+  }
+  get address() {
+    return this.checkoutForm.get("address");
+  }
+  get houseNumber() {
+    return this.checkoutForm.get("houseNumber");
+  }
+  get postcode() {
+    return this.checkoutForm.get("postcode");
+  }
+  get phoneNumber() {
+    return this.checkoutForm.get("phoneNumber");
+  }
+  get email() {
+    return this.checkoutForm.get("email");
+  }
 
+  ngOnInit(): void {
+    if (this.loginService.isLoggedIn()) {
+      const email = this.loginService.getLoggedInEmail();
+      if (email) {
+        this.checkoutForm.patchValue({ email: email });
+      }
+    }
+  }
 
   protected onSubmit() {
-
     if (this.loginService.isLoggedIn()) {
       const userEmail = this.email?.value as string;
-      const subscription =
-      this.customUserService.loadUserByEmail(userEmail).subscribe({
-          error: (error: Error) => {
+      const appliedGiftcardsSignal = this.cartService.getAppliedGiftcards();
+      const appliedGiftcards = appliedGiftcardsSignal();
+      console.log("Applied giftcards:", appliedGiftcards);
 
-            this.error.set(error.message);
-          },
-          complete: () => {
-            const updatedUser = this.user();
-            if (updatedUser) {
-              console.log(updatedUser);
-              this.cartService.createOrder(updatedUser);
+      const subscription = this.customUserService
+        .loadUserByEmail(userEmail)
+        .subscribe({
+          next: (user) => {
+            if (appliedGiftcards.length > 0) {
+              const giftcardObservables = appliedGiftcards.map((giftcard) =>
+                this.cartService.applyGiftcard(giftcard.code).pipe(
+                  catchError((err) => {
+                    console.error(
+                      `Error applying giftcard ${giftcard.code}:`,
+                      err
+                    );
+                    return of(null);
+                  })
+                )
+              );
+
+              forkJoin(giftcardObservables).subscribe({
+                next: () => {
+                  this.cartService.createOrder(user);
+                  this.router.navigate([`userProfile/${userEmail}`]);
+                },
+                error: (err) => {
+                  console.error("Error applying giftcards:", err);
+                  alert("Could not apply one or more gift cards.");
+                },
+              });
+            } else {
+              this.cartService.createOrder(user);
               this.router.navigate([`userProfile/${userEmail}`]);
             }
+          },
+          error: (error: Error) => {
+            this.error.set(error.message);
+          },
+        });
 
-
-          }
-      });
       this.destroyRef.onDestroy(() => {
         subscription.unsubscribe();
-      })
-
-
+      });
     } else {
-
       this.loginRequest = true;
     }
+
     this.checkoutForm.reset();
   }
 
-
   onLoginButton() {
-    this.router.navigate(['/login']);
+    this.router.navigate(["/login"]);
   }
 
   onRegisterButton() {
-    this.router.navigate(['/register']);
+    this.router.navigate(["/register"]);
   }
 }
