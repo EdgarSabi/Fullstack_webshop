@@ -2,7 +2,7 @@
 import {Product} from '../models/product';
 import {HttpClient} from '@angular/common/http';
 import {environment} from '../../environments/environment';
-import {tap} from 'rxjs';
+import {Observable, tap} from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -11,6 +11,9 @@ export class ProductService {
   private products = signal<Product[]>([]);
   private httpClient=  inject(HttpClient);
   private product = signal<Product | null> (null)
+  private apiUrl = environment.apiUrl;
+
+  private productUrl = `${this.apiUrl}/products`;
 
   public getProducts(){
     return this.products.asReadonly();
@@ -46,6 +49,11 @@ export class ProductService {
       error: (err) => console.error('Error loading products:', err)
 
     }))
+  }
+
+  public createProduct(product: Product): Observable<Product> {
+    const productUrl = `${this.productUrl}/create`;
+    return this.httpClient.post<Product>(productUrl, product);
   }
 
 }
