@@ -12,6 +12,9 @@ import {ProductsByCategoryComponent} from './categories/products-by-category/pro
 import {RegisterComponent} from './user/register/register.component';
 import { MyGiftcardsComponent } from './giftcards/my-giftcards/my-giftcards.component';
 import { UserAuthGuard } from './guards/user-auth.guard';
+import { AdminAuthGuard } from './guards/admin-auth-guard.service';
+import { AdminComponent } from './admin/admin.component';
+import { AddProductComponent } from './admin/add-product/add-product.component';
 
 
 const canAccessUserProfile: CanMatchFn = (route, segments) => {
@@ -24,6 +27,15 @@ const canAccessUserProfile: CanMatchFn = (route, segments) => {
 }
 
 export const routes: Routes = [
+  {
+    path: 'admin',
+    component: AdminComponent,
+    children: [
+      { path: 'add-product', component: AddProductComponent }
+
+    ],
+    canActivate: [AdminAuthGuard]
+  },
   {
     path: "my-giftcards",
     component: MyGiftcardsComponent,

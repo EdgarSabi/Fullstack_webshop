@@ -6,8 +6,6 @@ import com.luxuryproductsholding.api.dto.ProductDTO;
 import com.luxuryproductsholding.api.models.Product;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -50,10 +48,23 @@ public class ProductController {
 
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @PostMapping("/create")
-    public ResponseEntity<String> CreateProduct(@RequestBody ProductDTO productDTO) {
-    this.productDAO.createProduct(productDTO);
+    public ResponseEntity<String> createProduct(@RequestBody ProductDTO productDTO) {
         productDAO.createProduct(productDTO);
         return ResponseEntity.ok("Created a Product");
+    }
+
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @PutMapping("/{id}")
+    public ResponseEntity<String> updateProduct(@PathVariable Long id, @RequestBody ProductDTO productDTO) {
+        productDAO.updateProduct(id, productDTO);
+        return ResponseEntity.ok("Product updated successfully");
+    }
+
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteProduct(@PathVariable Long id) {
+        productDAO.deleteProduct(id);
+        return ResponseEntity.ok("Product deleted successfully");
     }
 
 }

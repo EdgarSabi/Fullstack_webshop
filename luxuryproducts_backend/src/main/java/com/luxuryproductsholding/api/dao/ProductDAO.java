@@ -11,7 +11,6 @@ import jakarta.transaction.Transactional;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
-
 import java.util.List;
 import java.util.Optional;
 
@@ -21,12 +20,14 @@ public class ProductDAO {
     private final ProductRepository productRepository;
     private final ProductCategoryRepository productCategoryRepository;
     private final ProductSpecificationsRepository productSpecificationsRepository;
+    private final ImageUrlRepository imageUrlRepository;
 
     public ProductDAO(ProductRepository productRepository, ProductCategoryRepository productCategoryRepository,
-                      ProductSpecificationsRepository productSpecificationsRepository) {
+                      ProductSpecificationsRepository productSpecificationsRepository, ImageUrlRepository imageUrlRepository) {
         this.productRepository = productRepository;
         this.productCategoryRepository = productCategoryRepository;
         this.productSpecificationsRepository = productSpecificationsRepository;
+        this.imageUrlRepository = imageUrlRepository;
     }
 
     public List<Product> getAllProducts() {
@@ -89,9 +90,81 @@ public class ProductDAO {
 
          }
         throw new ResponseStatusException(
-                HttpStatus.NOT_FOUND, "coudn't create product"
+                HttpStatus.NOT_FOUND, "couldn't create product"
         );
+    }
 
+    @Transactional
+    public void updateProduct(Long productId, ProductDTO productDTO) {
+        Optional<Product> existingProductOpt = this.productRepository.findById(productId);
+        Optional<ProductCategory> productCategory = this.productCategoryRepository.findById(productDTO.categoryId);
+
+        if (existingProductOpt.isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "Product not found"
+            );
+        }
+
+        if (productCategory.isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "Product category not found"
+            );
+        }
+
+        Product existingProduct = existingProductOpt.get();
+
+        // Update product fields
+        existingProduct.setName(productDTO.name);
+        existingProduct.setManufacturer_code(productDTO.manufacturer_code);
+        existingProduct.setPrice(productDTO.price);
+        existingProduct.setDescription(productDTO.description);
+        existingProduct.setBrand(productDTO.brand);
+        existingProduct.setWarranty(productDTO.warranty);
+        existingProduct.setAmount(productDTO.amount);
+        existingProduct.setProductCategory(productCategory.get());
+        existingProduct.setGiftcard(productDTO.isGiftcard);
+
+        // Save updated product
+        this.productRepository.save(existingProduct);
+
+        // Clear existing specifications and add new ones
+        List<ProductSpecifications> existingSpecs = this.productSpecificationsRepository.findByProduct(existingProduct);
+        for (ProductSpecifications spec : existingSpecs) {
+            this.productSpecificationsRepository.delete(spec);
+        }
+
+        for (ProductSpecificationsDTO specDTO: productDTO.productSpecificationsDTO) {
+            ProductSpecifications productSpecifications = new ProductSpecifications(specDTO.name, specDTO.value, existingProduct);
+            this.productSpecificationsRepository.save(productSpecifications);
+        }
+
+    }
+
+    @Transactional
+    public void deleteProduct(Long productId) {
+        Optional<Product> productOpt = this.productRepository.findById(productId);
+
+        if (productOpt.isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "Product not found"
+            );
+        }
+
+        Product product = productOpt.get();
+
+        List<ProductSpecifications> specs = this.productSpecificationsRepository.findByProduct(product);
+        for (ProductSpecifications spec : specs) {
+            this.productSpecificationsRepository.delete(spec);
+        }
+
+        List<ImageUrl> imageUrls = product.getImageUrls();
+        if (imageUrls != null) {
+            for (ImageUrl imageUrl : imageUrls) {
+                this.imageUrlRepository.delete(imageUrl);
+            }
+        }
+
+        this.productRepository.delete(product);
     }
 
 }

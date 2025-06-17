@@ -66,6 +66,18 @@ export class LoginService {
     }
   }
 
+isAdmin(): boolean {
+  const token = localStorage.getItem("authToken");  
+  if (!token) return false;
+
+  try {
+    const payload = JSON.parse(atob(token.split(".")[1]));
+    return payload.role === "ROLE_ADMIN";  
+  } catch (e) {
+    console.error("❌ Ongeldige token:", e);
+    return false;
+  }
+}
   private saveTokenInLocalStorage(token: string) {
     localStorage.setItem("authToken", token);
   }
