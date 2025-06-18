@@ -2,18 +2,19 @@ package com.luxuryproductsholding.api.controller;
 
 import com.luxuryproductsholding.api.dao.ProductDAO;
 import com.luxuryproductsholding.api.dao.ProductSpecificationsDAO;
+import com.luxuryproductsholding.api.dao.VariantDAO;
 import com.luxuryproductsholding.api.dto.ProductDTO;
 import com.luxuryproductsholding.api.models.Product;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 
 @RestController
-@RequestMapping("/products")
 @CrossOrigin(origins = "http://localhost:4200")
+@RequestMapping("/products")
 public class ProductController {
 
     private  final ProductDAO productDAO;
@@ -30,15 +31,18 @@ public class ProductController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Product> getProductById(@PathVariable Long id) {
+    public ResponseEntity<Product> getProductById(@PathVariable Long id) { // ProductDTO
+//        Product product = this.productDAO.getProductById(id);
+//        ProductDTO dto = this.productDAO.mapToProductDTO(product);
+//        return ResponseEntity.ok(dto);
         return ResponseEntity.ok(this.productDAO.getProductById(id));
     }
 
 
-    @GetMapping(params = "categoryId")
-    public ResponseEntity<List<Product>> getAllProductsByCategoryId(@RequestParam Long categoryId) {
-        return ResponseEntity.ok(this.productDAO.getProductsByCategoryId(categoryId));
-    }
+//    @GetMapping(params = "categoryId")
+//    public ResponseEntity<List<Product>> getAllProductsByCategoryId(@RequestParam Long categoryId) {
+//        return ResponseEntity.ok(this.productDAO.getProductsByCategoryId(categoryId));
+//    }
 
     @GetMapping("/search")
     public ResponseEntity<List<Product>> searchProducts(@RequestParam("query") String query) {
@@ -46,25 +50,37 @@ public class ProductController {
         return ResponseEntity.ok(products);
     }
 
-    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @PostMapping("/create")
-    public ResponseEntity<String> createProduct(@RequestBody ProductDTO productDTO) {
-        productDAO.createProduct(productDTO);
-        return ResponseEntity.ok("Created a Product");
+    public ResponseEntity<Product> createProduct(@RequestBody ProductDTO productDTO) {
+        System.out.println("post create product works");
+    Product product = this.productDAO.createProduct(productDTO);
+        return ResponseEntity.ok(product); //"Created a Product"
     }
 
-    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
-    @PutMapping("/{id}")
-    public ResponseEntity<String> updateProduct(@PathVariable Long id, @RequestBody ProductDTO productDTO) {
-        productDAO.updateProduct(id, productDTO);
-        return ResponseEntity.ok("Product updated successfully");
+    @PutMapping("/update/{id}")
+    public ResponseEntity<Product> updateProduct(@PathVariable Long id, @RequestBody ProductDTO productDTO) {
+        Product product = this.productDAO.updateProduct(id, productDTO);
+        return ResponseEntity.ok(product);
     }
 
-    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @PostMapping("/test")
+    public ResponseEntity<String> testPost() {
+        return ResponseEntity.ok("POST route works");
+    }
+
+//    Suggestion for making the front-end able to process the created product data immediately
+//
+//    @PostMapping
+//    public ResponseEntity<ProductDTO> createProduct(@RequestBody ProductDTO product) {
+//        ProductDTO created = this.productDAO.createProduct(product);
+//        return ResponseEntity.ok(created);
+//    }
+
+
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteProduct(@PathVariable Long id) {
-        productDAO.deleteProduct(id);
-        return ResponseEntity.ok("Product deleted successfully");
+    public ResponseEntity<Void> deleteProduct(@PathVariable Long id) {
+        productDAO.deleteProductById(id);
+        return ResponseEntity.noContent().build();
     }
 
 }
