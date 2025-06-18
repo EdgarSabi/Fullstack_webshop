@@ -22,7 +22,7 @@ public class JWTUtil {
         return JWT.create()
                 .withSubject("User Details")
                 .withClaim("email", email)
-                .withClaim("role", role) //user.getRoles().stream().map(Enum::name).toList()
+                .withClaim("role", role)
                 .withIssuedAt(new Date())
                 .withExpiresAt(this.createExpirationDate())
                 .withIssuer("Duck Studios")
@@ -33,7 +33,7 @@ public class JWTUtil {
         return JWT.create()
                 .withSubject("Refresh Token")
                 .withClaim("email", email)
-                .withClaim("roles", role) //user.getRoles().stream().map(Enum::name).toList()
+                .withClaim("roles", role)
                 .withIssuedAt(new Date())
                 .withExpiresAt(this.createRefreshTokenExpirationDate())
                 .withIssuer("Duck Studios")
@@ -64,16 +64,6 @@ public class JWTUtil {
         appendableDate.setTime(new Date());
         appendableDate.add(Calendar.DAY_OF_MONTH, expirationDays);
         return appendableDate.getTime();
-    }
-
-    public String extractRole(String token) {
-        DecodedJWT jwt = JWT.require(Algorithm.HMAC256(secret))
-                .withSubject("User Details")
-                .withIssuer("Duck Studios")
-                .build()
-                .verify(token);
-
-        return jwt.getClaim("role").asString();
     }
 
     public String extractUserType(String userType) {

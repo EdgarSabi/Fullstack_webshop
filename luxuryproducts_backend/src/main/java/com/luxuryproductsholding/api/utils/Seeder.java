@@ -52,8 +52,8 @@ public class Seeder {
     }
 
     private void seedUser() {
-        CustomUser johndoe = new CustomUser("John", null, "Doe", "Johndoestreet", 00, "0000JD", "2000-01-01", "0612345678", "customer", "johndoe@mail.com", passwordEncoder.encode("Johndoe@password0")); //, Role.CUSTOMER
-        CustomUser admin = new CustomUser("admin", null, "admin", "admin", 00, "0000AD", "2000-01-01", "0612345689", "admin", "admin@mail.com", passwordEncoder.encode("Admin@password0")); //, Role.ADMIN
+        CustomUser johndoe = new CustomUser("John", null, "Doe", "Johndoestreet", 00, "0000JD", "2000-01-01", "0612345678", "customer", "johndoe@mail.com", passwordEncoder.encode("Johndoe@password0"));
+        CustomUser admin = new CustomUser("admin", null, "admin", "admin", 00, "0000AD", "2000-01-01", "0612345689", "admin", "admin@mail.com", passwordEncoder.encode("Admin@password0"));
 
         this.userRepository.saveAll(List.of(johndoe, admin));
     }

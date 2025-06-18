@@ -1,7 +1,5 @@
 package com.luxuryproductsholding.api.dto;
 
-import com.luxuryproductsholding.api.models.Role;
-
 public class AuthenticationDTO {
     public String firstName;
     public String infix;
@@ -14,11 +12,10 @@ public class AuthenticationDTO {
     public String userType;
     public String email;
     public String password;
-//    public Role role;
 
     public AuthenticationDTO(String firstName, String infix, String lastName, String address, Integer houseNumber,
                              String postcode, String dateOfBirth, String phoneNumber, String userType, String email,
-                             String password //, Role role
+                             String password
     ) {
         this.firstName = firstName;
         this.infix = infix;
@@ -31,6 +28,5 @@ public class AuthenticationDTO {
         this.userType = userType;
         this.email = email;
         this.password = password;
-//        this.role = role;
     }
 }

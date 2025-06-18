@@ -18,7 +18,6 @@ public class JWTFilter extends OncePerRequestFilter {
 
     private final UserService userService;
     private final JWTUtil jwtTokenUtil;
-//    String role = jwtTokenUtil.extractRole(jwt);
 
     public JWTFilter(UserService userService, JWTUtil jwtTokenUtil) {
         this.userService = userService;

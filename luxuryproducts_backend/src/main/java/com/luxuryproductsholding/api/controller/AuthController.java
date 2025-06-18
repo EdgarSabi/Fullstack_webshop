@@ -6,7 +6,6 @@ import com.luxuryproductsholding.api.dao.UserRepository;
 import com.luxuryproductsholding.api.dto.AuthenticationDTO;
 import com.luxuryproductsholding.api.dto.LoginResponse;
 import com.luxuryproductsholding.api.models.CustomUser;
-import com.luxuryproductsholding.api.models.Role;
 import com.luxuryproductsholding.api.services.CredentialValidator;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -74,12 +73,11 @@ public class AuthController {
                 authenticationDTO.userType,
                 authenticationDTO.email,
                 encodedPassword
-//                authenticationDTO.role
                 );
         userDAO.save(registerdCustomUser);
 
-        String token = jwtUtil.generateToken(registerdCustomUser.getEmail(), registerdCustomUser.getUserType()); //getRole().name()
-        String refreshToken = jwtUtil.generateRefreshToken(registerdCustomUser.getEmail(), registerdCustomUser.getUserType()); //getRole().name()
+        String token = jwtUtil.generateToken(registerdCustomUser.getEmail(), registerdCustomUser.getUserType());
+        String refreshToken = jwtUtil.generateRefreshToken(registerdCustomUser.getEmail(), registerdCustomUser.getUserType());
         LoginResponse loginResponse = new LoginResponse(registerdCustomUser.getEmail(), token, refreshToken);
 
         return ResponseEntity.ok(loginResponse);
@@ -114,7 +112,6 @@ public class AuthController {
         if (refreshToken != null && !refreshToken.isBlank()) {
             try {
                 String email = jwtUtil.validateTokenAndRetrieveSubject(refreshToken);
-//                String role = jwtUtil.extractRole(refreshToken);
                 String usertype = jwtUtil.extractUserType(refreshToken);
                 String newAccessToken = jwtUtil.generateToken(email, usertype);
                 String newRefreshToken = jwtUtil.generateRefreshToken(email, usertype);

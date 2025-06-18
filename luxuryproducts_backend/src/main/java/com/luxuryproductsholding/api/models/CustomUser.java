@@ -22,9 +22,6 @@ public class CustomUser {
     private String email;
     private String password;
 
-//    @Enumerated(EnumType.STRING)
-//    private Role role;
-
     @OneToMany(mappedBy = "user")
     @JsonManagedReference
     private List<Order> orders;
@@ -32,7 +29,7 @@ public class CustomUser {
     public CustomUser() {}
 
     public CustomUser(String firstName, String infix, String lastName, String address, Integer houseNumber, String postcode,
-                      String dateOfBirth, String phoneNumber, String userType, String email, String password //, Role role
+                      String dateOfBirth, String phoneNumber, String userType, String email, String password
     ) {
         this.firstName = firstName;
         this.infix = infix;
@@ -45,7 +42,6 @@ public class CustomUser {
         this.userType = userType;
         this.email = email;
         this.password = password;
-//        this.role = role;
     }
 
     public Long getUserId() {
@@ -143,14 +139,6 @@ public class CustomUser {
     public void setPassword(String password) {
         this.password = password;
     }
-
-//    public Role getRole() {
-//        return role;
-//    }
-//
-//    public void setRole(Role role) {
-//        this.role = role;
-//    }
 
     public List<Order> getOrders() {
         return orders;
