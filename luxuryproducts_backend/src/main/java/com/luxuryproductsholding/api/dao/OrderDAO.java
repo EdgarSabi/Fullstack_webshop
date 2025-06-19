@@ -2,9 +2,7 @@ package com.luxuryproductsholding.api.dao;
 
 import com.luxuryproductsholding.api.dto.OrderDTO;
 import com.luxuryproductsholding.api.dto.OrderItemDTO;
-import com.luxuryproductsholding.api.dto.UsedGiftcardDTO;
 import com.luxuryproductsholding.api.models.*;
-import com.luxuryproductsholding.api.services.GiftcardService;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
@@ -18,20 +16,15 @@ public class OrderDAO {
 
     private final OrderRepository orderRepository;
     private final UserRepository userRepository;
-    private final ProductRepository productRepository;
+    private final VariantRepository variantRepository;
     private final OrderItemRepository orderItemRepository;
-    private final GiftcardService giftcardService;
-    private final UsedGiftcardRepository usedGiftcardRepository;
 
-    public OrderDAO(OrderRepository orderRepository, UserRepository userRepository, 
-                   ProductRepository productRepository, OrderItemRepository orderItemRepository, 
-                   GiftcardService giftcardService, UsedGiftcardRepository usedGiftcardRepository) {
+    public OrderDAO(OrderRepository orderRepository, UserRepository userRepository,
+                    VariantRepository variantRepository, OrderItemRepository orderItemRepository) {
         this.orderRepository = orderRepository;
         this.userRepository = userRepository;
-        this.productRepository = productRepository;
+        this.variantRepository = variantRepository;
         this.orderItemRepository = orderItemRepository;
-        this.giftcardService = giftcardService;
-        this.usedGiftcardRepository = usedGiftcardRepository;
     }
 
     public List<Order> getAllOrders() {
@@ -54,6 +47,38 @@ public class OrderDAO {
 
     }
 
+//    public List<Order> getAllOrdersByUserId(Long userId) {
+//        List<Order> orders = this.orderRepository.findByUserUserId(userId);
+//        if (orders.isEmpty()) {
+//            throw new ResponseStatusException(
+//                    HttpStatus.NOT_FOUND, "No orders found with that user id");
+//        }
+//        return orders;
+//    }
+
+//    public void creatOrder(OrderDTO orderDTO) {
+//        Optional<CustomUser> user = this.userRepository.findById(orderDTO.userId);
+//        if (user.isPresent()) {
+//            Order order = new Order(
+//                    orderDTO.totalPrice,
+//                    orderDTO.date,
+//                    orderDTO.status,
+//                    user.get()
+//            );
+//            order = this.orderRepository.save(order);
+//            for(OrderItemDTO orderItemDTO: orderDTO.orderItemDTO) {
+//                Optional<Product> product = this.productRepository.findById(orderItemDTO.productId);
+//                OrderItem orderItem = new OrderItem(orderItemDTO.quantity, orderItemDTO.subtotal, order, product.get());
+//                this.orderItemRepository.save(orderItem);
+//            }
+//
+//            return;
+//        }
+//        throw new ResponseStatusException(
+//                HttpStatus.NOT_FOUND, "coudn't create order"
+//        );
+//    }
+
     public Order creatOrder(OrderDTO orderDTO) {
         Optional<CustomUser> userOptional = this.userRepository.findById(orderDTO.userId);
 
@@ -71,75 +96,44 @@ public class OrderDAO {
         order = this.orderRepository.save(order);
 
         for (OrderItemDTO orderItemDTO : orderDTO.orderItems) {
-            Optional<Product> productOptional = this.productRepository.findById(orderItemDTO.productId);
+            Optional<Variant> variantOptional = this.variantRepository.findById(orderItemDTO.variantId);
 
-            if (productOptional.isEmpty()) {
-                throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found with ID: " + orderItemDTO.productId);
+            if (variantOptional.isEmpty()) {
+                throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Variant not found with ID: " + orderItemDTO.variantId);
             }
 
-            Product product = productOptional.get();
-            OrderItem orderItem = new OrderItem(orderItemDTO.orderItemId, orderItemDTO.quantity, orderItemDTO.subtotal, order, product);
-
-            if (product.isGiftcard()) {
-                List<Giftcard> giftcards = new ArrayList<>();
-                OrderItem savedOrderItem = orderItemRepository.save(orderItem);
-
-                for (int i = 0; i < orderItemDTO.quantity; i++) {
-                    Giftcard giftcard = giftcardService.createGiftcard(
-                            product.getId(),
-                            user.getUserId(),
-                            product.getPrice(),
-                            savedOrderItem
-                    );
-                    giftcards.add(giftcard);
-                }
-                orderItem.setGiftcards(giftcards);
-            }
-
-            if (orderDTO.appliedGiftcardCode != null && orderDTO.giftcardAmount != null) {
-                try {
-                    Giftcard giftcard = giftcardService.updateGiftcardBalance(
-                            orderDTO.appliedGiftcardCode,
-                            orderDTO.giftcardAmount
-                    );
-
-                    UsedGiftcard usedGiftcard = new UsedGiftcard(giftcard, order, orderDTO.giftcardAmount);
-                    usedGiftcardRepository.save(usedGiftcard);
-                    order.addUsedGiftcard(usedGiftcard);
-                } catch (RuntimeException e) {
-                    throw new ResponseStatusException(
-                            HttpStatus.BAD_REQUEST,
-                            "Gift card error: " + e.getMessage()
-                    );
-                }
-            }
-
-            if (orderDTO.usedGiftcards != null && !orderDTO.usedGiftcards.isEmpty()) {
-                for (UsedGiftcardDTO usedGiftcardDTO : orderDTO.usedGiftcards) {
-                    try {
-                        Giftcard giftcard = giftcardService.updateGiftcardBalance(
-                                usedGiftcardDTO.giftcardCode,
-                                usedGiftcardDTO.amountUsed
-                        );
-
-                        UsedGiftcard usedGiftcard = new UsedGiftcard(giftcard, order, usedGiftcardDTO.amountUsed);
-                        usedGiftcardRepository.save(usedGiftcard);
-                        order.addUsedGiftcard(usedGiftcard);
-                    } catch (RuntimeException e) {
-                        throw new ResponseStatusException(
-                                HttpStatus.BAD_REQUEST,
-                                "Gift card error: " + e.getMessage()
-                        );
-                    }
-                }
-            }
-
-
-
-            orderItemRepository.save(orderItem);
+            Variant variant = variantOptional.get();
+            OrderItem orderItem = new OrderItem(orderItemDTO.orderItemId, orderItemDTO.quantity, orderItemDTO.subtotal, order, variant);
+            this.orderItemRepository.save(orderItem);
         }
 
         return order;
     }
+
+//    public Order creatOrder(OrderDTO orderDTO) {
+//        CustomUser user = this.userRepository.findById(orderDTO.userId)
+//                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found with ID: " + orderDTO.userId));
+//
+//        // Create new order with basic info and user reference
+//        Order order = new Order(orderDTO.totalPrice, orderDTO.date, orderDTO.status, user);
+//
+//        // Build list of orderItems linked to this order
+//        List<OrderItem> orderItems = new ArrayList<>();
+//
+//        for (OrderItemDTO dto : orderDTO.orderItems) {
+//            Variant variant = this.variantRepository.findById(dto.variantId)
+//                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Variant not found with ID: " + dto.variantId));
+//
+//            OrderItem orderItem = new OrderItem(dto.orderItemId, dto.quantity, dto.subtotal, order, variant);
+//            orderItems.add(orderItem);
+//        }
+//
+//        // Set orderItems to the order (establish bidirectional relation)
+//        order.setOrderItems(orderItems);
+//
+//        // Save order + cascade save orderItems due to cascade ALL
+//        return this.orderRepository.save(order);
+//    }
+
 
 }
