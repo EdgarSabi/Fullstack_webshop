@@ -14,11 +14,6 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import org.springframework.web.cors.CorsConfiguration;
-import org.springframework.web.cors.CorsConfigurationSource;
-import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-
-import java.util.List;
 
 @Configuration
 @EnableWebSecurity
@@ -41,15 +36,18 @@ public class SecurityConfig {
                 .userDetailsService(userService)
                 .addFilterBefore(filter, UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests((auth) -> auth
+                    .requestMatchers("/products/create").hasAuthority("ROLE_ADMIN")
+
                     .requestMatchers("/auth/**").permitAll()
                     .requestMatchers("/products/**").permitAll()
-                    .requestMatchers("/variants/**").permitAll()
-                    .requestMatchers("/users/**").permitAll()
-                    .requestMatchers("/orders/**").permitAll()
-                    .requestMatchers("/admin/**").permitAll()
                     .requestMatchers("/productCategories/**").permitAll()
                     .requestMatchers("/images/**").permitAll()
+                    .requestMatchers("/giftcards/**").permitAll()
+
                     .requestMatchers("/error").anonymous()
+
+                    .requestMatchers("/orders").authenticated()
+
                     .anyRequest().authenticated()
                 )
                 .build();
@@ -63,25 +61,6 @@ public class SecurityConfig {
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration authenticationConfiguration) throws Exception {
         return authenticationConfiguration.getAuthenticationManager();
-    }
-
-    @Bean
-    public CorsConfigurationSource corsConfigurationSource() {
-        CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:4200")); // Angular dev server
-        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-        config.setAllowedHeaders(List.of("*"));
-//        config.setAllowedHeaders(List.of(
-//                "Content-Type",
-//                "Authorization",
-//                "X-Requested-With",
-//                "Accept"
-//        ));
-        config.setAllowCredentials(true);
-
-        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", config);
-        return source;
     }
 }
 

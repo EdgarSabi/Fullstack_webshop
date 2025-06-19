@@ -4,7 +4,6 @@ import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -12,7 +11,8 @@ import java.util.List;
 public class Product {
     @Id
     @GeneratedValue
-    private Long productId;
+    @Column(name = "product_id")
+    private Long id;
 
     private String name;
     private String manufacturer_code;
@@ -23,23 +23,25 @@ public class Product {
     private Integer amount;
 
 
-//    @ManyToOne(cascade = CascadeType.MERGE)
-//    @JsonBackReference
-//    private ProductCategory productCategory;
+    @ManyToOne(cascade = CascadeType.MERGE)
+    @JsonBackReference
+    private ProductCategory productCategory;
 
-    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "product")
     @JsonManagedReference
     private List<ProductSpecifications> productSpecifications;
 
-    @OneToMany( mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true) //, fetch = FetchType.EAGER
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL)
     @JsonManagedReference
-    private List<Variant> variants;
+    private List<Giftcard> giftcards;
+
+    private boolean isGiftcard;
 
 //    @OneToMany(mappedBy = "product")
 //    @JsonManagedReference
 //    private List<OrderItem> orderItems;
 
-    @OneToMany(mappedBy= "product", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy= "product")
     @JsonManagedReference
     private List<ImageUrl> imageUrls;
 
@@ -48,8 +50,7 @@ public class Product {
     public Product() {}
 
     public Product(String name, String manufacturer_code, Double price, String description, String brand,
-                   String warranty, Integer amount//, ProductCategory productCategory
-                   ) {
+                   String warranty, Integer amount, ProductCategory productCategory, boolean isGiftcard) {
         this.name = name;
         this.manufacturer_code = manufacturer_code;
         this.price = price;
@@ -57,26 +58,26 @@ public class Product {
         this.brand = brand;
         this.warranty = warranty;
         this.amount = amount;
-//        this.productCategory = productCategory;
-
-
+        this.productCategory = productCategory;
+        this.isGiftcard = isGiftcard;
     }
 
 
-//    public ProductCategory getProductCategory() {
-//        return productCategory;
-//    }
-//
-//    public void setProductCategory(ProductCategory productCategory) {
-//        this.productCategory = productCategory;
-//    }
 
-    public Long getProductId() {
-        return productId;
+    public ProductCategory getProductCategory() {
+        return productCategory;
     }
 
-    public void setProductId(Long productId) {
-        this.productId = productId;
+    public void setProductCategory(ProductCategory productCategory) {
+        this.productCategory = productCategory;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long product_id) {
+        this.id = product_id;
     }
 
     public String getName() {
@@ -135,19 +136,35 @@ public class Product {
         this.amount = amount;
     }
 
-    public List<ProductSpecifications> getProductSpecifications() {
-        return productSpecifications;
-    }
-
-    public void setProductSpecifications(List<ProductSpecifications> productSpecifications) {
-        this.productSpecifications = productSpecifications;
-    }
-
     public List<ImageUrl> getImageUrls() {
         return imageUrls;
     }
 
     public void setImageUrls(List<ImageUrl> imageUrls) {
         this.imageUrls = imageUrls;
+    }
+
+    public boolean isGiftcard() {
+        return isGiftcard;
+    }
+
+    public void setGiftcard(boolean giftcard) {
+        isGiftcard = giftcard;
+    }
+
+    public List<Giftcard> getGiftcards() {
+        return giftcards;
+    }
+
+    public void setGiftcards(List<Giftcard> giftcards) {
+        this.giftcards = giftcards;
+    }
+
+    public List<ProductSpecifications> getProductSpecifications() {
+        return productSpecifications;
+    }
+
+    public void setProductSpecifications(List<ProductSpecifications> productSpecifications) {
+        this.productSpecifications = productSpecifications;
     }
 }

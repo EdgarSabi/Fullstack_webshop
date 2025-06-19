@@ -2,7 +2,12 @@ package com.luxuryproductsholding.api.models;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 
 @Entity(name= "users")
@@ -10,6 +15,7 @@ public class CustomUser {
     @Id
     @GeneratedValue
     private Long userId;
+
     private String firstName;
     private String infix;
     private String lastName;
@@ -26,11 +32,17 @@ public class CustomUser {
     @JsonManagedReference
     private List<Order> orders;
 
+    @OneToMany(mappedBy = "cardUser", cascade = CascadeType.ALL)
+    @JsonManagedReference
+    private List<Giftcard> giftcards = new ArrayList<>();
+
+    private boolean isAdmin;
+
     public CustomUser() {}
 
     public CustomUser(String firstName, String infix, String lastName, String address, Integer houseNumber, String postcode,
-                      String dateOfBirth, String phoneNumber, String userType, String email, String password
-    ) {
+                      String dateOfBirth, String phoneNumber, String userType, boolean isAdmin, String email, String password
+                ) {
         this.firstName = firstName;
         this.infix = infix;
         this.lastName = lastName;
@@ -39,9 +51,26 @@ public class CustomUser {
         this.postcode = postcode;
         this.dateOfBirth = dateOfBirth;
         this.phoneNumber = phoneNumber;
-        this.userType = userType;
+        this.userType = isAdmin ? "ROLE_ADMIN" : "ROLE_USER";;
+        this.isAdmin = isAdmin;
         this.email = email;
         this.password = password;
+
+    }
+
+    public CustomUser(String email, String password, boolean isAdmin) {
+        this.email = email;
+        this.password = password;
+        this.isAdmin = isAdmin;
+        this.userType = isAdmin ? "ROLE_ADMIN" : "ROLE_USER";
+        this.firstName = "Default";
+        this.lastName = "User";
+        this.infix = "";
+        this.address = "Defaultstraat";
+        this.houseNumber = 1;
+        this.postcode = "1234AB";
+        this.dateOfBirth = "2000-01-01";
+        this.phoneNumber = "0612345678";
     }
 
     public Long getUserId() {
@@ -146,5 +175,25 @@ public class CustomUser {
 
     public void setOrders(List<Order> orders) {
         this.orders = orders;
+    }
+
+    public List<Giftcard> getGiftcards() {
+        return giftcards;
+    }
+
+    public void setGiftcards(List<Giftcard> giftcards) {
+        this.giftcards = giftcards;
+    }
+
+    public Collection<GrantedAuthority> getAuthorities() {
+        return Collections.singletonList(new SimpleGrantedAuthority(userType));
+    }
+
+    public boolean isAdmin() {
+        return isAdmin;
+    }
+
+    public void setAdmin(boolean admin) {
+        isAdmin = admin;
     }
 }

@@ -11,5 +11,4 @@ import java.util.Optional;
 public interface OrderRepository extends JpaRepository<Order, Long> {
 //    List<Order> findByUser(User user);
     Optional<List<Order>> findByUserUserId(Long userId);
-//    List<Order> findByUserUserId(Long userId);
 }

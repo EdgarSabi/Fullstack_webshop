@@ -1,6 +1,5 @@
 package com.luxuryproductsholding.api.controller;
 
-import com.auth0.jwt.exceptions.JWTVerificationException;
 import com.luxuryproductsholding.api.config.JWTUtil;
 import com.luxuryproductsholding.api.dao.UserRepository;
 import com.luxuryproductsholding.api.dto.AuthenticationDTO;
@@ -16,8 +15,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.Map;
-
 @RestController
 @CrossOrigin(origins = "http://localhost:4200")
 @RequestMapping("/auth")
@@ -27,7 +24,7 @@ public class AuthController {
     private final JWTUtil jwtUtil;
     private final AuthenticationManager authManager;
     private final PasswordEncoder passwordEncoder;
-    private final CredentialValidator validator;
+    private CredentialValidator validator;
 
     public AuthController(UserRepository userDAO, JWTUtil jwtUtil, AuthenticationManager authManager,
                           PasswordEncoder passwordEncoder, CredentialValidator validator) {
@@ -61,25 +58,33 @@ public class AuthController {
         }
         String encodedPassword = passwordEncoder.encode(authenticationDTO.password);
 
+        String role = authenticationDTO.isAdmin() ? "ROLE_ADMIN" : "ROLE_USER";
+
+//        CustomUser registerdCustomUser = new CustomUser(
+//                authenticationDTO.firstName,
+//                authenticationDTO.infix,
+//                authenticationDTO.lastName,
+//                authenticationDTO.address,
+//                authenticationDTO.houseNumber,
+//                authenticationDTO.postcode,
+//                authenticationDTO.dateOfBirth,
+//                authenticationDTO.phoneNumber,
+//                authenticationDTO.isAdmin,
+//                authenticationDTO.email,
+//                encodedPassword
+//                );
+
         CustomUser registerdCustomUser = new CustomUser(
-                authenticationDTO.firstName,
-                authenticationDTO.infix,
-                authenticationDTO.lastName,
-                authenticationDTO.address,
-                authenticationDTO.houseNumber,
-                authenticationDTO.postcode,
-                authenticationDTO.dateOfBirth,
-                authenticationDTO.phoneNumber,
-                authenticationDTO.userType,
                 authenticationDTO.email,
-                encodedPassword
-                );
-        userDAO.save(registerdCustomUser);
+                encodedPassword,
+                authenticationDTO.isAdmin()
+        );
+
 
         String token = jwtUtil.generateToken(registerdCustomUser.getEmail(), registerdCustomUser.getUserType());
-        String refreshToken = jwtUtil.generateRefreshToken(registerdCustomUser.getEmail(), registerdCustomUser.getUserType());
-        LoginResponse loginResponse = new LoginResponse(registerdCustomUser.getEmail(), token, refreshToken);
+        userDAO.save(registerdCustomUser);
 
+        LoginResponse loginResponse = new LoginResponse(registerdCustomUser.getEmail(), token, registerdCustomUser.getUserType());
         return ResponseEntity.ok(loginResponse);
     }
 
@@ -90,12 +95,12 @@ public class AuthController {
                     new UsernamePasswordAuthenticationToken(body.email, body.password);
 
             authManager.authenticate(authInputToken);
+            CustomUser customUser = userDAO.findByEmail(body.getEmail());
 
-            String token = jwtUtil.generateToken(body.email, body.userType);
-            String refreshToken = jwtUtil.generateRefreshToken(body.email, body.userType);
-            CustomUser customUser = userDAO.findByEmail(body.email);
-            LoginResponse loginResponse = new LoginResponse(customUser.getEmail(), token, refreshToken);
+            String role = customUser.getUserType();
+            String token = jwtUtil.generateToken(body.email, role);
 
+            LoginResponse loginResponse = new LoginResponse(customUser.getEmail(), token, role);
 
             return ResponseEntity.ok(loginResponse);
 
@@ -105,26 +110,5 @@ public class AuthController {
             );
         }
     }
-
-    @PostMapping("/refresh-token")
-    public ResponseEntity<LoginResponse> refreshAccessToken(@RequestBody Map<String, String> request) {
-        String refreshToken = request.get("refreshToken");
-        if (refreshToken != null && !refreshToken.isBlank()) {
-            try {
-                String email = jwtUtil.validateTokenAndRetrieveSubject(refreshToken);
-                String usertype = jwtUtil.extractUserType(refreshToken);
-                String newAccessToken = jwtUtil.generateToken(email, usertype);
-                String newRefreshToken = jwtUtil.generateRefreshToken(email, usertype);
-                LoginResponse response = new LoginResponse(email, newAccessToken, newRefreshToken);
-                return ResponseEntity.ok(response);
-            } catch (JWTVerificationException e) {
-                throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid refresh token");
-            }
-        } else {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Refresh token is missing or invalid");
-        }
-    }
-
-
 
 }
