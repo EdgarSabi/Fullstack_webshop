@@ -7,17 +7,28 @@ public class OrderItemDTO {
     public Integer quantity;
     public Double subtotal;
 
-    @JsonAlias("variant_id")
-    public long variantId;
+    @JsonAlias("product_id")
+    public long productId;
 
     @JsonAlias("order_id")
     public long orderId;
 
-    public OrderItemDTO( long orderItemId, Integer quantity, Double subtotal, long variantId, long orderId) {
+    public OrderItemDTO(Integer quantity, Double subtotal, long productId, long orderId) {
+        this.quantity = quantity;
+        this.subtotal = subtotal;
+        this.productId = productId;
+        this.orderId = orderId;
+    }
+
+    public OrderItemDTO( long orderItemId, Integer quantity, Double subtotal, long productId, long orderId) {
         this.orderItemId = orderItemId;
         this.quantity = quantity;
         this.subtotal = subtotal;
-        this.variantId = variantId;
+        this.productId = productId;
         this.orderId = orderId;
+    }
+
+    public OrderItemDTO() {
+
     }
 }

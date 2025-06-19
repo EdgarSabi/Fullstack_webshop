@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
 import java.util.List;
 @Entity(name="UserOrder")
 public class Order {
@@ -18,9 +19,13 @@ public class Order {
     @JsonBackReference
     private CustomUser user;
 
-    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @OneToMany(mappedBy = "order")
     @JsonManagedReference
     private List<OrderItem> orderItems;
+
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
+    @JsonManagedReference
+    private List<UsedGiftcard> usedGiftcards = new ArrayList<>();
 
 
     public Order() {}
@@ -30,7 +35,6 @@ public class Order {
         this.date = date;
         this.status = status;
         this.user = user;
-
     }
 
     public Long getOrderId() {
@@ -79,5 +83,17 @@ public class Order {
 
     public void setOrderItems(List<OrderItem> orderItems) {
         this.orderItems = orderItems;
+    }
+
+    public List<UsedGiftcard> getUsedGiftcards() {
+        return usedGiftcards;
+    }
+
+    public void setUsedGiftcards(List<UsedGiftcard> usedGiftcards) {
+        this.usedGiftcards = usedGiftcards;
+    }
+
+    public void addUsedGiftcard(UsedGiftcard usedGiftcard) {
+        this.usedGiftcards.add(usedGiftcard);
     }
 }

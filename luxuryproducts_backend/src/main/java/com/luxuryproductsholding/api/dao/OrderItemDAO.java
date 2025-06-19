@@ -8,12 +8,12 @@ import java.util.List;
 @Component
 public class OrderItemDAO {
 
-    private final VariantRepository variantRepository;
+    private final ProductRepository productRepository;
     private final OrderItemRepository orderItemRepository;
     private final OrderRepository orderRepository;
 
-    public OrderItemDAO(VariantRepository variantRepository, OrderItemRepository orderItemRepository, OrderRepository orderRepository) {
-        this.variantRepository = variantRepository;
+    public OrderItemDAO(ProductRepository productRepository, OrderItemRepository orderItemRepository, OrderRepository orderRepository) {
+        this.productRepository = productRepository;
         this.orderItemRepository = orderItemRepository;
         this.orderRepository = orderRepository;
     }

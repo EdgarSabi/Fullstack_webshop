@@ -1,8 +1,0 @@
-Dockerfile
-.gitignore
-.git
-target
-*.log
-*.md
-.idea
-.vscode
