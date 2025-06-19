@@ -24,7 +24,7 @@ public class AccountInitializer {
                     passwordEncoder,
                     "admin@testemail.com",
                     "Ducks123!",
-                    true
+                    "admin"
             );
 
             createAccount(
@@ -32,19 +32,19 @@ public class AccountInitializer {
                     passwordEncoder,
                     "user@testemail.com",
                     "Ducks123!",
-                    false
+                    "customer"
             );
         };
     }
 
     private void createAccount(UserRepository userRepository, PasswordEncoder passwordEncoder,
-                               String email, String password, boolean isAdmin) {
+                               String email, String password, String userType) {
         CustomUser existingUser = userRepository.findByEmail(email);
         if (existingUser == null) {
             CustomUser user = new CustomUser(
                     email,
                     passwordEncoder.encode(password),
-                    isAdmin
+                    userType
             );
             userRepository.save(user);
         }

@@ -59,20 +59,21 @@ public class CustomUser {
 
     }
 
-//    public CustomUser(String email, String password, boolean isAdmin) {
-//        this.email = email;
-//        this.password = password;
+    public CustomUser(String email, String password, String userType) {
+        this.email = email;
+        this.password = password;
 //        this.isAdmin = isAdmin;
 //        this.userType = isAdmin ? "ROLE_ADMIN" : "ROLE_USER";
-//        this.firstName = "Default";
-//        this.lastName = "User";
-//        this.infix = "";
-//        this.address = "Defaultstraat";
-//        this.houseNumber = 1;
-//        this.postcode = "1234AB";
-//        this.dateOfBirth = "2000-01-01";
-//        this.phoneNumber = "0612345678";
-//    }
+        this.userType = userType;
+        this.firstName = "Default";
+        this.lastName = "User";
+        this.infix = "";
+        this.address = "Defaultstraat";
+        this.houseNumber = 1;
+        this.postcode = "1234AB";
+        this.dateOfBirth = "2000-01-01";
+        this.phoneNumber = "0612345678";
+    }
 
     public Long getUserId() {
         return userId;
