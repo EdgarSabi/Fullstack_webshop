@@ -15,7 +15,6 @@ public class CustomUser {
     @Id
     @GeneratedValue
     private Long userId;
-
     private String firstName;
     private String infix;
     private String lastName;
@@ -36,12 +35,13 @@ public class CustomUser {
     @JsonManagedReference
     private List<Giftcard> giftcards = new ArrayList<>();
 
-    private boolean isAdmin;
+//    private boolean isAdmin;
 
     public CustomUser() {}
 
     public CustomUser(String firstName, String infix, String lastName, String address, Integer houseNumber, String postcode,
-                      String dateOfBirth, String phoneNumber, String userType, boolean isAdmin, String email, String password
+                      String dateOfBirth, String phoneNumber, String userType//, boolean isAdmin
+            , String email, String password
                 ) {
         this.firstName = firstName;
         this.infix = infix;
@@ -51,27 +51,28 @@ public class CustomUser {
         this.postcode = postcode;
         this.dateOfBirth = dateOfBirth;
         this.phoneNumber = phoneNumber;
-        this.userType = isAdmin ? "ROLE_ADMIN" : "ROLE_USER";;
-        this.isAdmin = isAdmin;
+        this.userType = userType;
+//        this.userType = isAdmin ? "ROLE_ADMIN" : "ROLE_USER";
+//        this.isAdmin = isAdmin ? "ROLE_ADMIN" : "ROLE_USER";
         this.email = email;
         this.password = password;
 
     }
 
-    public CustomUser(String email, String password, boolean isAdmin) {
-        this.email = email;
-        this.password = password;
-        this.isAdmin = isAdmin;
-        this.userType = isAdmin ? "ROLE_ADMIN" : "ROLE_USER";
-        this.firstName = "Default";
-        this.lastName = "User";
-        this.infix = "";
-        this.address = "Defaultstraat";
-        this.houseNumber = 1;
-        this.postcode = "1234AB";
-        this.dateOfBirth = "2000-01-01";
-        this.phoneNumber = "0612345678";
-    }
+//    public CustomUser(String email, String password, boolean isAdmin) {
+//        this.email = email;
+//        this.password = password;
+//        this.isAdmin = isAdmin;
+//        this.userType = isAdmin ? "ROLE_ADMIN" : "ROLE_USER";
+//        this.firstName = "Default";
+//        this.lastName = "User";
+//        this.infix = "";
+//        this.address = "Defaultstraat";
+//        this.houseNumber = 1;
+//        this.postcode = "1234AB";
+//        this.dateOfBirth = "2000-01-01";
+//        this.phoneNumber = "0612345678";
+//    }
 
     public Long getUserId() {
         return userId;
@@ -189,11 +190,11 @@ public class CustomUser {
         return Collections.singletonList(new SimpleGrantedAuthority(userType));
     }
 
-    public boolean isAdmin() {
-        return isAdmin;
-    }
-
-    public void setAdmin(boolean admin) {
-        isAdmin = admin;
-    }
+//    public boolean isAdmin() {
+//        return isAdmin;
+//    }
+//
+//    public void setAdmin(boolean admin) {
+//        isAdmin = admin;
+//    }
 }

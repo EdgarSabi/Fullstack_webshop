@@ -12,7 +12,7 @@ public class Product {
     @Id
     @GeneratedValue
     @Column(name = "product_id")
-    private Long id;
+    private Long productId;
 
     private String name;
     private String manufacturer_code;
@@ -23,11 +23,11 @@ public class Product {
     private Integer amount;
 
 
-    @ManyToOne(cascade = CascadeType.MERGE)
-    @JsonBackReference
-    private ProductCategory productCategory;
+//    @ManyToOne(cascade = CascadeType.MERGE)
+//    @JsonBackReference
+//    private ProductCategory productCategory;
 
-    @OneToMany(mappedBy = "product")
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference
     private List<ProductSpecifications> productSpecifications;
 
@@ -35,13 +35,17 @@ public class Product {
     @JsonManagedReference
     private List<Giftcard> giftcards;
 
+    @OneToMany( mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
+    private List<Variant> variants;
+
     private boolean isGiftcard;
 
 //    @OneToMany(mappedBy = "product")
 //    @JsonManagedReference
 //    private List<OrderItem> orderItems;
 
-    @OneToMany(mappedBy= "product")
+    @OneToMany(mappedBy= "product", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference
     private List<ImageUrl> imageUrls;
 
@@ -50,7 +54,8 @@ public class Product {
     public Product() {}
 
     public Product(String name, String manufacturer_code, Double price, String description, String brand,
-                   String warranty, Integer amount, ProductCategory productCategory, boolean isGiftcard) {
+                   String warranty, Integer amount//, ProductCategory productCategory
+            , boolean isGiftcard) {
         this.name = name;
         this.manufacturer_code = manufacturer_code;
         this.price = price;
@@ -58,26 +63,27 @@ public class Product {
         this.brand = brand;
         this.warranty = warranty;
         this.amount = amount;
-        this.productCategory = productCategory;
+//        this.productCategory = productCategory;
         this.isGiftcard = isGiftcard;
     }
 
 
 
-    public ProductCategory getProductCategory() {
-        return productCategory;
+//    public ProductCategory getProductCategory() {
+//        return productCategory;
+//    }
+//
+//    public void setProductCategory(ProductCategory productCategory) {
+//        this.productCategory = productCategory;
+//    }
+
+
+    public Long getProductId() {
+        return productId;
     }
 
-    public void setProductCategory(ProductCategory productCategory) {
-        this.productCategory = productCategory;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long product_id) {
-        this.id = product_id;
+    public void setProductId(Long productId) {
+        this.productId = productId;
     }
 
     public String getName() {

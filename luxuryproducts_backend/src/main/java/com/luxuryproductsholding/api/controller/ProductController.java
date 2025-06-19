@@ -35,10 +35,10 @@ public class ProductController {
     }
 
 
-    @GetMapping(params = "categoryId")
-    public ResponseEntity<List<Product>> getAllProductsByCategoryId(@RequestParam Long categoryId) {
-        return ResponseEntity.ok(this.productDAO.getProductsByCategoryId(categoryId));
-    }
+//    @GetMapping(params = "categoryId")
+//    public ResponseEntity<List<Product>> getAllProductsByCategoryId(@RequestParam Long categoryId) {
+//        return ResponseEntity.ok(this.productDAO.getProductsByCategoryId(categoryId));
+//    }
 
     @GetMapping("/search")
     public ResponseEntity<List<Product>> searchProducts(@RequestParam("query") String query) {
@@ -46,24 +46,33 @@ public class ProductController {
         return ResponseEntity.ok(products);
     }
 
-    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+//    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @PostMapping("/create")
-    public ResponseEntity<String> createProduct(@RequestBody ProductDTO productDTO) {
-        productDAO.createProduct(productDTO);
-        return ResponseEntity.ok("Created a Product");
+    public ResponseEntity<Product> createProduct(@RequestBody ProductDTO productDTO) {
+        System.out.println("post create product works");
+        Product product = this.productDAO.createProduct(productDTO);
+        return ResponseEntity.ok(product);
+//        productDAO.createProduct(productDTO);
+//        return ResponseEntity.ok("Created a Product");
     }
 
-    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
-    @PutMapping("/{id}")
-    public ResponseEntity<String> updateProduct(@PathVariable Long id, @RequestBody ProductDTO productDTO) {
-        productDAO.updateProduct(id, productDTO);
-        return ResponseEntity.ok("Product updated successfully");
+//    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+//    @PutMapping("/{id}")
+//    public ResponseEntity<String> updateProduct(@PathVariable Long id, @RequestBody ProductDTO productDTO) {
+//        productDAO.updateProduct(id, productDTO);
+//        return ResponseEntity.ok("Product updated successfully");
+//    }
+
+    @PutMapping("/update/{id}")
+    public ResponseEntity<Product> updateProduct(@PathVariable Long id, @RequestBody ProductDTO productDTO) {
+        Product product = this.productDAO.updateProduct(id, productDTO);
+        return ResponseEntity.ok(product);
     }
 
-    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+//    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteProduct(@PathVariable Long id) {
-        productDAO.deleteProduct(id);
+        productDAO.deleteProductById(id);
         return ResponseEntity.ok("Product deleted successfully");
     }
 
