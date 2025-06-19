@@ -3,9 +3,6 @@ package com.luxuryproductsholding.api.models;
 import com.fasterxml.jackson.annotation.*;
 import jakarta.persistence.*;
 
-import java.util.ArrayList;
-import java.util.List;
-
 @Entity
 @JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "orderItemId")
 
@@ -18,35 +15,23 @@ public class OrderItem {
 
     @ManyToOne(cascade = CascadeType.MERGE)
 //    @JsonBackReference
-    private Product product;
+    private Variant variant;
 
     @ManyToOne(cascade = CascadeType.MERGE)
 //    @JsonBackReference
     private Order order;
 
-    @OneToMany(cascade = CascadeType.ALL)
-    @JoinColumn(name = "order_item_id")
-    private List<Giftcard> giftcards = new ArrayList<>();
 
 
     public OrderItem() {}
 
-    public OrderItem( long orderItemId,Integer quantity, Double subtotal, Order order, Product product) {
+    public OrderItem( long orderItemId, Integer quantity, Double subtotal, Order order, Variant variant) {
         this.orderItemId = orderItemId;
         this.quantity = quantity;
         this.subtotal = subtotal;
         this.order = order;
-        this.product = product;
+        this.variant = variant;
     }
-
-    public void setGiftcards(List<Giftcard> giftcards) {
-        this.giftcards = giftcards;
-    }
-
-    public void addGiftcard(Giftcard giftcard) {
-        this.giftcards.add(giftcard);
-    }
-
 
     public Long getOrderItemId() {
         return orderItemId;
@@ -72,12 +57,12 @@ public class OrderItem {
         this.subtotal = subtotal;
     }
 
-    public Product getProduct() {
-        return product;
+    public Variant getVariant() {
+        return variant;
     }
 
-    public void setProduct(Product product) {
-        this.product = product;
+    public void setVariant(Variant variant) {
+        this.variant = variant;
     }
 
     public Order geOrder() {

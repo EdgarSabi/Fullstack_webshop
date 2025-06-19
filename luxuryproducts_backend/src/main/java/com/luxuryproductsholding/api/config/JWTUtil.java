@@ -29,6 +29,18 @@ public class JWTUtil {
                 .sign(Algorithm.HMAC256(secret));
     }
 
+    public String generateRefreshToken(String email, String role) throws IllegalArgumentException, JWTCreationException {
+        return JWT.create()
+                .withSubject("Refresh Token")
+                .withClaim("email", email)
+                .withClaim("roles", role)
+                .withIssuedAt(new Date())
+                .withExpiresAt(this.createRefreshTokenExpirationDate())
+                .withIssuer("Duck Studios")
+                .sign(Algorithm.HMAC256(secret));
+    }
+
+
     public String validateTokenAndRetrieveSubject(String token) throws JWTVerificationException {
         JWTVerifier verifier = JWT.require(Algorithm.HMAC256(secret))
                 .withSubject("User Details")
@@ -39,10 +51,28 @@ public class JWTUtil {
     }
 
     private Date createExpirationDate(){
-        int expirationHours = 6;
+        int expirationHours = 24;
         Calendar appendableDate = Calendar.getInstance();
         appendableDate.setTime(new Date());
         appendableDate.add(Calendar.HOUR, expirationHours);
         return appendableDate.getTime();
+    }
+
+    private Date createRefreshTokenExpirationDate() {
+        int expirationDays = 30; // Longer expiration time for refresh tokens
+        Calendar appendableDate = Calendar.getInstance();
+        appendableDate.setTime(new Date());
+        appendableDate.add(Calendar.DAY_OF_MONTH, expirationDays);
+        return appendableDate.getTime();
+    }
+
+    public String extractUserType(String userType) {
+        DecodedJWT jwt = JWT.require(Algorithm.HMAC256(secret))
+                .withSubject("User Details")
+                .withIssuer("Duck Studios")
+                .build()
+                .verify(userType);
+
+        return jwt.getClaim("userType").asString();
     }
 }
