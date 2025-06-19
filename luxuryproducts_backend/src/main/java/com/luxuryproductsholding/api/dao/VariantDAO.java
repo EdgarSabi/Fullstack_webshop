@@ -2,6 +2,7 @@ package com.luxuryproductsholding.api.dao;
 
 import com.luxuryproductsholding.api.dto.VariantDTO;
 import com.luxuryproductsholding.api.models.Product;
+import com.luxuryproductsholding.api.models.Variant;
 import jakarta.transaction.Transactional;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;

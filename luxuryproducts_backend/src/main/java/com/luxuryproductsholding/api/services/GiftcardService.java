@@ -200,7 +200,7 @@ public class GiftcardService {
                 giftcard.getCurrentBalance(),
                 giftcard.getExpiryDate(),
                 giftcard.isActive(),
-                giftcard.getProduct().getId(),
+                giftcard.getProduct().getProductId(),
                 giftcard.getProduct().getName()
         );
     }
