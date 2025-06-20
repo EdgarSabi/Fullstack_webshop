@@ -160,33 +160,6 @@ public class ProductDAO {
         }
     }
 
-    @Transactional
-    public void deleteProduct(Long productId) {
-        Optional<Product> productOpt = this.productRepository.findById(productId);
-
-        if (productOpt.isEmpty()) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND, "Product not found"
-            );
-        }
-
-        Product product = productOpt.get();
-
-        // Delete product specifications
-        List<ProductSpecifications> specs = this.productSpecificationsRepository.findByProduct(product);
-        for (ProductSpecifications spec : specs) {
-            this.productSpecificationsRepository.delete(spec);
-        }
-
-        // Delete product images
-        List<ImageUrl> images = this.imageUrlRepository.findByProduct(product);
-        for (ImageUrl image : images) {
-            this.imageUrlRepository.delete(image);
-        }
-
-        // Delete the product
-        this.productRepository.delete(product);
-    }
 
     @Transactional
     public void deleteProduct(Long productId) {
