@@ -1,1 +1,75 @@
-<p>remove-product works!</p>
+<div class="product-container">
+  <h2>Product Verwijderen</h2>
+
+  <div class="product-list" *ngIf="!selectedProduct">
+    <p class="instruction">Selecteer een product om te verwijderen:</p>
+
+    <div class="search-box">
+      <input type="text" placeholder="Zoek product..." [(ngModel)]="searchQuery" (keyup.enter)="searchProducts()">
+      <button (click)="searchProducts()">Zoeken</button>
+    </div>
+
+    <div class="products-grid">
+      <div *ngFor="let product of products" class="product-card" (click)="selectProduct(product)">
+        <div class="product-image" *ngIf="product.imageUrls && product.imageUrls.length > 0">
+          <img [src]="product.imageUrls[0].imageUrl" alt="{{ product.name }}">
+        </div>
+        <div class="product-image no-image" *ngIf="!product.imageUrls || product.imageUrls.length === 0">
+          <span>Geen afbeelding</span>
+        </div>
+        <div class="product-details">
+          <h3>{{ product.name }}</h3>
+          <p class="product-price">€{{ product.price }}</p>
+          <p class="product-code">Code: {{ product.manufacturer_code }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-detail" *ngIf="selectedProduct && !confirmDelete">
+    <div class="detail-header">
+      <h3>{{ selectedProduct.name }}</h3>
+      <button class="back-button" (click)="selectedProduct = null">Terug naar lijst</button>
+    </div>
+
+    <div class="product-info">
+      <div class="product-image-large" *ngIf="selectedProduct.imageUrls && selectedProduct.imageUrls.length > 0">
+        <img [src]="selectedProduct.imageUrls[0].imageUrl" alt="{{ selectedProduct.name }}">
+      </div>
+      <div class="product-image-large no-image" *ngIf="!selectedProduct.imageUrls || selectedProduct.imageUrls.length === 0">
+        <span>Geen afbeelding</span>
+      </div>
+
+      <div class="info-details">
+        <p><strong>Prijs:</strong> €{{ selectedProduct.price }}</p>
+        <p><strong>Fabrikantcode:</strong> {{ selectedProduct.manufacturer_code }}</p>
+        <p><strong>Merk:</strong> {{ selectedProduct.brand || 'Niet opgegeven' }}</p>
+        <p><strong>Aantal in voorraad:</strong> {{ selectedProduct.amount }}</p>
+        <p><strong>Omschrijving:</strong> {{ selectedProduct.description || 'Geen omschrijving' }}</p>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button class="delete-button" (click)="confirmDeleteProduct()">Product verwijderen</button>
+    </div>
+  </div>
+
+  <div class="confirm-delete" *ngIf="confirmDelete">
+    <div class="confirm-box">
+      <h3>Bevestig verwijderen</h3>
+      <p>Weet u zeker dat u het product "{{ selectedProduct?.name }}" wilt verwijderen?</p>
+      <p class="warning">Let op: Deze actie kan niet ongedaan worden gemaakt!</p>
+
+      <div class="confirm-buttons">
+        <button class="cancel-button" (click)="cancelDelete()" [disabled]="deleting">Annuleren</button>
+        <button class="confirm-button" (click)="deleteProduct()" [disabled]="deleting">
+          <span *ngIf="!deleting">Ja, verwijder product</span>
+          <span *ngIf="deleting">Bezig met verwijderen...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="message success" *ngIf="successMessage">{{ successMessage }}</div>
+  <div class="message error" *ngIf="errorMessage">{{ errorMessage }}</div>
+</div>

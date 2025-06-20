@@ -11,17 +11,17 @@
 
   <div class="product-info">
 
-    <p>Description: {{ product()?.description }}</p>
-    <p>Brand: {{ product()?.brand }}</p>
-    <p>Warranty: {{ product()?.warranty }}</p>
+    <p>{{ 'product-detail.description' | translate }}: {{ product()?.description }}</p>
+    <p>{{ 'product-detail.brand' | translate }}: {{ product()?.brand }}</p>
+    <p>{{ 'product-detail.warranty' | translate }}: {{ product()?.warranty }}</p>
   </div>
   <section class="prica-and-button">
-  <p>Price: €{{ product()?.price }}</p>
-    <button class="buy-now" (click)="onSelectBuyNow()">Add to cart</button>
+  <p>{{ 'product-detail.price' | translate }}: €{{ product()?.price }}</p>
+    <button class="buy-now" (click)="onSelectBuyNow()">{{ 'product-detail.add-to-cart' | translate }}</button>
   </section>
 
     <div class="specifications">
-    <h3>Specifications</h3>
+    <h3>{{ 'product-detail.specifications' | translate }}</h3>
     <ul>
       @for(sep of product()?.productSpecifications; track sep.id) {
         <li>{{sep.name}} :  {{sep.value}}</li>
@@ -33,4 +33,3 @@
 
 
 </article>
-

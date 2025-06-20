@@ -4,13 +4,14 @@
 
     <div class="admin-actions">
       <button routerLink="/admin/add-product">Product toevoegen</button>
-      <button routerLink="/admin/product-bewerken">Product bewerken</button>
-      <button routerLink="/admin/product-verwijderen">Product verwijderen</button>
+      <button routerLink="/admin/edit-product">Product bewerken</button>
+      <button routerLink="/admin/remove-product">Product verwijderen</button>
     </div>
   </div>
 
   <div class="container-rightside">
-    <h3>Welkom, Admin!</h3>
-    <p>Kies aan de linkerkant wat u wilt doen.</p>
+    <h3 *ngIf="!currentAction">Welkom, Admin!</h3>
+    <p *ngIf="showInstructions">Kies aan de linkerkant wat u wilt doen.</p>
+    <router-outlet></router-outlet>
   </div>
 </div>
