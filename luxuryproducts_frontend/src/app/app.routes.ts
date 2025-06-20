@@ -15,16 +15,77 @@ import { UserAuthGuard } from './guards/user-auth.guard';
 import { AdminAuthGuard } from './guards/admin-auth-guard.service';
 import { AdminComponent } from './admin/admin.component';
 import { AddProductComponent } from './admin/add-product/add-product.component';
+import {AdminpanelComponent} from "./adminpanel/adminpanel.component";
+import {AdminpanelAllProductsComponent} from "./pages/adminpanel-all-products/adminpanel-all-products.component";
+import {
+  AdminpanelProductDetailComponent
+} from "./products/adminpanel-product-detail/adminpanel-product-detail.component";
+import {
+  AdminpanelCreateProductComponent
+} from "./crud_pages/adminpanel-create-product/adminpanel-create-product.component";
+import {
+  AdminpanelCreateVariantComponent
+} from "./crud_pages/adminpanel-create-variant/adminpanel-create-variant.component";
+import {
+  AdminpanelUpdateProductComponent
+} from "./crud_pages/adminpanel-update-product/adminpanel-update-product.component";
+import {
+  AdminpanelRequestProductComponent
+} from "./crud_pages/adminpanel-request-product/adminpanel-request-product.component";
+import {
+  AdminpanelRequestVariantComponent
+} from "./crud_pages/adminpanel-request-variant/adminpanel-request-variant.component";
+import {
+  AdminpanelUpdateVariantComponent
+} from "./crud_pages/adminpanel-update-variant/adminpanel-update-variant.component";
+import {lastValueFrom, of} from "rxjs";
+import {catchError} from "rxjs/operators";
 
 
-const canAccessUserProfile: CanMatchFn = (route, segments) => {
-  const router = inject(Router)
-  const loginService = inject(LoginService)
-  if(loginService.isLoggedIn()){
+// const canAccessUserProfile: CanMatchFn = (route, segments) => {
+//   const router = inject(Router)
+//   const loginService = inject(LoginService)
+//   if(loginService.isLoggedIn()){
+//     return true;
+//   }
+//   return new RedirectCommand(router.parseUrl("/"))
+// }
+
+const canAccessUserProfile: CanMatchFn = async (route, segments) => {
+  const router = inject(Router);
+  const loginService = inject(LoginService);
+  const token = loginService.getAuthToken();
+
+  if (!token) {
+    return new RedirectCommand(router.parseUrl('/'));
+  }
+
+  const tokenData = loginService.decodeToken(token);
+  const currentTime = Math.floor(Date.now() / 1000);
+
+  if (tokenData.exp > currentTime) {
     return true;
   }
-  return new RedirectCommand(router.parseUrl("/"))
-}
+
+  try {
+    await lastValueFrom(
+        loginService.refreshAccessToken().pipe(
+            catchError(() => {
+              loginService.logout();
+              return of(null);
+            })
+        )
+    );
+
+    if (loginService.isLoggedIn()) {
+      return true;
+    }
+
+    return new RedirectCommand(router.parseUrl('/'));
+  } catch {
+    return new RedirectCommand(router.parseUrl('/'));
+  }
+};
 
 export const routes: Routes = [
   {
@@ -77,5 +138,41 @@ export const routes: Routes = [
   {
     path: 'register',
     component: RegisterComponent,
+  },
+  {
+    path: 'adminpanel',
+    component: AdminpanelComponent,
+  },
+  {
+    path: 'adminpanel_products',
+    component: AdminpanelAllProductsComponent,
+  },
+  {
+    path: 'adminpanel_products/:productId',
+    component: AdminpanelProductDetailComponent,
+  },
+  {
+    path: 'create-product',
+    component: AdminpanelCreateProductComponent,
+  },
+  {
+    path: 'update-product',
+    component: AdminpanelUpdateProductComponent,
+  },
+  {
+    path: 'request-product-for-updating',
+    component: AdminpanelRequestProductComponent,
+  },
+  {
+    path: 'create-variant',
+    component: AdminpanelCreateVariantComponent,
+  },
+  {
+    path: 'update-variant',
+    component: AdminpanelUpdateVariantComponent,
+  },
+  {
+    path: 'request-variant-for-updating',
+    component: AdminpanelRequestVariantComponent,
   }
 ];

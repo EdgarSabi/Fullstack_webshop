@@ -17,13 +17,28 @@ export class CustomUserService {
   getUserInfo() {
     return this.user.asReadonly();
   }
-  public loadUserByEmail(email: string) {
-     return  this.httpClient.get<User>(environment.apiUrl + `/users/${email}`).pipe(tap({
-      next: (data) => this.user.set(data),
-      error: (err) => console.error('Error loading user:', err)
 
-    }))
-  }
+    setUserInfo(user: User) {
+        this.user.set(user);  // Update the user signal with new user data
+    }
+
+  // public loadUserByEmail(email: string) {
+  //    return  this.httpClient.get<User>(environment.apiUrl + `/users/${email}`).pipe(tap({
+  //     next: (data) => this.user.set(data),
+  //     error: (err) => console.error('Error loading user:', err)
+  //
+  //   }))
+  // }
+
+    public loadUserByEmail(email: string) {
+        return this.httpClient.get<User>(`${environment.apiUrl}/users/${email}`).pipe(
+            tap((userData) => this.user.set(userData)),  // Set user data after fetching
+            catchError((error) => {
+                console.error('Failed to load user:', error);
+                return throwError(() => new Error('Failed to load user.'));
+            })
+        );
+    }
 
 
 

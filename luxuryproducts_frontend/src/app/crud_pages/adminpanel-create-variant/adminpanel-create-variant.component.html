@@ -1,0 +1,152 @@
+<div class="backdrop" routerLink="/adminpanel_products" ></div> <!--[routerLink]="['/adminpanel_products',product.productId]"-->
+<dialog open>
+    <h2>Variant Creation</h2>
+    <br>
+    <form [formGroup]="createVariantForm"  (ngSubmit)="onSubmitVariantForCreation()" >
+        <div class="sku-stock">
+            <p>
+                <label type="text">Sku: </label>
+                <input type="text" formControlName="sku" placeholder="required"/>
+                @if(sku?.touched && sku?.invalid) {
+                    <small class="wrong-message"><i class="fa-solid fa-circle-xmark"></i> Sku is required and must be at least 1 character </small>
+                }
+                @if (sku?.valid){
+                    <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct Format</small>
+                }
+            </p>
+            <p>
+                <label type="text">Amount in stock: </label>
+                <input type="number" formControlName="stock" placeholder="required"/>
+                @if(stock?.touched && stock?.invalid) {
+                    <small class="wrong-message"> <i class="fa-solid fa-circle-xmark"></i>Amount in stock is required and must be at
+                        least 1 character </small>
+                }
+                @if (stock?.valid){
+                    <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct Format</small>
+                }
+            </p>
+
+        </div>
+        <br>
+        <div class="price-currency">
+            <p>
+                <label type="text">Price: </label>
+                <input type="text" formControlName="price" placeholder="required"/>
+                @if(price?.touched && price?.invalid) {
+                    <small class="wrong-message"><i class="fa-solid fa-circle-xmark"></i> Price is required and must be at
+                        least 1 character </small>
+                }
+                @if (price?.valid){
+                    <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct Format</small>
+                }
+            </p>
+            <p>
+                <label type="text">Currency: </label>
+                <input type="text" formControlName="currency" placeholder="required"/>
+                @if(currency?.touched && currency?.invalid) {
+                    <small class="wrong-message"><i class="fa-solid fa-circle-xmark"></i> Currency is required and must be at
+                        least 1 character </small>
+                }
+                @if (currency?.valid){
+                    <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct Format</small>
+                }
+
+            </p>
+        </div>
+        <br>
+        <div class="productId">
+            <p>
+                <label type="text">ProductId: </label>
+                <input type="text" formControlName="productId" placeholder="required"/>
+                @if(productId?.touched && productId?.invalid) {
+                    <small class="wrong-message"><i class="fa-solid fa-circle-xmark"></i> ProductId is required and must be at
+                        least 1 character </small>
+                }
+                @if (productId?.valid){
+                    <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct Format</small>
+                }
+            </p>
+        </div>
+        <div class="attribute1">
+            <p>
+                <label type="text">Key 1: </label>
+                <input type="text" formControlName="attributeKey1" placeholder="required"/>
+                @if(attributeKey1?.touched && attributeKey1?.invalid) {
+                    <small class="wrong-message"><i class="fa-solid fa-circle-xmark"></i> Key 1 is required and must be at
+                        least 1 characters </small>
+                }
+                @if (attributeKey1?.valid){
+                    <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct Format</small>
+                }
+            </p>
+            <p>
+                <label type="text">Value 1: </label>
+                <input type="text" formControlName="attributeValue1" placeholder="required"/>
+                @if(attributeValue1?.touched && attributeValue1?.invalid) {
+                    <small class="wrong-message"><i class="fa-solid fa-circle-xmark"></i> Value 1 is required and must be at
+                        least 1 characters </small>
+                }
+                @if (attributeValue1?.valid){
+                    <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct Format</small>
+                }
+            </p>
+        </div>
+        <div class="attribute2">
+            <p>
+                <label type="text">Key 2: </label>
+                <input type="text" formControlName="attributeKey2" placeholder="required"/>
+                @if(attributeKey2?.touched && attributeKey2?.invalid) {
+                    <small class="wrong-message"><i class="fa-solid fa-circle-xmark"></i> Key 2 is required and must be at
+                        least 1 characters </small>
+                }
+                @if (attributeKey2?.valid){
+                    <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct Format</small>
+                }
+            </p>
+            <p>
+                <label type="text">Value 2: </label>
+                <input type="text" formControlName="attributeValue2" placeholder="required"/>
+                @if(attributeValue2?.touched && attributeValue2?.invalid) {
+                    <small class="wrong-message"><i class="fa-solid fa-circle-xmark"></i> Value 2 is required and must be at
+                        least 1 characters </small>
+                }
+                @if (attributeValue2?.valid){
+                    <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct Format</small>
+                }
+            </p>
+        </div>
+        <div class="attribute3">
+            <p>
+                <label type="text">Key 3: </label>
+                <input type="text" formControlName="attributeKey3" placeholder="required"/>
+                @if(attributeKey3?.touched && attributeKey3?.invalid) {
+                    <small class="wrong-message"><i class="fa-solid fa-circle-xmark"></i> Key 3 is required and must be at
+                        least 1 characters </small>
+                }
+                @if (attributeKey3?.valid){
+                    <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct Format</small>
+                }
+            </p>
+            <p>
+                <label type="text">Value 3: </label>
+                <input type="text" formControlName="attributeValue3" placeholder="required"/>
+                @if(attributeValue3?.touched && attributeValue3?.invalid) {
+                    <small class="wrong-message"><i class="fa-solid fa-circle-xmark"></i> Value 3 is required and must be at
+                        least 1 characters </small>
+                }
+                @if (attributeValue3?.valid){
+                    <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct Format</small>
+                }
+            </p>
+        </div>
+        <p class="actions">
+            <button type="button" routerLink="/adminpanel_products" class="cancel-button">Cancel</button> <!--[routerLink]="['/adminpanel_products',product.productId]"-->
+            <button  type="submit" class="submit-button" >Create Variant</button>
+            <!--      <button  type="submit" class="submit-button" [disabled]="!checkoutForm.valid" > pay</button>-->
+        </p>
+    </form>
+
+</dialog>
+
+
+<!--}-->

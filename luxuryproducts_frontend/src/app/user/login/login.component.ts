@@ -7,6 +7,7 @@ import {FormsModule} from '@angular/forms';
   selector: 'app-login',
   imports: [FormsModule, RouterLink],
   templateUrl: './login.component.html',
+  standalone: true,
   styleUrl: './login.component.scss'
 })
 export class LoginComponent {
@@ -20,7 +21,6 @@ export class LoginComponent {
     const subscription = this.loginService.login({email: this.email, password: this.password})
     subscription.subscribe({
       next: (responseData) => {
-
         this.router.navigate([`userProfile/${this.email}`]);
       },
       error: (error) => {

@@ -14,6 +14,7 @@ import {ImageSliderComponent} from '../image-slider/image-slider.component';
     ImageSliderComponent,
   ],
   templateUrl: './product.component.html',
+  standalone: true,
   styleUrl: './product.component.scss'
 })
 export class ProductComponent implements OnInit {

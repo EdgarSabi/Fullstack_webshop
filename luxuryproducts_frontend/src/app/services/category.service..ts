@@ -12,6 +12,8 @@ export class CategoryService {
   private httpClient=  inject(HttpClient);
   private category = signal<ProductCategory | null>(null);
 
+  private _productCategoryEndpoint: string = environment.apiUrl + "/productCategories";
+
   getAllCategories(){
     return this.categories.asReadonly()
   }
@@ -31,6 +33,10 @@ export class CategoryService {
 
 
   }
+
+  // public getProductCategoryById(id: number): Observable<ProductCategory> {
+  //   return this.httpClient.get<ProductCategory>(`${this._productCategoryEndpoint}/${id}`);
+  // }
 
   public loadCategories() {
     this.httpClient.get<ProductCategory[]>(environment.apiUrl + '/productCategories').subscribe({

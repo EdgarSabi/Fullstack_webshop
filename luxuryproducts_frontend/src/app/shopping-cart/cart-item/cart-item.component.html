@@ -7,10 +7,10 @@
     <p class="price">Total: €{{ item.product.price * item.quantity }}</p>
   </div>
   <div class="item-info-button">
-    <button class="minus-item" (click)="decreaseQuantity(item.product.id!)">-</button>
+    <button class="minus-item" (click)="decreaseQuantity(item.product.productId!)">-</button>
     <span class="quantity">{{item.quantity}}</span>
-    <button class="minus-item" (click)="increaseQuantity(item.product.id!)">+</button>
-    <button class="remove-btn" (click)="removeItem(item.product.id!)"> Remove <i class="fa-solid fa-trash-can"></i></button>
+    <button class="minus-item" (click)="increaseQuantity(item.product.productId!)">+</button>
+    <button class="remove-btn" (click)="removeItem(item.product.productId!)"> Remove <i class="fa-solid fa-trash-can"></i></button>
   </div>
 
 </div>

@@ -10,9 +10,12 @@
         <p><strong>Address:</strong> {{ userInfo()?.address }}</p>
         <p><strong>House number:</strong> {{ userInfo()?.houseNumber }}</p>
         <p><strong>Postcode:</strong> {{ userInfo()?.postcode }}</p>
-        <button type="button" class="logout-button" (click)="onLogout()">
-          Logout
-        </button>
+        <button type="button" class="logout-button" (click)="onLogout()">Logout</button>
+        <br>
+        <br *ngIf="userIsAdmin">
+        <hr *ngIf="userIsAdmin">
+        <br *ngIf="userIsAdmin">
+        <button type="button" class="to-admin-panel" *ngIf="userIsAdmin" (click)="navigateToAdminpanel()">Admin Panel</button>
       </div>
     </div>
   </section>
@@ -45,7 +48,13 @@
             </li>
             }
           </ul>
+            <ul class="order-item">
+                <li *ngFor="let orderItemVariant of order.orderItemVariants; trackBy: trackByOrderItemId">
+                    {{ orderItemVariant.variant?.sku }} - Quantity: {{ orderItemVariant.quantity }} - Price: €{{ orderItemVariant.subtotal }}
+                </li>
+            </ul>
         </li>
+        <hr>
         }
       </ul>
     </div>

@@ -8,6 +8,7 @@ import {RouterLink} from '@angular/router';
     RouterLink
   ],
   templateUrl: './home-categories.component.html',
+  standalone: true,
   styleUrl: './home-categories.component.scss'
 })
 export class HomeCategoriesComponent implements OnInit {

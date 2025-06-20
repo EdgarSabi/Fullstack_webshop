@@ -1,0 +1,32 @@
+<div class="backdrop" routerLink="/adminpanel_products" ></div>
+<dialog open>
+    <h2>ID for updating a Product</h2>
+    <br>
+    <form [formGroup]="requestProductForUpdateForm"  (ngSubmit)="onSubmitProductIdForRequest()" >
+        <div class="productId">
+            <p>
+                <label type="text">Product ID: </label>
+                <input type="text" formControlName="productId" placeholder="Enter the ID of an existing product"/>
+                @if(productId?.touched && productId?.invalid) {
+                    <small class="wrong-message"><i class="fa-solid fa-circle-xmark"></i> Product ID is required and must be at least 1 character </small>
+                }
+                @if (productId?.valid){
+                    <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct Format</small>
+                }
+            </p>
+        </div>
+        <p class="actions">
+            <button type="button" routerLink="/adminpanel_products" class="cancel-button">Cancel</button>
+            <button type="submit" class="submit-button" >Enter Product ID</button>
+            <!--      <button  type="submit" class="submit-button" [disabled]="!checkoutForm.valid" > pay</button>-->
+        </p>
+    </form>
+
+</dialog>
+
+
+<!--}-->
+
+
+
+
