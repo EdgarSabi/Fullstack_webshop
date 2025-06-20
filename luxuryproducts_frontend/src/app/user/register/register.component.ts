@@ -3,11 +3,13 @@ import {FormControl, FormGroup, ReactiveFormsModule, Validators} from "@angular/
 import {Router} from "@angular/router";
 import {RegisterService} from '../../services/register.service';
 import {User} from '../../models/customUser';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-register',
     imports: [
         ReactiveFormsModule,
+        TranslatePipe
     ],
   templateUrl: './register.component.html',
   styleUrl: './register.component.scss'

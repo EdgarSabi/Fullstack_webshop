@@ -16,5 +16,9 @@ export interface Product{
   productSpecifications?: ProductSpecifications[];
   orderItems?: OrderItem[];
   imageUrls?: ImageUrl[];
-
+  isGiftcard?: boolean;
+  // Additional properties for form handling
+  categoryId?: number;
+  productSpecificationsDTO?: any[];
+  imageUrlDTO?: any[];
 }

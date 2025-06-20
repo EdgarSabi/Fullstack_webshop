@@ -1,7 +1,6 @@
 .profile-container {
   display: flex;
   justify-content: space-between;
-
   padding: 20px;
   max-width: 90%;
   margin: auto;
@@ -15,7 +14,7 @@
     max-width: 300px;
     border-radius: 15px;
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
-    margin: 20px auto;
+    margin: 0;
     padding: 20px;
     border: 2px solid black;
 
@@ -53,11 +52,8 @@
 
   .container-rightside {
     flex-grow: 1;
-    background-color: #ffffff;
-    margin: 20px auto;
-    padding: 20px;
-    border: 2px solid black;
-    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
 
     h3 {
       font-size: 1.5rem;
@@ -67,6 +63,15 @@
       text-align: center;
     }
 
+    p {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    router-outlet + * {
+      // Target the component that comes after the router-outlet
+      flex-grow: 1;
+    }
   }
 }
 
@@ -75,15 +80,18 @@
     flex-direction: column;
     align-items: center;
     gap: 10px;
+    padding: 10px;
 
-    .container-leftside,
-    .container-rightside {
+    .container-leftside {
       width: 100%;
-      margin: 0;
+      margin: 0 0 20px 0;
       padding: 15px;
     }
 
-    .container-leftside h2,
+    .container-leftside h2 {
+      font-size: 1.5rem;
+    }
+
     .container-rightside h3 {
       font-size: 1.5rem;
     }
