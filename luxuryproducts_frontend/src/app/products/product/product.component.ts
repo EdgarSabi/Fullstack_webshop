@@ -5,6 +5,7 @@ import {ProductService} from '../../services/product.service';
 import {RouterLink} from '@angular/router';
 import {CartService} from '../../services/cart.service';
 import {ImageSliderComponent} from '../image-slider/image-slider.component';
+import {TranslatePipe} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-product',
@@ -12,6 +13,7 @@ import {ImageSliderComponent} from '../image-slider/image-slider.component';
     ProductCardComponent,
     RouterLink,
     ImageSliderComponent,
+    TranslatePipe,
   ],
   templateUrl: './product.component.html',
   styleUrl: './product.component.scss'

@@ -8,7 +8,7 @@ export function authInterceptor ( req: HttpRequest<unknown>, next: HttpHandlerFn
 
   if(authToken != null) {
     const newRequest = req.clone({
-      headers: req.headers.set('Authorization', `Bearer ${authToken} ` ),
+      headers: req.headers.set('Authorization', `Bearer ${authToken}`),
     })
     return next(newRequest);
   }

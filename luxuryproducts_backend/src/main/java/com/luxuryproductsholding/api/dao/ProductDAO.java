@@ -36,7 +36,7 @@ public class ProductDAO {
         List<Product> allProducts =  this.productRepository.findAll();
         if (allProducts.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
-        };
+        }
         return allProducts;
 
     }
@@ -45,7 +45,7 @@ public class ProductDAO {
         Optional<Product> product = this.productRepository.findById(id);
         if (product.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
-        };
+        }
         return product.get();
     }
 
@@ -81,12 +81,18 @@ public class ProductDAO {
 
              product = this.productRepository.save(product);
 
-             for (ProductSpecificationsDTO specDTO: productDTO.productSpecificationsDTO) {
-                 ProductSpecifications productSpecifications = new ProductSpecifications(specDTO.name, specDTO.value, product);
-                  this.productSpecificationsRepository.save(productSpecifications);
-             }
-//             for (ImageUrlDTO imageUrlDTO: productDTO.imageUrlDTO) {
-//                 ImageUrl imageUrl = new ImageUrl(imageUrlDTO.imageUrl, product);
+//             if (productDTO.productSpecificationsDTO != null) {
+//                 for (ProductSpecificationsDTO specDTO: productDTO.productSpecificationsDTO) {
+//                     ProductSpecifications productSpecifications = new ProductSpecifications(specDTO.name, specDTO.value, product);
+//                     this.productSpecificationsRepository.save(productSpecifications);
+//                 }
+//             }
+//
+//             if (productDTO.imageUrlDTO != null) {
+//                 for (ImageUrlDTO imageUrlDTO: productDTO.imageUrlDTO) {
+//                     ImageUrl imageUrl = new ImageUrl(imageUrlDTO.imageUrl, product);
+//                     this.imageUrlRepository.save(imageUrl);
+//                 }
 //             }
              return product;
 
@@ -136,13 +142,29 @@ public class ProductDAO {
             this.productSpecificationsRepository.delete(spec);
         }
 
-        for (ProductSpecificationsDTO specDTO: productDTO.productSpecificationsDTO) {
-            ProductSpecifications productSpecifications = new ProductSpecifications(specDTO.name, specDTO.value, existingProduct);
-            this.productSpecificationsRepository.save(productSpecifications);
+        if (productDTO.productSpecificationsDTO != null) {
+            for (ProductSpecificationsDTO specDTO: productDTO.productSpecificationsDTO) {
+                ProductSpecifications productSpecifications = new ProductSpecifications(specDTO.name, specDTO.value, existingProduct);
+                this.productSpecificationsRepository.save(productSpecifications);
+            }
+        }
+
+        // Clear existing image URLs and add new ones
+        List<ImageUrl> existingImages = this.imageUrlRepository.findByProduct(existingProduct);
+        for (ImageUrl image : existingImages) {
+            this.imageUrlRepository.delete(image);
+        }
+
+        if (productDTO.imageUrlDTO != null) {
+            for (ImageUrlDTO imageUrlDTO: productDTO.imageUrlDTO) {
+                ImageUrl imageUrl = new ImageUrl(imageUrlDTO.imageUrl, existingProduct);
+                this.imageUrlRepository.save(imageUrl);
+            }
         }
 
         return existingProduct;
     }
+
 
     @Transactional
     public void deleteProductById(Long productId) {

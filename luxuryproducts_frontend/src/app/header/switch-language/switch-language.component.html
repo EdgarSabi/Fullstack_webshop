@@ -1,4 +1,8 @@
-<div>
-  <button (click)="switchLanguage('en')"> {{ 'switch-language.switchToEN' | translate}}</button>
-  <button (click)="switchLanguage('nl')"> {{ 'switch-language.switchToNL' | translate}}</button>
+<div class="language-flags">
+  <div class="flag-button" (click)="switchLanguage('en')">
+    <img src="assets/images/us.svg" alt="English" />
+  </div>
+  <div class="flag-button" (click)="switchLanguage('nl')">
+    <img src="assets/images/nl.svg" alt="Nederlands" />
+  </div>
 </div>
