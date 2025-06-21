@@ -13,8 +13,6 @@ import {RegisterComponent} from './user/register/register.component';
 import { MyGiftcardsComponent } from './giftcards/my-giftcards/my-giftcards.component';
 import { UserAuthGuard } from './guards/user-auth.guard';
 import { AdminAuthGuard } from './guards/admin-auth-guard.service';
-import { AdminComponent } from './admin/admin.component';
-import { AddProductComponent } from './admin/add-product/add-product.component';
 import {AdminpanelComponent} from "./adminpanel/adminpanel.component";
 import {AdminpanelAllProductsComponent} from "./pages/adminpanel-all-products/adminpanel-all-products.component";
 import {
@@ -40,8 +38,6 @@ import {
 } from "./crud_pages/adminpanel-update-variant/adminpanel-update-variant.component";
 import {lastValueFrom, of} from "rxjs";
 import {catchError} from "rxjs/operators";
-import { EditProductComponent } from './admin/edit-product/edit-product.component';
-import { RemoveProductComponent } from './admin/remove-product/remove-product.component';
 
 
 // const canAccessUserProfile: CanMatchFn = (route, segments) => {
@@ -90,16 +86,7 @@ const canAccessUserProfile: CanMatchFn = async (route, segments) => {
 };
 
 export const routes: Routes = [
-  {
-    path: 'admin',
-    component: AdminComponent,
-    children: [
-      { path: 'add-product', component: AddProductComponent },
-      { path: 'edit-product', component: EditProductComponent },
-      { path: 'remove-product', component: RemoveProductComponent }
-    ],
-    canActivate: [AdminAuthGuard]
-  },
+
   {
     path: "my-giftcards",
     component: MyGiftcardsComponent,

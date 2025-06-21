@@ -6,12 +6,14 @@ import {ImageSliderComponent} from '../image-slider/image-slider.component';
 import {TranslatePipe} from '@ngx-translate/core';
 import {Variant} from "../../models/variant";
 import {VariantService} from "../../services/variant.service";
+import {CommonModule} from "@angular/common";
 
 @Component({
   selector: 'app-product-detail',
   imports: [
     ImageSliderComponent,
-    TranslatePipe
+    TranslatePipe,
+    CommonModule
   ],
   templateUrl: './product-detail.component.html',
   styleUrl: './product-detail.component.scss'
@@ -47,16 +49,15 @@ export class ProductDetailComponent implements OnInit {
 
     this.route.paramMap.subscribe((params) => {
       const productId = params.get('productId');
+      const variantId = params.get('variantId');
+
       if (productId) {
         this.productId.set(+productId);
         this.productService.loadProductById(this.productId()!)
       } else {
-      console.error('Ongeldige productId in route:', productId);
-    }
-    });
+        console.error('Ongeldige productId in route:', productId);
+      }
 
-    this.route.paramMap.subscribe((params) => {
-      const variantId = params.get('variantId');
       if (variantId) {
         this.variantId.set(+variantId);
         this.variantService.loadVariantById(this.variantId()!)
@@ -64,6 +65,26 @@ export class ProductDetailComponent implements OnInit {
         console.error('Ongeldige variantId in route:', variantId);
       }
     });
+
+    // this.route.paramMap.subscribe((params) => {
+    //   const productId = params.get('productId');
+    //   if (productId) {
+    //     this.productId.set(+productId);
+    //     this.productService.loadProductById(this.productId()!)
+    //   } else {
+    //   console.error('Ongeldige productId in route:', productId);
+    // }
+    // });
+    //
+    // this.route.paramMap.subscribe((params) => {
+    //   const variantId = params.get('variantId');
+    //   if (variantId) {
+    //     this.variantId.set(+variantId);
+    //     this.variantService.loadVariantById(this.variantId()!)
+    //   } else {
+    //     console.error('Ongeldige variantId in route:', variantId);
+    //   }
+    // });
   }
 
   onSelectBuyVariantNow(variant: Variant | null): void {

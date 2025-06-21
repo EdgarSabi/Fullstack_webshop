@@ -26,21 +26,33 @@ export class HeaderComponent {
   // protected products = this.productService.getProducts();
 
 
+  // onUserClick() {
+  //   if (this.loginService.isLoggedIn()) {
+  //     this.router.navigate([`userProfile/${this.userInfo()?.email}`]);
+  //   } else {
+  //     this.router.navigate(['/login']);
+  //   }
+  // }
+
   onUserClick() {
-    if (this.loginService.isLoggedIn()) {
-      this.router.navigate([`userProfile/${this.userInfo()?.email}`]);
+    const user = this.userInfo(); // Access the Signal value directly
+    if (user) {
+      console.log('Navigating to:', `userProfile/${user.email}`);
+      console.log('User Info:', user);  // Check if user info is populated
+      this.router.navigate([`userProfile/${user.email}`]);
     } else {
+      console.log('User not logged in');
       this.router.navigate(['/login']);
     }
   }
 
-  get isAdmin(): boolean {
-    return this.loginService.isAdmin();
-  }
-
-  get isLoggedIn(): boolean {
-    return this.loginService.isLoggedIn();
-  }
+  // get isAdmin(): boolean {
+  //   return this.loginService.isAdmin();
+  // }
+  //
+  // get isLoggedIn(): boolean {
+  //   return this.loginService.isLoggedIn();
+  // }
 
   isNavbarActive: boolean = false;
   // searchQuery: string = '';

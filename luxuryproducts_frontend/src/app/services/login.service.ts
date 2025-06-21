@@ -2,7 +2,7 @@ import { inject, Injectable, signal } from "@angular/core";
 import { Login } from "../models/login";
 import { HttpClient } from "@angular/common/http";
 import { Token } from "../models/token";
-import { tap } from "rxjs";
+import {BehaviorSubject, tap} from "rxjs";
 import { environment } from "../../environments/environment";
 
 @Injectable({
@@ -12,6 +12,7 @@ export class LoginService {
   private httpClient = inject(HttpClient);
   private loggedIn: boolean = false;
   private token: string | null = null;
+  private loginStatusSubject: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
 
   constructor() {
     this.loadTokensFromLocalStorage();
@@ -41,7 +42,7 @@ export class LoginService {
   public logout() {
     this.loggedIn = false;
     this.token = null;
-    this.removeTokenFromLocalStorage();
+    this.removeTokensFromLocalStorage();
   }
 
   login(login: Login) {
@@ -98,18 +99,19 @@ export class LoginService {
     }
   }
 
-isAdmin(): boolean {
-  const token = localStorage.getItem("authToken");  
-  if (!token) return false;
+  isAdmin(): boolean {
+    const token = localStorage.getItem("authToken");
+    if (!token) return false;
 
-  try {
-    const payload = JSON.parse(atob(token.split(".")[1]));
-    return payload.role === "ROLE_ADMIN";  
-  } catch (e) {
-    console.error("❌ Ongeldige token:", e);
-    return false;
+    try {
+      const payload = JSON.parse(atob(token.split(".")[1]));
+      return payload.role === "ROLE_ADMIN";
+    } catch (e) {
+      console.error("❌ Ongeldige token:", e);
+      return false;
+    }
   }
-}
+
   private saveTokenInLocalStorage(token: string) {
     localStorage.setItem("authToken", token);
   }

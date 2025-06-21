@@ -1,7 +1,7 @@
 <div class="new-products">
   <h2>{{ 'home-new-products.title' | translate }}</h2>
   <ul class="some-products-container">
-    @for (product of products() | slice:0:5; track product.id) {
+    @for (product of products() | slice:0:5; track product.productId) {
       <li>
         <app-product [product]="product"></app-product>
       </li>
