@@ -43,7 +43,7 @@ public class ProductDAO {
         Optional<Product> product = this.productRepository.findById(id);
         if (product.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
-        };
+        }
         return product.get();
     }
 
