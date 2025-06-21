@@ -17,7 +17,7 @@
           <br *ngIf="userIsAdmin">
           <hr *ngIf="userIsAdmin">
           <br *ngIf="userIsAdmin">
-          <button type="button" class="to-admin-panel" *ngIf="userIsAdmin" (click)="navigateToAdminpanel()">Admin Panel</button>
+          <button type="button" class="to-admin-panel" *ngIf="userIsAdmin" (click)="navigateToAdminpanel()">{{ 'user-profile.adminpanel' | translate }}</button>
       </div>
     </div>
   </section>
@@ -52,7 +52,7 @@
           </ul>
             <ul class="order-item">
                 <li *ngFor="let orderItemVariant of order.orderItemVariants; trackBy: trackByOrderItemId">
-                    {{ orderItemVariant.variant?.sku }} - Quantity: {{ orderItemVariant.quantity }} - Price: €{{ orderItemVariant.subtotal }}
+                    {{ orderItemVariant.variant?.sku }} - {{ 'user-profile.quantity' | translate }}: {{ orderItemVariant.quantity }} - {{ 'user-profile.price' | translate }}: €{{ orderItemVariant.subtotal }}
                 </li>
             </ul>
         </li>
