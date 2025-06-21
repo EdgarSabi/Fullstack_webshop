@@ -48,6 +48,7 @@ export class UserProfileComponent implements OnInit {
     });
   }
 
+
   ngOnInit() {
     this.route.paramMap.subscribe((params) => {
       const email = params.get("email");
