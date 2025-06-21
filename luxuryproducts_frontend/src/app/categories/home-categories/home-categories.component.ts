@@ -10,6 +10,7 @@ import {TranslatePipe} from '@ngx-translate/core';
     TranslatePipe
   ],
   templateUrl: './home-categories.component.html',
+  standalone: true,
   styleUrl: './home-categories.component.scss'
 })
 export class HomeCategoriesComponent implements OnInit {

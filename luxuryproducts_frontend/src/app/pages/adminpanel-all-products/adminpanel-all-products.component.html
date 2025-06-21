@@ -1,0 +1,14 @@
+<div class="adminpanel_all_products">
+    <h2>All Products</h2>
+    <button class="add-product-button" routerLink="/create-product"  >Create Product</button>
+    <button class="add-product-button" routerLink="/request-product-for-updating"  >Update Product</button>
+    <ul class="products-container">
+        @for (product of products(); track product.productId) {
+            <li>
+                <app-adminpanel-product [product]="product"></app-adminpanel-product>
+            </li>
+
+        }
+    </ul>
+
+</div>

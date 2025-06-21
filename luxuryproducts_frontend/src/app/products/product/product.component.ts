@@ -16,6 +16,7 @@ import {TranslatePipe} from '@ngx-translate/core';
     TranslatePipe,
   ],
   templateUrl: './product.component.html',
+  standalone: true,
   styleUrl: './product.component.scss'
 })
 export class ProductComponent implements OnInit {

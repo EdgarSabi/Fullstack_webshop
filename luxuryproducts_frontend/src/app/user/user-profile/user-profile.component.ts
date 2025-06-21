@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnInit, signal } from "@angular/core";
+import {Component, DestroyRef, effect, inject, OnInit, signal} from "@angular/core";
 import { CustomUserService } from "../../services/customUser.service.";
 import { ActivatedRoute, Router } from "@angular/router";
 import { OrderService } from "../../services/order.service";
@@ -37,6 +37,17 @@ export class UserProfileComponent implements OnInit {
   protected userInfo = this.customUserService.getUserInfo();
   protected usersOrders = this.orderService.getOrders();
 
+  userIsAdmin: boolean = false;
+
+  constructor() {
+    effect(() => {
+      const user = this.userInfo();
+      if (!user && this.error()) {
+        this.router.navigate(['/login']);
+      }
+    });
+  }
+
   ngOnInit() {
     this.route.paramMap.subscribe((params) => {
       const email = params.get("email");
@@ -51,9 +62,13 @@ export class UserProfileComponent implements OnInit {
             complete: () => {
               const user = this.userInfo();
               const userId = user?.userId;
+              const userType = user?.userType;
               if (userId !== undefined) {
                 this.loadOrdersByUserId(userId);
                 this.loadGiftcards(userId);
+              }
+              if (userType !== undefined) {
+                this.checkIfUserIsAdmin(userType);
               }
             },
           });
@@ -62,6 +77,8 @@ export class UserProfileComponent implements OnInit {
         });
       }
     });
+
+    this.checkIfUserIsAdmin2();
   }
 
   loadOrdersByUserId(userId: number) {
@@ -79,6 +96,10 @@ export class UserProfileComponent implements OnInit {
         this.error.set("Failed to load giftcards");
       },
     });
+  }
+
+  trackByOrderItemId(_: number, item: any) {
+    return item.orderItemId;
   }
 
   formatExpiryDate(date: string): string {
@@ -100,5 +121,32 @@ export class UserProfileComponent implements OnInit {
   onLogout() {
     this.loginService.logout();
     this.router.navigate([`/login`]);
+  }
+
+  checkIfUserIsAdmin(userType: string) {
+    console.log(userType);
+    if (userType === "admin") {
+      this.userIsAdmin = true;
+    } else {
+      this.userIsAdmin = false;
+    }
+  }
+
+  checkIfUserIsAdmin2() {
+    const user = this.userInfo();
+    const userType = user?.userType;
+
+    // console.log(user);
+    // console.log(userType);
+
+    if (userType === "admin") {
+      this.userIsAdmin = true;
+    } else {
+      this.userIsAdmin = false;
+    }
+  }
+
+  navigateToAdminpanel() {
+    this.router.navigate(['/adminpanel']);
   }
 }

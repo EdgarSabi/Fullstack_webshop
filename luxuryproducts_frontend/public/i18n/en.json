@@ -104,7 +104,8 @@
     "inactive": "Inactive",
     "original": "Original",
     "current": "Current",
-    "expires": "Expires"
+    "expires": "Expires",
+    "adminpanel": "Admin Panel"
   },
   "product": {
     "price": "Price",
