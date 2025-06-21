@@ -6,8 +6,8 @@
 
   <h3>{{ product.name }}</h3>
   <p>{{ product.description }}</p>
-  <span class="price">${{ product.price }}</span>
-  <button class="buy-now" (click)="onSelectBuyNow(product); $event.stopPropagation();">Buy Now</button>
+  <span class="price">{{ 'product.price' | translate }}: ${{ product.price }}</span>
+  <button class="buy-now" (click)="onSelectBuyNow(product); $event.stopPropagation();">{{ 'product.buy-now' | translate }}</button>
 
 
 </article>

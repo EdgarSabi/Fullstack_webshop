@@ -40,6 +40,8 @@ import {
 } from "./crud_pages/adminpanel-update-variant/adminpanel-update-variant.component";
 import {lastValueFrom, of} from "rxjs";
 import {catchError} from "rxjs/operators";
+import { EditProductComponent } from './admin/edit-product/edit-product.component';
+import { RemoveProductComponent } from './admin/remove-product/remove-product.component';
 
 
 // const canAccessUserProfile: CanMatchFn = (route, segments) => {
@@ -92,8 +94,9 @@ export const routes: Routes = [
     path: 'admin',
     component: AdminComponent,
     children: [
-      { path: 'add-product', component: AddProductComponent }
-
+      { path: 'add-product', component: AddProductComponent },
+      { path: 'edit-product', component: EditProductComponent },
+      { path: 'remove-product', component: RemoveProductComponent }
     ],
     canActivate: [AdminAuthGuard]
   },

@@ -9,10 +9,11 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { AppliedGiftcard } from "../../models/applied-giftcard";
 import {CartItemVariantComponent} from "../cart-item-variant/cart-item-variant.component";
+import { TranslatePipe } from "@ngx-translate/core";
 
 @Component({
   selector: "app-cart",
-  imports: [RouterLink, CartItemComponent, CommonModule, FormsModule, CartItemVariantComponent],
+  imports: [RouterLink, CartItemComponent, CommonModule, FormsModule, CartItemVariantComponent, TranslatePipe],
   templateUrl: "./cart.component.html",
   styleUrl: "./cart.component.scss",
 })
@@ -52,7 +53,7 @@ export class CartComponent implements OnInit {
               this.giftcardError.set(true);
               return;
             }
-            
+
             this.cartService.applyGiftcard(this.giftcardCode).subscribe({
               next: (result) => {
                 this.giftcardMessage.set(
@@ -84,7 +85,7 @@ export class CartComponent implements OnInit {
   removeGiftcard(code: string) {
     this.cartService.removeGiftcard(code);
   }
-  
+
   removeAllGiftcards() {
     this.cartService.removeAllGiftcards();
   }

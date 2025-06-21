@@ -3,13 +3,15 @@ import {ProductService} from '../../services/product.service';
 import {ActivatedRoute} from '@angular/router';
 import {CartService} from '../../services/cart.service';
 import {ImageSliderComponent} from '../image-slider/image-slider.component';
+import {TranslatePipe} from '@ngx-translate/core';
 import {Variant} from "../../models/variant";
 import {VariantService} from "../../services/variant.service";
 
 @Component({
   selector: 'app-product-detail',
   imports: [
-    ImageSliderComponent
+    ImageSliderComponent,
+    TranslatePipe
   ],
   templateUrl: './product-detail.component.html',
   styleUrl: './product-detail.component.scss'

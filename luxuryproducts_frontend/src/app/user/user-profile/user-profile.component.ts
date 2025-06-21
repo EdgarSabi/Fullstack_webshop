@@ -8,10 +8,11 @@ import { Giftcard } from "../../models/giftcard";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
 import { UsedGiftcard } from "../../models/used-giftcard";
+import { TranslatePipe } from "@ngx-translate/core";
 
 @Component({
   selector: "app-user-profile",
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule, TranslatePipe],
   templateUrl: "./user-profile.component.html",
   styleUrl: "./user-profile.component.scss",
 })
@@ -103,6 +104,18 @@ export class UserProfileComponent implements OnInit {
 
   formatExpiryDate(date: string): string {
     return new Date(date).toLocaleDateString();
+  }
+
+  formatOrderDate(date: string): string {
+    const options: Intl.DateTimeFormatOptions = {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    };
+    return new Date(date).toLocaleString("nl-NL", options);
   }
 
   onLogout() {

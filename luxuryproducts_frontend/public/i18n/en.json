@@ -1,10 +1,113 @@
 {
   "header": {
     "home": "Home",
-    "all-product": "All product"
+    "all-product": "All products",
+    "search-placeholder": "Search products..."
   },
   "switch-language":{
     "switchToNL": "Set language to Dutch",
     "switchToEN": "Set language to English"
+  },
+  "special-product": {
+    "title": "Luxury products",
+    "description": "Immerse yourself in high-quality products",
+    "buy-now": "Buy Now"
+  },
+  "home-categories": {
+    "title": "What category are you looking for?",
+    "wireless": "Wireless",
+    "gaming": "Gaming",
+    "studio": "Studio & Professional",
+    "sports": "Sports & Workout"
+  },
+  "home-new-products": {
+    "title": "Products"
+  },
+  "shopping-cart": {
+    "title": "Shopping cart",
+    "apply-gift-cards": "Apply Gift Cards",
+    "gift-card-code-placeholder": "Enter gift card code",
+    "apply-gift-card": "Apply Gift Card",
+    "remove": "Remove",
+    "remove-all-gift-cards": "Remove All Gift Cards",
+    "total": "Total",
+    "subtotal": "Subtotal",
+    "gift-card-discount": "Gift Card Discount",
+    "final-total": "Final Total",
+    "remove-all-items": "Remove all item",
+    "checkout": "checkout"
+  },
+  "product-detail": {
+    "description": "Description",
+    "brand": "Brand",
+    "warranty": "Warranty",
+    "price": "Price",
+    "add-to-cart": "Add to cart",
+    "specifications": "Specifications"
+  },
+  "login": {
+    "title": "Login",
+    "welcome": "Welcome back! Please login to your account.",
+    "email-placeholder": "Enter your email",
+    "password-placeholder": "Enter your password",
+    "error-message": "The email or password you entered is incorrect. Please double-check your credentials and try again. If you continue to experience issues, consider resetting your password or verifying your email address",
+    "login-button": "Login",
+    "new-user": "New User?",
+    "register-button": "Register"
+  },
+  "register": {
+    "title": "Register",
+    "first-name": "First name",
+    "infix": "Infix",
+    "last-name": "Last name",
+    "date-of-birth": "Date of birth",
+    "address": "Address",
+    "house-number": "House number",
+    "postcode": "Postcode",
+    "phone-number": "Phone number",
+    "email": "Email",
+    "password": "Password",
+    "required": "required",
+    "optional": "optional",
+    "submit": "Submit",
+    "correct": "Correct",
+    "validation": {
+      "first-name": "First name is required and must be at least 2 characters",
+      "last-name": "Last name is required and must be at least 2 characters",
+      "date-of-birth": "Date of birth is required",
+      "address": "Address is required",
+      "house-number": "Please enter your house number correctly",
+      "postcode": "Something went wrong, please enter a validated postcode",
+      "phone-number": "Something went wrong, please enter a validated phone number",
+      "email": "Something went wrong, please enter a validated email.",
+      "password": "Invalid password. Your password must contain at least one uppercase letter, one lowercase letter, one number, and one special character. Please try again."
+    }
+  },
+  "user-profile": {
+    "date-of-birth": "Date of birth",
+    "email": "Email",
+    "phone": "Phone",
+    "address": "Address",
+    "house-number": "House number",
+    "postcode": "Postcode",
+    "logout": "Logout",
+    "order-history": "Order History",
+    "order-id": "Order ID",
+    "date": "Date",
+    "total": "Total",
+    "quantity": "Quantity",
+    "price": "Price",
+    "amount-paid-giftcard": "Amount paid with giftcard",
+    "my-giftcards": "My Giftcards",
+    "no-giftcards": "You haven't purchased any giftcards yet.",
+    "active": "Active",
+    "inactive": "Inactive",
+    "original": "Original",
+    "current": "Current",
+    "expires": "Expires"
+  },
+  "product": {
+    "price": "Price",
+    "buy-now": "Buy Now"
   }
 }

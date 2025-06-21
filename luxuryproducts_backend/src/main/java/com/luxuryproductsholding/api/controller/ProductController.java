@@ -8,7 +8,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 
 @RestController
@@ -48,23 +50,29 @@ public class ProductController {
 
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @PostMapping("/create")
-    public ResponseEntity<String> createProduct(@RequestBody ProductDTO productDTO) {
+    public ResponseEntity<Map<String, String>> CreateProduct(@RequestBody ProductDTO productDTO) {
         productDAO.createProduct(productDTO);
-        return ResponseEntity.ok("Created a Product");
+        Map<String, String> response = new HashMap<>();
+        response.put("message", "Created a Product");
+        return ResponseEntity.ok(response);
     }
+
 
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @PutMapping("/{id}")
-    public ResponseEntity<String> updateProduct(@PathVariable Long id, @RequestBody ProductDTO productDTO) {
+    public ResponseEntity<Map<String, String>> updateProduct(@PathVariable Long id, @RequestBody ProductDTO productDTO) {
         productDAO.updateProduct(id, productDTO);
-        return ResponseEntity.ok("Product updated successfully");
+        Map<String, String> response = new HashMap<>();
+        response.put("message", "Product updated successfully");
+        return ResponseEntity.ok(response);
     }
 
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteProduct(@PathVariable Long id) {
+    public ResponseEntity<Map<String, String>> deleteProduct(@PathVariable Long id) {
         productDAO.deleteProduct(id);
-        return ResponseEntity.ok("Product deleted successfully");
+        Map<String, String> response = new HashMap<>();
+        response.put("message", "Product deleted successfully");
+        return ResponseEntity.ok(response);
     }
-
 }

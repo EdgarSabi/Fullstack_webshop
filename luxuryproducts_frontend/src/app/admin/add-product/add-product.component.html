@@ -28,8 +28,13 @@
     <input type="number" formControlName="amount" min="0" />
     <div *ngIf="productForm.get('amount')?.invalid && productForm.get('amount')?.touched" class="error">Aantal is verplicht en moet 0 of hoger zijn.</div>
 
-    <label>Categorie ID *</label>
-    <input type="number" formControlName="categoryId" />
+    <label>Categorie *</label>
+    <select formControlName="categoryId">
+      <option [ngValue]="null">Selecteer een categorie</option>
+      <option *ngFor="let category of categories" [ngValue]="category.categoryId">
+        {{ category.name }}
+      </option>
+    </select>
     <div *ngIf="productForm.get('categoryId')?.invalid && productForm.get('categoryId')?.touched" class="error">Categorie is verplicht.</div>
 
     <label>
