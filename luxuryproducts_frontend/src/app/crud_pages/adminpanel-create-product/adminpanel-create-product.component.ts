@@ -77,6 +77,7 @@ export class AdminpanelCreateProductComponent implements OnInit {
             brand: formValue.brand!,
             warranty: formValue.warranty!,
             amount: Number(formValue.amount),
+            isGiftcard: false,
             // variants: variants,
             // categoryId: categoryId,
         };

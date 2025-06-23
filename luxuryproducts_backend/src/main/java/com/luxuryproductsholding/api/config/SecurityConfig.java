@@ -41,10 +41,10 @@ public class SecurityConfig {
                 .userDetailsService(userService)
                 .addFilterBefore(filter, UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests((auth) -> auth
-                    .requestMatchers("/products/create").hasAuthority("ROLE_ADMIN")
+                    .requestMatchers("/products/create").permitAll()
+                    .requestMatchers("/products/update/**").permitAll()
                     .requestMatchers("/products/**").permitAll()
                     .requestMatchers("/auth/**").permitAll()
-                    .requestMatchers("/products/**").permitAll()
                     .requestMatchers("/productCategories/**").permitAll()
                     .requestMatchers("/images/**").permitAll()
                     .requestMatchers("/giftcards/**").permitAll()
@@ -90,8 +90,3 @@ public class SecurityConfig {
         return source;
     }
 }
-
-
-
-
-

@@ -202,7 +202,8 @@ export class AdminpanelUpdateProductComponent implements OnInit {
             description: formValue.description!,
             brand: formValue.brand!,
             warranty: formValue.warranty!,
-            amount: Number(formValue.amount)
+            amount: Number(formValue.amount),
+            isGiftcard: false
             // categoryId: categoryId,
         };
 
