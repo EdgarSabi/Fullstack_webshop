@@ -1,5 +1,8 @@
-<div class="image-slider">
+<div class="image-slider" *ngIf="images && images.length > 0">
   <button class="prev" (click)="prevImage(); $event.stopPropagation();">&#10094;</button>
   <img [src]="images[currentIndex].imageUrl" alt="Product Image">
   <button class="next" (click)="nextImage(); $event.stopPropagation();">&#10095;</button>
+</div>
+<div class="no-images" *ngIf="!images || images.length === 0">
+  <p>No images available</p>
 </div>

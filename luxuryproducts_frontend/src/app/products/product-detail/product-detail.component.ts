@@ -48,21 +48,13 @@ export class ProductDetailComponent implements OnInit {
   ngOnInit()  {
 
     this.route.paramMap.subscribe((params) => {
-      const productId = params.get('productId');
-      const variantId = params.get('variantId');
+      const id = params.get('id');
 
-      if (productId) {
-        this.productId.set(+productId);
+      if (id) {
+        this.productId.set(+id);
         this.productService.loadProductById(this.productId()!)
       } else {
-        console.error('Ongeldige productId in route:', productId);
-      }
-
-      if (variantId) {
-        this.variantId.set(+variantId);
-        this.variantService.loadVariantById(this.variantId()!)
-      } else {
-        console.error('Ongeldige variantId in route:', variantId);
+        console.error('Ongeldige productId in route:', id);
       }
     });
 
