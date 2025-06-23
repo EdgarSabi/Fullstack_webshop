@@ -17,15 +17,12 @@ public class OrderItem {
     private Double subtotal;
 
     @ManyToOne(cascade = CascadeType.MERGE)
-//    @JsonBackReference
     private Product product;
 
     @ManyToOne(cascade = CascadeType.MERGE)
-//    @JsonBackReference
     private Variant variant;
 
     @ManyToOne(cascade = CascadeType.MERGE)
-//    @JsonBackReference
     private Order order;
 
     @OneToMany(cascade = CascadeType.ALL)

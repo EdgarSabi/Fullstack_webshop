@@ -23,10 +23,6 @@ public class VariantController {
         this.productDAO = productDAO;
     }
 
-//    @GetMapping
-//    public ResponseEntity<List<Variant>> getAllVariants() {
-//        return ResponseEntity.ok(this.variantDAO.getAllVariants());
-//    }
 
     @GetMapping
     public ResponseEntity<List<VariantDTO>> getAllVariants() {
@@ -45,10 +41,6 @@ public class VariantController {
         return ResponseEntity.ok(dtos);
     }
 
-//    @GetMapping("/{id}")
-//    public ResponseEntity<Variant> getVariantById(@PathVariable Long id) {
-//        return ResponseEntity.ok(this.variantDAO.getVariantById(id));
-//    }
 
     @GetMapping("/{id}")
     public ResponseEntity<VariantDTO> getVariantById(@PathVariable Long id) {
@@ -69,11 +61,6 @@ public class VariantController {
         return ResponseEntity.ok(variants);
     }
 
-//    @PostMapping
-//    public ResponseEntity<String> CreateVariant(@RequestBody VariantDTO variantDTO) {
-//        this.variantDAO.createVariant(variantDTO);
-//        return ResponseEntity.ok("Created a Variant");
-//    }
 
     @PostMapping("/create")
     public ResponseEntity<Variant> createVariant(@RequestBody VariantDTO variantDTO) {

@@ -35,12 +35,10 @@ public class CustomUser {
     @JsonManagedReference
     private List<Giftcard> giftcards = new ArrayList<>();
 
-//    private boolean isAdmin;
-
     public CustomUser() {}
 
     public CustomUser(String firstName, String infix, String lastName, String address, Integer houseNumber, String postcode,
-                      String dateOfBirth, String phoneNumber, String userType//, boolean isAdmin
+                      String dateOfBirth, String phoneNumber, String userType
             , String email, String password
                 ) {
         this.firstName = firstName;
@@ -52,8 +50,6 @@ public class CustomUser {
         this.dateOfBirth = dateOfBirth;
         this.phoneNumber = phoneNumber;
         this.userType = userType;
-//        this.userType = isAdmin ? "ROLE_ADMIN" : "ROLE_USER";
-//        this.isAdmin = isAdmin ? "ROLE_ADMIN" : "ROLE_USER";
         this.email = email;
         this.password = password;
 
@@ -62,8 +58,6 @@ public class CustomUser {
     public CustomUser(String email, String password, String userType) {
         this.email = email;
         this.password = password;
-//        this.isAdmin = isAdmin;
-//        this.userType = isAdmin ? "ROLE_ADMIN" : "ROLE_USER";
         this.userType = userType;
         this.firstName = "Default";
         this.lastName = "User";
@@ -191,11 +185,4 @@ public class CustomUser {
         return Collections.singletonList(new SimpleGrantedAuthority(userType));
     }
 
-//    public boolean isAdmin() {
-//        return isAdmin;
-//    }
-//
-//    public void setAdmin(boolean admin) {
-//        isAdmin = admin;
-//    }
 }

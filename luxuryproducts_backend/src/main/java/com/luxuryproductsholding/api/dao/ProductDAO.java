@@ -49,15 +49,6 @@ public class ProductDAO {
         return product.get();
     }
 
-//    public List<Product> getProductsByCategoryId(long categoryId) {
-//        Optional<List<Product>> products = this.productRepository.findByProductCategoryCategoryId(categoryId);
-//        if (products.get().isEmpty()){
-//            throw new ResponseStatusException(
-//                    HttpStatus.NOT_FOUND, "No tasks found with that category id"
-//            );
-//        }
-//        return products.get();
-//    }
 
     public List<Product> searchProducts(String query) {
         return productRepository.findByNameContainingIgnoreCaseOrDescriptionContainingIgnoreCase(query, query);
@@ -65,7 +56,6 @@ public class ProductDAO {
 
     @Transactional
     public Product createProduct(ProductDTO productDTO) {
-//        Optional<ProductCategory> productCategory = this.productCategoryRepository.findById(productDTO.categoryId);
          if (true) {
             Product product = new Product(
                     productDTO.name,
@@ -75,25 +65,12 @@ public class ProductDAO {
                     productDTO.brand,
                     productDTO.warranty,
                     productDTO.amount,
-//                    productCategory.get(),
                     productDTO.isGiftcard
             );
 
              product = this.productRepository.save(product);
 
-//             if (productDTO.productSpecificationsDTO != null) {
-//                 for (ProductSpecificationsDTO specDTO: productDTO.productSpecificationsDTO) {
-//                     ProductSpecifications productSpecifications = new ProductSpecifications(specDTO.name, specDTO.value, product);
-//                     this.productSpecificationsRepository.save(productSpecifications);
-//                 }
-//             }
-//
-//             if (productDTO.imageUrlDTO != null) {
-//                 for (ImageUrlDTO imageUrlDTO: productDTO.imageUrlDTO) {
-//                     ImageUrl imageUrl = new ImageUrl(imageUrlDTO.imageUrl, product);
-//                     this.imageUrlRepository.save(imageUrl);
-//                 }
-//             }
+
              return product;
 
          }
@@ -113,16 +90,8 @@ public class ProductDAO {
             );
         }
 
-//        if (productCategory.isEmpty()) {
-//            throw new ResponseStatusException(
-//                    HttpStatus.NOT_FOUND, "Product category not found"
-//            );
-//        }
-
-//        Product existingProduct = existingProductOpt.get();
         Product existingProduct = getProductById(productId);
 
-        // Update product fields
         existingProduct.setName(productDTO.name);
         existingProduct.setManufacturer_code(productDTO.manufacturer_code);
         existingProduct.setPrice(productDTO.price);
@@ -130,10 +99,8 @@ public class ProductDAO {
         existingProduct.setBrand(productDTO.brand);
         existingProduct.setWarranty(productDTO.warranty);
         existingProduct.setAmount(productDTO.amount);
-//        existingProduct.setProductCategory(productCategory.get());
         existingProduct.setGiftcard(productDTO.isGiftcard);
 
-        // Save updated product
         this.productRepository.save(existingProduct);
 
         // Clear existing specifications and add new ones
@@ -177,18 +144,6 @@ public class ProductDAO {
         }
 
         Product product = productOpt.get();
-
-//        List<ProductSpecifications> specs = this.productSpecificationsRepository.findByProduct(product);
-//        for (ProductSpecifications spec : specs) {
-//            this.productSpecificationsRepository.delete(spec);
-//        }
-//
-//        List<ImageUrl> imageUrls = product.getImageUrls();
-//        if (imageUrls != null) {
-//            for (ImageUrl imageUrl : imageUrls) {
-//                this.imageUrlRepository.delete(imageUrl);
-//            }
-//        }
 
         this.productRepository.delete(product);
     }

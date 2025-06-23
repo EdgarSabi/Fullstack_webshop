@@ -16,7 +16,6 @@ public class VariantDTO {
     @JsonAlias("product_id")
     public Long productId;
 
-//    public Map<String, String[]> attributes;
     public Map<String, List<String>> attributes;
 
     public VariantDTO(Long variantId, String sku, double price, String currency, Long stock, Long productId, Map<String, List<String>> attributes){

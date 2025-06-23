@@ -102,9 +102,6 @@ export class CartService {
     }
 
     const updateVariantCart = [...this.cartItemVariants()];
-    // const existingItemVariant = updateVariantCart.find(
-    //     itemVariant => itemVariant.variant.variantId === variant.variantId
-    // );
 
     const existingItemVariant = updateVariantCart.find(
         itemVariant => itemVariant.variant && itemVariant.variant.variantId === variant.variantId
@@ -169,12 +166,6 @@ export class CartService {
     );
   }
 
-  // public getCartCount() {
-  //   return this.cartItems().reduce(
-  //     (total, item) => total + item.product.price * item.quantity,
-  //     0
-  //   );
-  // }
 
   public getCartCount() {
     const cartItems = this.cartItems().reduce((total, item) => total + item.product.price * item.quantity,0)
@@ -182,10 +173,6 @@ export class CartService {
     return cartItems + cartItemVariants;
   }
 
-  // public clearCart() {
-  //   this.cartItems.set([]);
-  //   localStorage.removeItem("cart");
-  // }
 
   public clearCart() {
     this.cartItems.set([]);

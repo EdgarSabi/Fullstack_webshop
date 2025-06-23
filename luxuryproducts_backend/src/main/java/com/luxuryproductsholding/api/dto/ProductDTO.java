@@ -16,15 +16,12 @@ public class ProductDTO {
     public List<VariantDTO> variantDTO;
     public List<ProductSpecificationsDTO> productSpecificationsDTO;
     public List<ImageUrlDTO> imageUrlDTO;
-//    @JsonAlias("category_id")
-//    public long categoryId;
+
     public boolean isGiftcard;
 
     public ProductDTO(String name, String manufacturer_code, Double price, String description, String brand,
-                      String warranty, Integer amount//, long categoryId
+                      String warranty, Integer amount
             , boolean isGiftcard
-
-
 
     ) {
         this.name = name;
@@ -34,7 +31,6 @@ public class ProductDTO {
         this.brand = brand;
         this.warranty = warranty;
         this.amount = amount;
-//        this.categoryId = categoryId;
         this.isGiftcard = isGiftcard;
 
     }

@@ -13,10 +13,6 @@ public class ProductCategory {
     private Long categoryId;
     private String name;
 
-//    @OneToMany( mappedBy = "productCategory")
-//    @JsonManagedReference
-//    private List<Product> products;
-
     public ProductCategory() {}
     public ProductCategory(String name) {this.name = name;}
 
@@ -36,11 +32,4 @@ public class ProductCategory {
         this.name = name;
     }
 
-//    public List<Product> getProducts() {
-//        return products;
-//    }
-//
-//    public void setProducts(List<Product> products) {
-//        this.products = products;
-//    }
 }

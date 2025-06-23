@@ -31,16 +31,6 @@ export class HeaderComponent {
   private loginService = inject(LoginService);
   protected userInfo = this.customUserService.getUserInfo();
   private router = inject(Router);
-  // private productService = inject(ProductService);
-  // protected products = this.productService.getProducts();
-
-  // onUserClick() {
-  //   if (this.loginService.isLoggedIn()) {
-  //     this.router.navigate([`userProfile/${this.userInfo()?.email}`]);
-  //   } else {
-  //     this.router.navigate(['/login']);
-  //   }
-  // }
 
   onUserClick() {
     const user = this.userInfo(); // Access the Signal value directly
@@ -66,15 +56,10 @@ export class HeaderComponent {
   }
 
   isNavbarActive: boolean = false;
-  // searchQuery: string = '';
 
   toggleNavbar(): void {
     this.isNavbarActive = !this.isNavbarActive;
   }
-
-  // onSearchQuery(){
-  //   this.productService.searchProducts(this.searchQuery);
-  // }
 
   private translateService = inject(TranslateService);
 

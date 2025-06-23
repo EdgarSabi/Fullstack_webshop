@@ -43,9 +43,7 @@ export class LoginService {
     return this.loggedInSignal.asReadonly(); // make it read-only for the components
   }
 
-  // public isLoggedIn() {
-  //   return this.loggedIn;
-  // }
+
   public getAuthToken() {
     return this.token;
   }
@@ -77,32 +75,9 @@ export class LoginService {
 
 
 
-  // constructor() {
-  //   this.loadTokenFromLocalStorage();
-  //   if (this.token != null) {
-  //     this.loggedIn = true;
-  //   }
-  // }
-
   private loadTokenFromLocalStorage() {
     this.token = localStorage.getItem("authToken");
   }
-
-  // public login(login: Login) {
-  //   const subscription = this.httpClient
-  //     .post<Token>(`${environment.apiUrl}/auth/login`, login)
-  //     .pipe(
-  //       tap((Token) => {
-  //         if (Token.token) {
-  //           this.loggedIn = true;
-  //           this.saveTokenInLocalStorage(Token.token);
-  //           this.token = Token.token;
-  //         }
-  //       })
-  //     );
-  //
-  //   return subscription;
-  // }
 
   public getLoggedInEmail(): string | null {
     const token = this.getAuthToken();
@@ -117,18 +92,6 @@ export class LoginService {
     }
   }
 
-  // isAdmin(): boolean {
-  //   const token = localStorage.getItem("authToken");
-  //   if (!token) return false;
-
-  //   try {
-  //     const payload = JSON.parse(atob(token.split(".")[1]));
-  //     return payload.role === "ROLE_ADMIN";
-  //   } catch (e) {
-  //     console.error("❌ Ongeldige token:", e);
-  //     return false;
-  //   }
-  // }
 
   public isAdmin() {
   return this.isAdminSignal.asReadonly();

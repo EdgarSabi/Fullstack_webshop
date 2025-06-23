@@ -27,7 +27,6 @@ public class Variant {
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb") //attributes_json
-//    private Map<String, String[]> attributes;
     private Map<String, List<String>> attributes;
 
 
@@ -90,14 +89,6 @@ public class Variant {
     public void setProduct(Product product) {
         this.product = product;
     }
-
-//    public Map<String, String[]> getAttributes() {
-//        return attributes;
-//    }
-//
-//    public void setAttributes(Map<String, String[]> attributes) {
-//        this.attributes = attributes;
-//    }
 
     public Map<String, List<String>> getAttributes() {
         return attributes;

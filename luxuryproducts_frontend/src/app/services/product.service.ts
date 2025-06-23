@@ -63,10 +63,6 @@ export class ProductService {
       );
   }
 
-  // public createProduct(product: Product): Observable<Product> {
-  //   const productUrl = `${this.productUrl}/create`;
-  //   return this.httpClient.post<Product>(productUrl, product);
-  // }
 
     public createProduct(product: Product): Observable<any> {
         return this.http.post<Product>(this._productsEndpoint + '/create', product);

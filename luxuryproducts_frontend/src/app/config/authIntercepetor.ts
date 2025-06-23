@@ -3,19 +3,6 @@ import {LoginService} from '../services/login.service';
 import {HttpErrorResponse, HttpEvent, HttpHandlerFn, HttpRequest} from '@angular/common/http';
 import {catchError, Observable, switchMap, throwError} from 'rxjs';
 
-// export function authInterceptor ( req: HttpRequest<unknown>, next: HttpHandlerFn ) {
-//   const loginService = inject(LoginService);
-//   const authToken = loginService.getAuthToken();
-//
-//   if(authToken != null) {
-//     const newRequest = req.clone({
-//       headers: req.headers.set('Authorization', `Bearer ${authToken} ` ),
-//     })
-//     return next(newRequest);
-//   }
-//   return next(req);
-// }
-
 export function authInterceptor(
     req: HttpRequest<unknown>,
     next: HttpHandlerFn
@@ -48,17 +35,17 @@ export function authInterceptor(
                   return next(retryReq);
                 } else {
                   loginService.logout();
-                  return throwError(() => error); // 👈 Propagate the original 401 error
+                  return throwError(() => error); 
                 }
               }),
               catchError(refreshErr => {
                 loginService.logout();
-                return throwError(() => refreshErr); // 👈 Propagate refresh failure
+                return throwError(() => refreshErr); 
               })
           );
         }
 
-        return throwError(() => error); // 👈 Propagate other errors
+        return throwError(() => error); 
       })
   );
 }

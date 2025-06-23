@@ -85,18 +85,12 @@ public class AuthController {
                 encodedPassword
                 );
 
-//        CustomUser registerdCustomUser = new CustomUser(
-//                authenticationDTO.email,
-//                encodedPassword,
-//                authenticationDTO.isAdmin()
-//        );
 
 
         userDAO.save(registerdCustomUser);
 
         String role = registerdCustomUser.getUserType();
 
-        // Debug output
         System.out.println("Generating token for user: " + registerdCustomUser.getEmail());
         System.out.println("With role: " + role);
 

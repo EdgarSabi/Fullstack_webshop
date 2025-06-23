@@ -11,7 +11,6 @@ import java.util.List;
 public class Product {
     @Id
     @GeneratedValue
-//    @Column(name = "product_id")
     private Long productId;
 
     private String name;
@@ -21,11 +20,6 @@ public class Product {
     private String brand;
     private String warranty;
     private Integer amount;
-
-
-//    @ManyToOne(cascade = CascadeType.MERGE)
-//    @JsonBackReference
-//    private ProductCategory productCategory;
 
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference
@@ -41,9 +35,6 @@ public class Product {
 
     private boolean isGiftcard;
 
-//    @OneToMany(mappedBy = "product")
-//    @JsonManagedReference
-//    private List<OrderItem> orderItems;
 
     @OneToMany(mappedBy= "product", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference
@@ -54,8 +45,7 @@ public class Product {
     public Product() {}
 
     public Product(String name, String manufacturer_code, Double price, String description, String brand,
-                   String warranty, Integer amount//, ProductCategory productCategory
-            , boolean isGiftcard) {
+                   String warranty, Integer amount, boolean isGiftcard) {
         this.name = name;
         this.manufacturer_code = manufacturer_code;
         this.price = price;
@@ -63,20 +53,8 @@ public class Product {
         this.brand = brand;
         this.warranty = warranty;
         this.amount = amount;
-//        this.productCategory = productCategory;
         this.isGiftcard = isGiftcard;
     }
-
-
-
-//    public ProductCategory getProductCategory() {
-//        return productCategory;
-//    }
-//
-//    public void setProductCategory(ProductCategory productCategory) {
-//        this.productCategory = productCategory;
-//    }
-
 
     public Long getProductId() {
         return productId;

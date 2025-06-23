@@ -40,14 +40,6 @@ import {lastValueFrom, of} from "rxjs";
 import {catchError} from "rxjs/operators";
 
 
-// const canAccessUserProfile: CanMatchFn = (route, segments) => {
-//   const router = inject(Router)
-//   const loginService = inject(LoginService)
-//   if(loginService.isLoggedIn()){
-//     return true;
-//   }
-//   return new RedirectCommand(router.parseUrl("/"))
-// }
 
 const canAccessUserProfile: CanMatchFn = async (route, segments) => {
   const router = inject(Router);

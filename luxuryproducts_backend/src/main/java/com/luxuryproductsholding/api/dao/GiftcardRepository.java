@@ -14,7 +14,6 @@ public interface GiftcardRepository extends JpaRepository<Giftcard, Long> {
     Optional<Giftcard> findByCode(String code);
     List<Giftcard> findByCardUserUserId(Long userId);
     List<Giftcard> findByOwnerUserId(Long ownerId);
-//    List<Giftcard> findByProductproductId(Long productId);
     List<Giftcard> findByProduct_ProductId(Long productId);
 
 }
