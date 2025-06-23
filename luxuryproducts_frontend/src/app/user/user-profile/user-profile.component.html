@@ -10,14 +10,13 @@
         <p><strong>{{ 'user-profile.address' | translate }}:</strong> {{ userInfo()?.address }}</p>
         <p><strong>{{ 'user-profile.house-number' | translate }}:</strong> {{ userInfo()?.houseNumber }}</p>
         <p><strong>{{ 'user-profile.postcode' | translate }}:</strong> {{ userInfo()?.postcode }}</p>
-        <button type="button" class="logout-button" (click)="onLogout()">
-          {{ 'user-profile.logout' | translate }}
-        </button>
-          <br>
-          <br *ngIf="userIsAdmin">
-          <hr *ngIf="userIsAdmin">
-          <br *ngIf="userIsAdmin">
-          <button type="button" class="to-admin-panel" *ngIf="userIsAdmin" (click)="navigateToAdminpanel()">{{ 'user-profile.adminpanel' | translate }}</button>
+<button class="btn btn--danger" (click)="onLogout()">
+  {{ 'user-profile.logout' | translate }}
+</button>
+
+<button class="btn btn--accent" *ngIf="userIsAdmin" (click)="navigateToAdminpanel()">
+  {{ 'user-profile.adminpanel' | translate }}
+</button>
       </div>
     </div>
   </section>

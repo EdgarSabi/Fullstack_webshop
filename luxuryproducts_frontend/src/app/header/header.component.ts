@@ -62,7 +62,6 @@ export class HeaderComponent {
 
   get isLoggedIn(): boolean {
     const isLoggedIn = this.loginService.isLoggedIn()();
-    console.log("isLoggedIn:", isLoggedIn);
     return isLoggedIn;
   }
 
