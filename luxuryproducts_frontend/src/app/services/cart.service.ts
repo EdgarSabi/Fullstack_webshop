@@ -200,12 +200,22 @@ public createOrder(user: User) {
     totalPrice: this.getFinalTotal(),
     date: new Date().toISOString(),
     status: "Pending",
-    orderItems: this.cartItems().map((item) => ({
-      orderItemId: item.id,
-      productId: item.product.productId!,
-      quantity: item.quantity,
-      subtotal: item.product.price * item.quantity,
-    })),
+    orderItems: [
+      ...this.cartItems().map((item) => ({
+        orderItemId: item.id,
+        productId: item.product.productId!,
+        quantity: item.quantity,
+        subtotal: item.product.price * item.quantity,
+        variantId: 0 // Default value for non-variant items
+      })),
+      ...this.cartItemVariants().map((itemVariant) => ({
+        orderItemId: itemVariant.id,
+        productId: itemVariant.variant.productId!,
+        variantId: itemVariant.variant.variantId!,
+        quantity: itemVariant.quantity,
+        subtotal: itemVariant.variant.price * itemVariant.quantity
+      }))
+    ],
     appliedGiftcardCode: undefined,
     giftcardAmount: undefined,
     usedGiftcards: this.appliedGiftcards().map(giftcard => ({
@@ -289,7 +299,7 @@ public createOrder(user: User) {
   public applyGiftcardBalance(code: string, balance: number) {
     const currentGiftcards = [...this.appliedGiftcards()];
     const existingIndex = currentGiftcards.findIndex(g => g.code === code);
-    
+
     if (existingIndex >= 0) {
       currentGiftcards[existingIndex] = { 
         ...currentGiftcards[existingIndex], 
@@ -298,7 +308,7 @@ public createOrder(user: User) {
     } else {
       currentGiftcards.push({ code, currentBalance: balance });
     }
-    
+
     this.appliedGiftcards.set(currentGiftcards);
     this.appliedGiftcardsSubject.next(currentGiftcards);
     this.updateGiftcardDiscount();
@@ -309,14 +319,14 @@ public createOrder(user: User) {
     if (this.appliedGiftcards().some(g => g.code === code)) {
       return throwError(() => new Error("This gift card is already applied"));
     }
-    
+
     return this.giftcardService.getGiftcardBalance(code).pipe(
       switchMap((balanceResponse: number) => {
         const currentTotal = this.getCartCount() - this.giftcardDiscount();
         const amountToApply = Math.min(balanceResponse, currentTotal);
-        
+
         this.applyGiftcardBalance(code, amountToApply);
-        
+
         return of({ success: true, message: `Gift card applied with amount: $${amountToApply}` });
       })
     );

@@ -74,18 +74,21 @@ public class OrderDAO {
 
         for (OrderItemDTO orderItemDTO : orderDTO.orderItems) {
             Optional<Product> productOptional = this.productRepository.findById(orderItemDTO.productId);
-            Optional<Variant> variantOptional = this.variantRepository.findById(orderItemDTO.variantId);
-
             if (productOptional.isEmpty()) {
                 throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found with ID: " + orderItemDTO.productId);
             }
 
-            if (variantOptional.isEmpty()) {
-                throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Variant not found with ID: " + orderItemDTO.variantId);
-            }
-
             Product product = productOptional.get();
-            Variant variant = variantOptional.get();
+            Variant variant = null;
+
+            // Only look for a variant if the variantId is not 0 (0 means no variant)
+            if (orderItemDTO.variantId != 0) {
+                Optional<Variant> variantOptional = this.variantRepository.findById(orderItemDTO.variantId);
+                if (variantOptional.isEmpty()) {
+                    throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Variant not found with ID: " + orderItemDTO.variantId);
+                }
+                variant = variantOptional.get();
+            }
             OrderItem orderItem = new OrderItem(orderItemDTO.orderItemId, orderItemDTO.quantity, orderItemDTO.subtotal, order, product, variant);
 
             if (product.isGiftcard()) {

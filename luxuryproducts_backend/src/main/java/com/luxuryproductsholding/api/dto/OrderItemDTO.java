@@ -16,6 +16,10 @@ public class OrderItemDTO {
     @JsonAlias("order_id")
     public long orderId;
 
+    // Default constructor for Jackson deserialization
+    public OrderItemDTO() {
+    }
+
     public OrderItemDTO(Integer quantity, Double subtotal, long productId, long variantId, long orderId) {
         this.quantity = quantity;
         this.subtotal = subtotal;
