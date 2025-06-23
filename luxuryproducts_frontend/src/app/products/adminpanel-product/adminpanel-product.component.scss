@@ -79,6 +79,49 @@
     }
   }
 
+  .admin-button-group {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 15px;
+
+  .btn {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+    letter-spacing: 0.5px;
+    min-width: 120px;
+  }
+
+  .btn--delete {
+    background: linear-gradient(135deg, #8a0000, #c40000);
+    color: #fff;
+
+    &:hover {
+      background: linear-gradient(135deg, #6d0000, #b10000);
+      box-shadow: 0 6px 14px rgba(136, 0, 0, 0.3);
+      transform: translateY(-1px);
+    }
+  }
+
+  .btn--update {
+    background: linear-gradient(135deg, #1a3d5e, #3c5f7f);
+    color: #fff;
+
+    &:hover {
+      background: linear-gradient(135deg, #16334e, #32536f);
+      box-shadow: 0 6px 14px rgba(26, 61, 94, 0.3);
+      transform: translateY(-1px);
+    }
+  }
+}
+
+
 }
 
 
