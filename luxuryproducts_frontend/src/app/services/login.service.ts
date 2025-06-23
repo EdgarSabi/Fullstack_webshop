@@ -2,7 +2,7 @@ import { inject, Injectable, signal } from "@angular/core";
 import { Login } from "../models/login";
 import { HttpClient } from "@angular/common/http";
 import { Token } from "../models/token";
-import {BehaviorSubject, tap} from "rxjs";
+import { BehaviorSubject, tap } from "rxjs";
 import { environment } from "../../environments/environment";
 
 @Injectable({
@@ -12,20 +12,35 @@ export class LoginService {
   private httpClient = inject(HttpClient);
   private loggedIn: boolean = false;
   private token: string | null = null;
-  private loginStatusSubject: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
+  private loginStatusSubject: BehaviorSubject<boolean> =
+    new BehaviorSubject<boolean>(false);
+  private isAdminSignal = signal<boolean>(false);
 
   constructor() {
     this.loadTokensFromLocalStorage();
     if (this.token != null) {
       this.loggedIn = true;
+      this.isAdminSignal.set(this.checkAdmin(this.token));
       this.refreshTokenIfNeeded();
+    }
+  }
+
+  private checkAdmin(token: string): boolean {
+    try {
+      const payload = JSON.parse(atob(token.split(".")[1]));
+      console.log("Token payload:", payload);
+      console.log("Role from token:", payload.role);
+      return payload.role === "admin";
+    } catch (e) {
+      console.error(" Ongeldige token voor admin check:", e);
+      return false;
     }
   }
 
   private loggedInSignal = signal<boolean>(false); // signal to track logged in state
 
   public isLoggedIn() {
-    return this.loggedInSignal.asReadonly();  // make it read-only for the components
+    return this.loggedInSignal.asReadonly(); // make it read-only for the components
   }
 
   // public isLoggedIn() {
@@ -36,7 +51,7 @@ export class LoginService {
   }
 
   public getRefreshToken(): string | null {
-    return localStorage.getItem('refreshToken');
+    return localStorage.getItem("refreshToken");
   }
 
   public logout() {
@@ -46,18 +61,21 @@ export class LoginService {
   }
 
   login(login: Login) {
-    return this.httpClient.post<Token>(
-        `${environment.apiUrl}/auth/login`, login
-    ).pipe(
+    return this.httpClient
+      .post<Token>(`${environment.apiUrl}/auth/login`, login)
+      .pipe(
         tap((res) => {
           if (res.token && res.refreshToken) {
-            this.loggedInSignal.set(true);  // Update login state
+            this.loggedInSignal.set(true); // Update login state
+            this.isAdminSignal.set(this.checkAdmin(res.token));
             this.token = res.token;
             this.saveTokensInLocalStorage(res.token, res.refreshToken);
           }
         })
-    );
+      );
   }
+
+
 
   // constructor() {
   //   this.loadTokenFromLocalStorage();
@@ -99,18 +117,22 @@ export class LoginService {
     }
   }
 
-  isAdmin(): boolean {
-    const token = localStorage.getItem("authToken");
-    if (!token) return false;
+  // isAdmin(): boolean {
+  //   const token = localStorage.getItem("authToken");
+  //   if (!token) return false;
 
-    try {
-      const payload = JSON.parse(atob(token.split(".")[1]));
-      return payload.role === "ROLE_ADMIN";
-    } catch (e) {
-      console.error("❌ Ongeldige token:", e);
-      return false;
-    }
-  }
+  //   try {
+  //     const payload = JSON.parse(atob(token.split(".")[1]));
+  //     return payload.role === "ROLE_ADMIN";
+  //   } catch (e) {
+  //     console.error("❌ Ongeldige token:", e);
+  //     return false;
+  //   }
+  // }
+
+  public isAdmin() {
+  return this.isAdminSignal.asReadonly();
+}
 
   private saveTokenInLocalStorage(token: string) {
     localStorage.setItem("authToken", token);
@@ -122,34 +144,35 @@ export class LoginService {
   public refreshAccessToken() {
     const refreshToken = this.getRefreshToken();
     if (!refreshToken) {
-      throw new Error('Refresh token not available.');
+      throw new Error("Refresh token not available.");
     }
 
-    return this.httpClient.post<Token>(
-        `${environment.apiUrl}/auth/refresh-token`,
-        { refreshToken: refreshToken }
-    ).pipe(
+    return this.httpClient
+      .post<Token>(`${environment.apiUrl}/auth/refresh-token`, {
+        refreshToken: refreshToken,
+      })
+      .pipe(
         tap((res) => {
           if (res.token && res.refreshToken) {
             this.token = res.token;
             this.saveTokensInLocalStorage(res.token, res.refreshToken);
           }
         })
-    );
+      );
   }
 
   private saveTokensInLocalStorage(token: string, refreshToken: string) {
-    localStorage.setItem('authToken', token);
-    localStorage.setItem('refreshToken', refreshToken);
+    localStorage.setItem("authToken", token);
+    localStorage.setItem("refreshToken", refreshToken);
   }
 
   private removeTokensFromLocalStorage() {
-    localStorage.removeItem('authToken');
-    localStorage.removeItem('refreshToken');
+    localStorage.removeItem("authToken");
+    localStorage.removeItem("refreshToken");
   }
 
   private loadTokensFromLocalStorage() {
-    this.token = localStorage.getItem('authToken');
+    this.token = localStorage.getItem("authToken");
   }
 
   refreshTokenIfNeeded() {
@@ -162,18 +185,21 @@ export class LoginService {
         this.refreshAccessToken().subscribe({
           next: (newToken) => {
             this.token = newToken.token; // Ensure the token is updated
-            this.saveTokensInLocalStorage(newToken.token, newToken.refreshToken);
+            this.saveTokensInLocalStorage(
+              newToken.token,
+              newToken.refreshToken
+            );
           },
           error: (err) => {
-            console.error('Error refreshing token:', err);
-          }
+            console.error("Error refreshing token:", err);
+          },
         });
       }
     }
   }
 
   decodeToken(token: string) {
-    const payload = token.split('.')[1];
+    const payload = token.split(".")[1];
     return JSON.parse(atob(payload));
   }
 }

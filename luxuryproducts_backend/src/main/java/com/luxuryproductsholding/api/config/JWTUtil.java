@@ -33,7 +33,7 @@ public class JWTUtil {
         return JWT.create()
                 .withSubject("Refresh Token")
                 .withClaim("email", email)
-                .withClaim("roles", role)
+                .withClaim("role", role)
                 .withIssuedAt(new Date())
                 .withExpiresAt(this.createRefreshTokenExpirationDate())
                 .withIssuer("Duck Studios")
@@ -41,12 +41,23 @@ public class JWTUtil {
     }
 
     public String validateTokenAndRetrieveSubject(String token) throws JWTVerificationException {
-        JWTVerifier verifier = JWT.require(Algorithm.HMAC256(secret))
-                .withSubject("User Details")
-                .withIssuer("Duck Studios")
-                .build();
-        DecodedJWT jwt = verifier.verify(token);
-        return jwt.getClaim("email").asString();
+        try {
+            // Try to verify as an access token
+            JWTVerifier accessVerifier = JWT.require(Algorithm.HMAC256(secret))
+                    .withSubject("User Details")
+                    .withIssuer("Duck Studios")
+                    .build();
+            DecodedJWT jwt = accessVerifier.verify(token);
+            return jwt.getClaim("email").asString();
+        } catch (JWTVerificationException e) {
+            // If that fails, try to verify as a refresh token
+            JWTVerifier refreshVerifier = JWT.require(Algorithm.HMAC256(secret))
+                    .withSubject("Refresh Token")
+                    .withIssuer("Duck Studios")
+                    .build();
+            DecodedJWT jwt = refreshVerifier.verify(token);
+            return jwt.getClaim("email").asString();
+        }
     }
 
     private Date createExpirationDate(){
@@ -65,13 +76,13 @@ public class JWTUtil {
         return appendableDate.getTime();
     }
 
-    public String extractUserType(String userType) {
+    public String extractUserType(String token) {
         DecodedJWT jwt = JWT.require(Algorithm.HMAC256(secret))
-                .withSubject("User Details")
+                .withSubject("Refresh Token")
                 .withIssuer("Duck Studios")
                 .build()
-                .verify(userType);
+                .verify(token);
 
-        return jwt.getClaim("userType").asString();
+        return jwt.getClaim("role").asString();
     }
 }
