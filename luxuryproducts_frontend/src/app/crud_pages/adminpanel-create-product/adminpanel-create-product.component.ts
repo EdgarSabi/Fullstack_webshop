@@ -7,16 +7,13 @@ import {CartService} from "../../services/cart.service";
 import {OrderService} from "../../services/order.service";
 import {Product} from "../../models/product";
 import {ProductService} from "../../services/product.service";
-import {CategoryService} from "../../services/category.service.";
-import {ProductCategory} from "../../models/productCategory";
-import {VariantService} from "../../services/variant.service";
 import {Variant} from "../../models/variant";
+import {Location} from "@angular/common";
 
 @Component({
   selector: 'app-adminpanel-create-product',
     imports: [
-        ReactiveFormsModule,
-        RouterLink
+        ReactiveFormsModule
     ],
   templateUrl: './adminpanel-create-product.component.html',
   styleUrl: './adminpanel-create-product.component.scss'
@@ -34,6 +31,9 @@ export class AdminpanelCreateProductComponent implements OnInit {
     protected loginRequest = false
     private destroyRef = inject(DestroyRef);
 
+    constructor(private location: Location){
+
+    }
 
     protected createProductForm = new FormGroup({
         "name": new FormControl("",[Validators.required, Validators.minLength(2)]),
@@ -131,5 +131,9 @@ export class AdminpanelCreateProductComponent implements OnInit {
 
     onRegisterButton() {
         this.router.navigate(['/register']);
+    }
+
+    goBack(){
+        this.location.back();
     }
 }

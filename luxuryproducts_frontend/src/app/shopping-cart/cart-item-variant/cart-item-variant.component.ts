@@ -18,13 +18,13 @@ export class CartItemVariantComponent implements OnInit {
   }
 
   removeItemVariant(variantId: number) {
-    this.cartService.removeFromCart(variantId)
+    this.cartService.removeVariantFromCart(variantId)
   }
 
   increaseVariantQuantity(variantId: number) {
-    this.cartService.increaseQuantity(variantId)
+    this.cartService.increaseVariantQuantity(variantId)
   }
   decreaseVariantQuantity(variantId: number) {
-    this.cartService.decreaseQuantity(variantId)
+    this.cartService.decreaseVariantQuantity(variantId)
   }
 }

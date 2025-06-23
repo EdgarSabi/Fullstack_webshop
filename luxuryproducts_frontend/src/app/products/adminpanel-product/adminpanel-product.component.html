@@ -11,7 +11,7 @@
 
     <div class="admin-button-group" (click)="$event.stopPropagation()">
       
-      <button class="btn btn--update" [routerLink]="['/adminpanel_products/update', product.productId]">Update</button>
+      <button class="btn btn--update" (click)="onClickUpdateSendProductId(product.productId)" [routerLink]="['/update-product-by-id', product.productId]">Update</button>
       <button class="btn btn--delete" (click)="onSelectDeleteProduct(product)">Delete</button>
     </div>
   </article>

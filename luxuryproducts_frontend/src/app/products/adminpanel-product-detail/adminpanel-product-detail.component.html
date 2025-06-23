@@ -42,8 +42,10 @@
 
         <section>
             <h4>Variants:</h4>
-            <button class="add-product-button" routerLink="/create-variant"  >Create Variant</button>
-            <button class="add-product-button" routerLink="/request-variant-for-updating"  >Update Variant</button>
+<!--            <button class="add-product-button" routerLink="/request-variant-for-updating"  >Update Variant</button>-->
+            <br>
+            <hr>
+            <br>
             <ul class="variant_list" *ngIf="product()?.variants?.length">
                 <li class="variant_list_item" *ngFor="let variant of product()?.variants">
                     <button class="variant_button" (click)="onSelectBuyVariantNow(variant)">
@@ -59,14 +61,23 @@
                         </ul>
                     </button>
                     <br>
-                    <hr>
+<!--                    <hr>-->
+<!--                    <br>-->
+                    <div class="admin-button-group" (click)="$event.stopPropagation()">
+                        <button class="btn btn--update" (click)="onClickUpdateSendVariantId(variant.variantId)" [routerLink]="['/update-variant-by-id', variant.variantId]">Update</button>
+                        <button class="btn btn--delete" (click)="onSelectDeleteVariant(variant)">Delete</button>
+                    </div>
+<!--                    <button class="delete-variant-button" (click)="onSelectDeleteVariant(variant)">-->
+<!--                        Delete Variant-->
+<!--                    </button>-->
                     <br>
-                    <button class="delete-variant-button" (click)="onSelectDeleteVariant(variant)">
-                        Delete Variant
-                    </button>
-                    <br>
+<!--                    <hr>-->
                 </li>
             </ul>
+            <br>
+            <hr>
+            <br>
+            <button class="btn--create" routerLink="/create-variant">Create Variant</button>
         </section>
 
 

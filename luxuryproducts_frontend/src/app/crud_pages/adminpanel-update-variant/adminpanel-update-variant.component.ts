@@ -1,5 +1,6 @@
 import {Component, inject, Input, OnInit, signal} from '@angular/core';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
+import {Location} from "@angular/common";
 import {ActivatedRoute, Router, RouterLink} from "@angular/router";
 import {Product} from "../../models/product";
 import {VariantService} from "../../services/variant.service";
@@ -11,8 +12,8 @@ import {Variant} from "../../models/variant";
 @Component({
   selector: 'app-adminpanel-update-variant',
     imports: [
-        ReactiveFormsModule,
-        RouterLink
+        ReactiveFormsModule
+        // RouterLink
     ],
   templateUrl: './adminpanel-update-variant.component.html',
   styleUrl: './adminpanel-update-variant.component.scss'
@@ -40,6 +41,10 @@ export class AdminpanelUpdateVariantComponent implements OnInit{
     private variantIdInput: number = 1;
 
     protected variantForPlaceholders?: Variant;
+
+    constructor(private location: Location){
+
+    }
 
     ngOnInit() {
         console.log("this is the variantId that has arrived: " + this.variantService.getCurrentVariantIdForUpdating());
@@ -268,5 +273,9 @@ export class AdminpanelUpdateVariantComponent implements OnInit{
         });
 
         // this.updateProductForm.reset(); // toevoegen als aparte resetknop?
+    }
+
+    goBack(){
+        this.location.back();
     }
 }

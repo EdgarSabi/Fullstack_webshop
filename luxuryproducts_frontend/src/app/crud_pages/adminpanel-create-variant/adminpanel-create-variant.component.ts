@@ -10,12 +10,12 @@ import {OrderService} from "../../services/order.service";
 import {Variant} from "../../models/variant";
 import {Product} from "../../models/product";
 import {VariantService} from "../../services/variant.service";
+import {Location} from "@angular/common";
 
 @Component({
   selector: 'app-adminpanel-create-variant',
     imports: [
-        ReactiveFormsModule,
-        RouterLink
+        ReactiveFormsModule
     ],
   templateUrl: './adminpanel-create-variant.component.html',
   styleUrl: './adminpanel-create-variant.component.scss'
@@ -27,6 +27,9 @@ export class AdminpanelCreateVariantComponent implements OnInit {
     private productService = inject(ProductService);
     error = signal('');
 
+    constructor(private location: Location){
+
+    }
 
     protected createVariantForm = new FormGroup({
         "sku": new FormControl("",[Validators.required, Validators.minLength(1)]),
@@ -109,5 +112,9 @@ export class AdminpanelCreateVariantComponent implements OnInit {
 
         this.createVariantForm.reset();
 
+    }
+
+    goBack(){
+        this.location.back();
     }
 }

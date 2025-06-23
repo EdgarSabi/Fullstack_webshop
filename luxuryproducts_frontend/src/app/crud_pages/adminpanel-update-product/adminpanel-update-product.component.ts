@@ -1,5 +1,6 @@
 import {Component, DestroyRef, inject, OnInit, signal} from '@angular/core';
 import {FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators} from "@angular/forms";
+import {Location} from "@angular/common";
 import {ActivatedRoute, Router, RouterLink} from "@angular/router";
 import {LoginService} from "../../services/login.service";
 import {CustomUserService} from "../../services/customUser.service.";
@@ -17,8 +18,8 @@ import {AdminpanelRequestProductComponent} from "../adminpanel-request-product/a
   selector: 'app-adminpanel-update-product',
     imports: [
         FormsModule,
-        ReactiveFormsModule,
-        RouterLink
+        ReactiveFormsModule
+        // RouterLink
     ],
   templateUrl: './adminpanel-update-product.component.html',
   styleUrl: './adminpanel-update-product.component.scss'
@@ -49,6 +50,9 @@ export class AdminpanelUpdateProductComponent implements OnInit {
     private productIdInput: number = 1;
 
     protected productForPlaceholders?: Product;
+
+    constructor(private location: Location) {
+    }
 
     // public productId_ph!: number;
     // public name_ph!: string;
@@ -218,5 +222,9 @@ export class AdminpanelUpdateProductComponent implements OnInit {
         });
 
         // this.updateProductForm.reset(); // toevoegen als aparte resetknop?
+    }
+
+    goBack(){
+        this.location.back();
     }
 }

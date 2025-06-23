@@ -2,13 +2,13 @@ import {Component, inject} from '@angular/core';
 import {FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators} from "@angular/forms";
 import {Router, RouterLink} from "@angular/router";
 import {ProductService} from "../../services/product.service";
+import {Location} from "@angular/common";
 
 @Component({
   selector: 'app-adminpanel-request-product',
     imports: [
         FormsModule,
-        ReactiveFormsModule,
-        RouterLink
+        ReactiveFormsModule
     ],
   templateUrl: './adminpanel-request-product.component.html',
   styleUrl: './adminpanel-request-product.component.scss'
@@ -19,6 +19,10 @@ export class AdminpanelRequestProductComponent {
     private router = inject(Router);
 
     public productIdForExport!: number;
+
+    constructor(private location: Location){
+
+    }
 
     protected requestProductForUpdateForm = new FormGroup({
         "productId": new FormControl("", [Validators.required, Validators.minLength(1)]),
@@ -48,4 +52,7 @@ export class AdminpanelRequestProductComponent {
         return this.productIdForExport;
     }
 
+    goBack(){
+        this.location.back();
+    }
 }

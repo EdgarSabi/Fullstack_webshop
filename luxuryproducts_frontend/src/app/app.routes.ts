@@ -142,6 +142,10 @@ export const routes: Routes = [
     component: AdminpanelUpdateProductComponent,
   },
   {
+    path: 'update-product-by-id/:productId',
+    component: AdminpanelUpdateProductComponent,
+  },
+  {
     path: 'request-product-for-updating',
     component: AdminpanelRequestProductComponent,
   },
@@ -151,6 +155,10 @@ export const routes: Routes = [
   },
   {
     path: 'update-variant',
+    component: AdminpanelUpdateVariantComponent,
+  },
+  {
+    path: 'update-variant-by-id/:variantId',
     component: AdminpanelUpdateVariantComponent,
   },
   {

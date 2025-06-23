@@ -46,7 +46,7 @@ export class HeaderComponent {
 
   get isAdmin(): boolean {
     const isAdmin = this.loginService.isAdmin()();
-    console.log("isAdmin:", isAdmin);
+    // console.log("isAdmin:", isAdmin);
     return isAdmin;
   }
 

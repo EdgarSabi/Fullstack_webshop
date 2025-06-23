@@ -32,6 +32,30 @@
     }
   }
 
+  .btn--create {
+    //background: linear-gradient(135deg, #1a3d5e, #3c5f7f);
+    //color: #fff;
+    background-color: #40a600;
+    color: white;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+    letter-spacing: 0.5px;
+    min-width: 120px;
+
+    &:hover {
+      //background: linear-gradient(135deg, #16334e, #32536f);
+      background-color: #408c00;
+      box-shadow: 0 6px 14px rgba(26, 61, 94, 0.3);
+      transform: translateY(-1px);
+    }
+  }
+
 
   @media (max-width: 1024px) {
     .products-container li {

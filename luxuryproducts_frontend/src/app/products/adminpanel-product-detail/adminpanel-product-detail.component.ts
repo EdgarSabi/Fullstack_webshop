@@ -88,5 +88,11 @@ export class AdminpanelProductDetailComponent implements OnInit {
         // console.log("deleted: " + variant);
     }
 
+    onClickUpdateSendVariantId(variantId: number | undefined) {
+        if (variantId !== undefined){
+            this.variantService.updateVariantIdForUpdating(variantId);
+        }
+    }
+
 
 }

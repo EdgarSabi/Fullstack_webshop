@@ -74,4 +74,12 @@ export class AdminpanelProductComponent implements OnInit {
             error: err => console.error("Failed to delete variants", err)
         });
     }
+
+    onClickUpdateSendProductId(productId: number | undefined){
+
+        if (productId !== undefined){
+            this.productService.updateProductIdForUpdating(productId);
+        }
+
+    }
 }

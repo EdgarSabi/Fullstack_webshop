@@ -1,4 +1,4 @@
-<div class="backdrop" routerLink="/adminpanel_products" ></div>
+<div class="backdrop" (click)="goBack()" ></div>
 <dialog open>
     <h2>ID for updating a Variant</h2>
     <br>
@@ -16,7 +16,7 @@
             </p>
         </div>
         <p class="actions">
-            <button type="button" routerLink="/adminpanel_products" class="cancel-button">Cancel</button>
+            <button type="button" (click)="goBack()" class="cancel-button">Cancel</button>
             <button type="submit" class="submit-button" >Enter Variant ID</button>
             <!--      <button  type="submit" class="submit-button" [disabled]="!checkoutForm.valid" > pay</button>-->
         </p>

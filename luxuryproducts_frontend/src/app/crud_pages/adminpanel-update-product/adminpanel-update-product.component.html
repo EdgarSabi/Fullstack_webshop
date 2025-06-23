@@ -1,4 +1,4 @@
-<div class="backdrop" routerLink="/adminpanel_products" ></div>
+<div class="backdrop" (click)="goBack()"></div>
 <!--@if (loginRequest){-->
 <!--    <dialog open>-->
 <!--        <h2>Login Request</h2>-->
@@ -149,7 +149,7 @@
 <!--            </p>-->
         </div>
         <p class="actions">
-            <button type="button" routerLink="/adminpanel_products" class="cancel-button">Cancel</button>
+            <button type="button" (click)="goBack()" class="cancel-button">Cancel</button>
             <button  type="submit" class="submit-button" >Update Product</button>
             <!--      <button  type="submit" class="submit-button" [disabled]="!checkoutForm.valid" > pay</button>-->
         </p>

@@ -1,4 +1,4 @@
-<div class="backdrop" routerLink="/adminpanel_products" ></div> <!--[routerLink]="['/adminpanel_products',product.productId]"-->
+<div class="backdrop" (click)="goBack()" ></div> <!--[routerLink]="['/adminpanel_products',product.productId]"-->
 <dialog open>
     <h2>Variant Creation</h2>
     <br>
@@ -140,7 +140,7 @@
             </p>
         </div>
         <p class="actions">
-            <button type="button" routerLink="/adminpanel_products" class="cancel-button">Cancel</button> <!--[routerLink]="['/adminpanel_products',product.productId]"-->
+            <button type="button" (click)="goBack()" class="cancel-button">Cancel</button> <!--[routerLink]="['/adminpanel_products',product.productId]"-->
             <button  type="submit" class="submit-button" >Create Variant</button>
             <!--      <button  type="submit" class="submit-button" [disabled]="!checkoutForm.valid" > pay</button>-->
         </p>
