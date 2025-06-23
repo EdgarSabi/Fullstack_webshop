@@ -6,8 +6,7 @@ import { HttpClient } from "@angular/common/http";
 import { User } from "../models/customUser";
 import { OrderService } from "./order.service";
 import { environment } from "../../environments/environment";
-import { BehaviorSubject, catchError, switchMap, tap, throwError, forkJoin, Observable, of } from "rxjs";
-import { CustomUserService } from "./customUser.service.";
+import { BehaviorSubject, switchMap, throwError, forkJoin, Observable, of } from "rxjs";
 import { GiftcardService } from "./giftcard.service";
 import { AppliedGiftcard } from "../models/applied-giftcard";
 import {CartItemVariant} from "../models/cartItemVariant";
@@ -21,12 +20,10 @@ export class CartService {
   private cartItemVariants = signal<CartItemVariant[]>(this.loadVariantCartFromLocalStorage());
   private orderService = inject(OrderService);
   private httpClient = inject(HttpClient);
-  private customUserService = inject(CustomUserService);
   private appliedGiftcards = signal<AppliedGiftcard[]>([]);
   private giftcardDiscount = signal<number>(0);
   private giftcardService = inject(GiftcardService);
   private appliedGiftcardsSubject = new BehaviorSubject<AppliedGiftcard[]>([]);
-  public appliedGiftcards$ = this.appliedGiftcardsSubject.asObservable();
 
   constructor() {
     effect(() => {

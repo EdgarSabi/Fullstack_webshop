@@ -2,10 +2,8 @@ import { Component, inject } from "@angular/core";
 import { Router, RouterLink } from "@angular/router";
 import { CustomUserService } from "../services/customUser.service.";
 import { LoginService } from "../services/login.service";
-import { ProductService } from "../services/product.service";
 import { FormsModule } from "@angular/forms";
 import {
-  TranslateDirective,
   TranslatePipe,
   TranslateService,
 } from "@ngx-translate/core";
@@ -46,7 +44,6 @@ export class HeaderComponent {
 
   get isAdmin(): boolean {
     const isAdmin = this.loginService.isAdmin()();
-    // console.log("isAdmin:", isAdmin);
     return isAdmin;
   }
 

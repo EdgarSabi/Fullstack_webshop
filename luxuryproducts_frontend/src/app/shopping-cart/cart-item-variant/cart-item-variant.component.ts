@@ -11,7 +11,6 @@ import {CartService} from "../../services/cart.service";
 export class CartItemVariantComponent implements OnInit {
   @Input({required:true}) itemVariant!: CartItemVariant;
   private cartService = inject(CartService);
-  protected cartVariantItems = this.cartService.getVariantCartItems();
 
   ngOnInit() {
     this.cartService.loadVariantCartFromLocalStorage()

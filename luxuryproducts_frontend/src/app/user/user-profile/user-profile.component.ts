@@ -7,7 +7,6 @@ import { GiftcardService } from "../../services/giftcard.service";
 import { Giftcard } from "../../models/giftcard";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
-import { UsedGiftcard } from "../../models/used-giftcard";
 import { TranslatePipe } from "@ngx-translate/core";
 
 @Component({
@@ -136,9 +135,6 @@ export class UserProfileComponent implements OnInit {
   checkIfUserIsAdmin2() {
     const user = this.userInfo();
     const userType = user?.userType;
-
-    // console.log(user);
-    // console.log(userType);
 
     if (userType === "admin") {
       this.userIsAdmin = true;

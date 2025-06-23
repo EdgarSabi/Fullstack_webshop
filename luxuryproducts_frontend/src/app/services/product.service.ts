@@ -2,7 +2,7 @@ import { inject, Injectable, signal } from "@angular/core";
 import { Product } from "../models/product";
 import { HttpClient } from "@angular/common/http";
 import { environment } from "../../environments/environment";
-import { Observable, tap, catchError } from "rxjs";
+import { Observable, tap } from "rxjs";
 
 @Injectable({
   providedIn: "root",
@@ -14,9 +14,7 @@ export class ProductService {
   private apiUrl = environment.apiUrl;
 
   private _productIdForUpdating = signal<number>(0);
-  productIdForUpdating = this._productIdForUpdating.asReadonly();
 
-  private productUrl = `${this.apiUrl}/products`;
   private _productsEndpoint: string = environment.apiUrl + "/products";
 
   constructor(private http: HttpClient) {

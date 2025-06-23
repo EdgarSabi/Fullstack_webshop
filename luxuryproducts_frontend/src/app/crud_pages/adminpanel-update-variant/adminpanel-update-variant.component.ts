@@ -1,19 +1,16 @@
 import {Component, inject, Input, OnInit, signal} from '@angular/core';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
 import {Location} from "@angular/common";
-import {ActivatedRoute, Router, RouterLink} from "@angular/router";
+import {ActivatedRoute, Router} from "@angular/router";
 import {Product} from "../../models/product";
 import {VariantService} from "../../services/variant.service";
 import {ProductService} from "../../services/product.service";
-import {CustomUserService} from "../../services/customUser.service.";
-import {CategoryService} from "../../services/category.service.";
 import {Variant} from "../../models/variant";
 
 @Component({
   selector: 'app-adminpanel-update-variant',
     imports: [
         ReactiveFormsModule
-        // RouterLink
     ],
   templateUrl: './adminpanel-update-variant.component.html',
   styleUrl: './adminpanel-update-variant.component.scss'
@@ -31,16 +28,11 @@ export class AdminpanelUpdateVariantComponent implements OnInit{
 
     productId2 = signal<number | null>(null);
     private route = inject(ActivatedRoute);
-    // protected product = this.productService.getProduct();
 
     variantId2 = signal<number | null>(null);
     protected variant = this.variantService.getVariant();
 
     private variantIdImport!: number;
-
-    private variantIdInput: number = 1;
-
-    protected variantForPlaceholders?: Variant;
 
     constructor(private location: Location){
 
@@ -50,45 +42,16 @@ export class AdminpanelUpdateVariantComponent implements OnInit{
         console.log("this is the variantId that has arrived: " + this.variantService.getCurrentVariantIdForUpdating());
         this.variantIdImport = this.variantService.getCurrentVariantIdForUpdating();
         console.log(this.variantIdImport);
-        // this.productService.loadProducts();
-        // this.variantService.loadVariants();
 
         if (this.variantIdImport) {
             this.variantService.getVariantById(this.variantIdImport).subscribe(variant => {
 
                 console.log(variant);
 
-                // const attributeKeyArray: MapIterator<string> = variant.attributes.keys();
-                // console.log(attributeKeyArray);
-
-
                 if (variant) {
-                    // const attributeKeyArray: MapIterator<string> = variant.attributes.keys();
-                    // console.log(attributeKeyArray);
-
-                    // variant.attributes.forEach(value => {
-                    //     console.log(value);
-                    // });
-                    // variant.attributes.forEach(key => {
-                    //     console.log(key);
-                    // });
-                    // for (let key in variant.attributes.keys()) {
-                    //     let value = variant.attributes.get(key);
-                    //     console.log(key, value);
-                    // }
 
                     const attributeKeys: string[] = [];
                     const attributeValues: string[] = [];
-
-                    // const attributeMap = new Map<string, string[]>(
-                    //     Object.entries(variant.attributes)
-                    // );
-                    //
-                    // attributeMap.forEach((valueArray, key) => {
-                    //     attributeKeys.push(key);
-                    //     // Join the string[] into a comma-separated string, or just get the first value if that's your use case
-                    //     attributeValues.push(valueArray.join(', ')); // or valueArray[0] if only one value matters
-                    // });
 
                     const attributeMap = new Map<string, string[]>(
                         Object.entries(variant.attributes).map(([key, value]) => {
@@ -140,22 +103,14 @@ export class AdminpanelUpdateVariantComponent implements OnInit{
                 } else {
                     this.error.set("Pariant not found.");
                 }
-                // console.log(variant.variantCategory?.categoryId);
-                // console.log(variant.categoryId);
             });
         } else {
             this.error.set("No variantId provided.");
         }
 
         this.route.paramMap.subscribe((params) => {
-            // const categoryId2 = params.get("categoryId2");
             const productIdStr = params.get('productId');
             const variantId = params.get('variantId');
-
-            // if (categoryId2) {
-            //     this.categoryId2.set(+categoryId2);
-            //     this.categoryService.loadCategoryById(+categoryId2);
-            // }
 
             if (variantId) {
                 this.variantId2.set(+variantId);
@@ -165,25 +120,6 @@ export class AdminpanelUpdateVariantComponent implements OnInit{
             if (productIdStr) {
                 const productId = +productIdStr;
                 this.productId2.set(productId);
-
-                // Load the product and assign values for placeholders
-                // this.productService.getProductById(this.productIdImport).subscribe(product => {
-                //     if (product) {
-                //         this.updateProductForm.patchValue({
-                //             productId: String(product.productId),
-                //             name: product.name,
-                //             manufacturer_code: product.manufacturer_code,
-                //             price: String(product.price),
-                //             description: product.description,
-                //             brand: product.brand,
-                //             warranty: product.warranty,
-                //             amount: String(product.amount),
-                //             categoryId: String(product.categoryId)
-                //         });
-                //     } else {
-                //         this.error.set("Product not found.");
-                //     }
-                // });
             }
         });
     }
@@ -221,18 +157,10 @@ export class AdminpanelUpdateVariantComponent implements OnInit{
         if (this.updateVariantForm.invalid) return;
 
         const formValue = this.updateVariantForm.value;
-        // const categoryId = Number(formValue.categoryId); // parse to number if it's from input
 
         const variantIdDefined = Number(formValue.variantId);
         console.log(variantIdDefined);
         const productIdDefined = Number(formValue.productId);
-
-        // const attributes = new Map<string, string[]>();
-        // attributes.set(<string>formValue.attributeKey1, [<string>formValue.attributeValue1]);
-        // attributes.set(<string>formValue.attributeKey2, [<string>formValue.attributeValue2]);
-        // attributes.set(<string>formValue.attributeKey3, [<string>formValue.attributeValue3]);
-        //
-        // console.log(attributes);
 
         if (
             !formValue.attributeKey1 || !formValue.attributeValue1 ||
@@ -271,8 +199,6 @@ export class AdminpanelUpdateVariantComponent implements OnInit{
             },
             error: (err) => console.error('Failed to update variant:', err)
         });
-
-        // this.updateProductForm.reset(); // toevoegen als aparte resetknop?
     }
 
     goBack(){

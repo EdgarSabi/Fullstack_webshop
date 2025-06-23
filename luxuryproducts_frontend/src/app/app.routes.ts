@@ -12,7 +12,6 @@ import {ProductsByCategoryComponent} from './categories/products-by-category/pro
 import {RegisterComponent} from './user/register/register.component';
 import { MyGiftcardsComponent } from './giftcards/my-giftcards/my-giftcards.component';
 import { UserAuthGuard } from './guards/user-auth.guard';
-import { AdminAuthGuard } from './guards/admin-auth-guard.service';
 import {AdminpanelComponent} from "./adminpanel/adminpanel.component";
 import {AdminpanelAllProductsComponent} from "./pages/adminpanel-all-products/adminpanel-all-products.component";
 import {

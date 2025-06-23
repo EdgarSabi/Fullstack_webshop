@@ -31,20 +31,6 @@ export class ProductDetailComponent implements OnInit {
   variantId = signal<number | null>(null);
   protected variant = this.variantService.getVariant();
 
-// ngOnInit() {
-//   this.route.paramMap.subscribe((params) => {
-//     const productIdParam = params.get('id');
-//     const parsedId = Number(productIdParam);
-//
-//     if (!isNaN(parsedId)) {
-//       this.productId.set(parsedId);
-//       this.productService.loadProductById(parsedId);
-//     } else {
-//       console.error('Ongeldige productId in route:', productIdParam);
-//     }
-//   });
-// }
-
   ngOnInit()  {
 
     this.route.paramMap.subscribe((params) => {
@@ -57,26 +43,6 @@ export class ProductDetailComponent implements OnInit {
         console.error('Ongeldige productId in route:', id);
       }
     });
-
-    // this.route.paramMap.subscribe((params) => {
-    //   const productId = params.get('productId');
-    //   if (productId) {
-    //     this.productId.set(+productId);
-    //     this.productService.loadProductById(this.productId()!)
-    //   } else {
-    //   console.error('Ongeldige productId in route:', productId);
-    // }
-    // });
-    //
-    // this.route.paramMap.subscribe((params) => {
-    //   const variantId = params.get('variantId');
-    //   if (variantId) {
-    //     this.variantId.set(+variantId);
-    //     this.variantService.loadVariantById(this.variantId()!)
-    //   } else {
-    //     console.error('Ongeldige variantId in route:', variantId);
-    //   }
-    // });
   }
 
   onSelectBuyVariantNow(variant: Variant | null): void {

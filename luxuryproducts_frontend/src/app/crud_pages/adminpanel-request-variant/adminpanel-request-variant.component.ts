@@ -1,6 +1,6 @@
 import {Component, inject} from '@angular/core';
 import {FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators} from "@angular/forms";
-import {Router, RouterLink} from "@angular/router";
+import {Router} from "@angular/router";
 import {VariantService} from "../../services/variant.service";
 import {Location} from "@angular/common";
 
@@ -43,7 +43,7 @@ export class AdminpanelRequestVariantComponent {
 
         console.log(this.variantIdForExport);
 
-        this.requestVariantForUpdateForm.reset(); // toevoegen als aparte resetknop?
+        this.requestVariantForUpdateForm.reset();
 
         this.router.navigate(['/update-variant']);
     }

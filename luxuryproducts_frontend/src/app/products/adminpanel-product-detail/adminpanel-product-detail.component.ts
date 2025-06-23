@@ -53,10 +53,6 @@ export class AdminpanelProductDetailComponent implements OnInit {
         console.log("pressed", variant);
     }
 
-    // onSelectBuyVariantNow(variant: Variant): void {
-    //   this.cartService.addVariantToCart(variant);
-    // }
-
     onSelectBuyVariantNow(variant: Variant | null): void {
         if (!variant || variant.variantId == null) {
             console.warn("Attempted to add an invalid variant to cart", variant);
@@ -70,8 +66,7 @@ export class AdminpanelProductDetailComponent implements OnInit {
         this.cartService.addToCart(this.product()!);
     }
 
-    onSelectDeleteVariant(variant: Variant | null): void { //variantId: number
-        // const variant = this.variantService.getVariantById(variantId);
+    onSelectDeleteVariant(variant: Variant | null): void {
         if (!variant || variant.variantId == null) {
             console.warn("Attempted to delete an invalid variant to cart", variant);
             return;
@@ -85,7 +80,6 @@ export class AdminpanelProductDetailComponent implements OnInit {
             },
             error: err => console.error("Failed to delete variant", err)
         });
-        // console.log("deleted: " + variant);
     }
 
     onClickUpdateSendVariantId(variantId: number | undefined) {

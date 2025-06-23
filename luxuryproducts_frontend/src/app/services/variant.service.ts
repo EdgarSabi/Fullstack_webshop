@@ -15,7 +15,6 @@ export class VariantService {
     private variant = signal<Variant | null> (null)
 
     private _variantIdForUpdating = signal<number>(0);
-    variantIdForUpdating = this._variantIdForUpdating.asReadonly();
 
     private _variantsEndpoint: string = environment.apiUrl + "/variants";
 
@@ -38,8 +37,6 @@ export class VariantService {
             next: (data) => this.variant.set(data),
             error: (err) => console.error('Error loading variant:', err)
         });
-
-
     }
 
     public loadVariants() {
@@ -51,7 +48,6 @@ export class VariantService {
                     this.variants.set(responseData);
                 }
             }
-
         )
     }
 

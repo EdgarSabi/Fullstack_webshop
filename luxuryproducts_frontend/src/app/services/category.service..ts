@@ -2,7 +2,6 @@ import {inject, Injectable,signal} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {environment} from '../../environments/environment';
 import {ProductCategory} from '../models/productCategory';
-import {Product} from '../models/product';
 
 @Injectable({
   providedIn: 'root'
@@ -11,8 +10,6 @@ export class CategoryService {
   private categories = signal<ProductCategory[]>([]);
   private httpClient=  inject(HttpClient);
   private category = signal<ProductCategory | null>(null);
-
-  private _productCategoryEndpoint: string = environment.apiUrl + "/productCategories";
 
   getAllCategories(){
     return this.categories.asReadonly()
@@ -33,10 +30,6 @@ export class CategoryService {
 
 
   }
-
-  // public getProductCategoryById(id: number): Observable<ProductCategory> {
-  //   return this.httpClient.get<ProductCategory>(`${this._productCategoryEndpoint}/${id}`);
-  // }
 
   public loadCategories() {
     this.httpClient.get<ProductCategory[]>(environment.apiUrl + '/productCategories').subscribe({

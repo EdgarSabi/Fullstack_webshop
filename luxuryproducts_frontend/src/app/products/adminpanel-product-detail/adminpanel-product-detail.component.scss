@@ -4,7 +4,6 @@
   flex-direction: row;
   width: 100%;
   height: 100vh;
-  //margin: auto;
   padding: 1rem;
   border-radius: 0.5rem;
   background-color: #ffffff;
@@ -48,7 +47,6 @@
       width: 100%;
       margin-bottom: 1rem;
       padding: 0.5rem;
-      //background-color: #ffffff;
       border-radius: 0.25rem;
       border-bottom: 2px solid #373737;
 
@@ -75,7 +73,6 @@
     .variant_list_item {
       list-style-type:none;
       margin: 0.5rem;
-      //display: flex;
     }
 
     .attribute_list {
@@ -200,8 +197,6 @@
   }
 
   .btn--create {
-    //background: linear-gradient(135deg, #1a3d5e, #3c5f7f);
-    //color: #fff;
     background-color: #40a600;
     color: white;
     padding: 10px 20px;
@@ -216,7 +211,6 @@
     min-width: 120px;
 
     &:hover {
-      //background: linear-gradient(135deg, #16334e, #32536f);
       background-color: #408c00;
       box-shadow: 0 6px 14px rgba(26, 61, 94, 0.3);
       transform: translateY(-1px);

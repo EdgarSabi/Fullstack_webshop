@@ -8,7 +8,5 @@ export interface Variant {
     stock: number;
     product?: Product;
     productId: number;
-    // attributes: {[key: string] : string;}
-    // attributes: Map<string, string[]>;
     attributes: { [key: string]: string[] };
 }

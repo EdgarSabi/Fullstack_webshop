@@ -1,4 +1,4 @@
-import {Component, DestroyRef, inject, Input, OnInit} from '@angular/core';
+import {Component, inject, Input, OnInit} from '@angular/core';
 import {ProductCardComponent} from '../product-card/product-card.component';
 import {Product} from '../../models/product';
 import {ProductService} from '../../services/product.service';
@@ -27,7 +27,6 @@ export class ProductComponent implements OnInit {
   protected products = this.productService.getProducts();
 
   private cartService = inject(CartService);
-  private destroyRef = inject(DestroyRef);
 
     productIsNotGiftcard: boolean = true;
 

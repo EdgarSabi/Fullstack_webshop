@@ -4,7 +4,6 @@
 
 
     <section class="product-carousel">
-        <!--    <app-image-slider [images]="product()?.imageUrls || []"></app-image-slider>-->
     </section>
     <section class="left-side">
         <h2>{{ product()?.name}}</h2>
@@ -16,33 +15,9 @@
             <p>Warranty: {{ product()?.warranty }}</p>
 
         </div>
-        <!--  <section>-->
-        <!--      <h4>Variants:</h4>-->
-        <!--&lt;!&ndash;      <pre>{{ product()?.variants | json }}</pre>&ndash;&gt;-->
-        <!--      <ul class="variant_list" >-->
-        <!--          @for (variant of product()?.variants; track variant.variantId) {-->
-        <!--              <button class="variant_button" (click)="onSelectBuyVariantNow(variant)"> &lt;!&ndash;[class.selected]="selectedVariants[variant] === option", | logThis(variant)-->
-        <!--                      (click)="onVariantChange(variant, option)"&ndash;&gt;-->
-        <!--                  <li class="variant_list_item">-->
-        <!--                      <strong>SKU:</strong> {{ variant.sku }}<br>-->
-        <!--                      <strong>Price:</strong> €{{ variant.price }} {{ variant.currency }}<br>-->
-        <!--                      <strong>Stock:</strong> {{ variant.stock }}<br><-->
-        <!--                      <strong>Attributes:</strong>-->
-        <!--                          <ul class="attribute_list" *ngIf="variant.attributes">-->
-        <!--                              <li class="attribute_list_item" *ngFor="let attr of variant.attributes | keyvalue">-->
-        <!--                                  {{ attr.key }}: {{ attr.value }}-->
-        <!--                              </li>-->
-        <!--                          </ul>-->
-        <!--                  </li>-->
-        <!--                  <br>-->
-        <!--              </button>-->
-        <!--          }-->
-        <!--      </ul>-->
-        <!--  </section>-->
 
         <section>
             <h4>Variants:</h4>
-<!--            <button class="add-product-button" routerLink="/request-variant-for-updating"  >Update Variant</button>-->
             <br>
             <hr>
             <br>
@@ -61,17 +36,11 @@
                         </ul>
                     </button>
                     <br>
-<!--                    <hr>-->
-<!--                    <br>-->
                     <div class="admin-button-group" (click)="$event.stopPropagation()">
                         <button class="btn btn--update" (click)="onClickUpdateSendVariantId(variant.variantId)" [routerLink]="['/update-variant-by-id', variant.variantId]">Update</button>
                         <button class="btn btn--delete" (click)="onSelectDeleteVariant(variant)">Delete</button>
                     </div>
-<!--                    <button class="delete-variant-button" (click)="onSelectDeleteVariant(variant)">-->
-<!--                        Delete Variant-->
-<!--                    </button>-->
                     <br>
-<!--                    <hr>-->
                 </li>
             </ul>
             <br>
@@ -79,27 +48,6 @@
             <br>
             <button class="btn--create" routerLink="/create-variant">Create Variant</button>
         </section>
-
-
-        <!--  <section>-->
-        <!--      <p>iets</p>-->
-        <!--      &lt;!&ndash;insert clickable tiles with the attributes for the item and the selection of the options that each attribute has&ndash;&gt;-->
-        <!--  </section>-->
-
-        <!--  <section class="price-and-button">-->
-        <!--  <p>Price: €{{ product()?.price }}</p>-->
-        <!--    <button class="buy-now" (click)="onSelectBuyNow()">Add to cart</button>-->
-        <!--  </section>-->
-
-        <!--    <div class="specifications">-->
-        <!--    <h3>Specifications</h3>-->
-        <!--    <ul>-->
-        <!--      @for(product of product()?.productSpecifications; track product.id) {-->
-        <!--        <li>{{product.name}} :  {{product.value}}</li>-->
-        <!--      }-->
-
-        <!--    </ul>-->
-        <!--  </div>-->
     </section>
 
 

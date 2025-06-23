@@ -11,7 +11,6 @@ import {CartItem} from '../../models/cartItem';
 export class CartItemComponent implements OnInit {
   @Input({required:true}) item!: CartItem;
   private cartService = inject(CartService);
-  protected cartItems = this.cartService.getCartItems();
 
   ngOnInit() {
     this.cartService.loadCartFromLocalStorage();

@@ -2,12 +2,9 @@ import { Component, computed, inject, OnInit, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { CartService } from "../../services/cart.service";
 import { CartItemComponent } from "../cart-item/cart-item.component";
-import { LoginService } from "../../services/login.service";
 import { GiftcardService } from "../../services/giftcard.service";
-import { BehaviorSubject, switchMap, tap } from "rxjs";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { AppliedGiftcard } from "../../models/applied-giftcard";
 import {CartItemVariantComponent} from "../cart-item-variant/cart-item-variant.component";
 import { TranslatePipe } from "@ngx-translate/core";
 
@@ -31,7 +28,6 @@ export class CartComponent implements OnInit {
 
   constructor(
     private giftcardService: GiftcardService,
-    private loginService: LoginService
   ) {}
 
   ngOnInit() {

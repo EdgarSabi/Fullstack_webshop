@@ -28,7 +28,6 @@ export class AdminpanelProductComponent implements OnInit {
 
     ngOnInit() {
         this.productService.loadProducts();
-        // this.productService.getProductById(9);
 
     }
 
@@ -43,14 +42,6 @@ export class AdminpanelProductComponent implements OnInit {
         console.log(product)
 
         this.deleteVariantsByProduct(product);
-
-        // this.productService.deleteProductById(productId).subscribe({
-        //     next: () => {
-        //         console.log("Product deleted successfully");
-        //         this.productService.loadProducts(); // refresh product list after delete
-        //     },
-        //     error: err => console.error("Failed to delete product", err)
-        // });
 
         if (productId !== undefined) {
             this.productService.deleteProductById(productId).subscribe({

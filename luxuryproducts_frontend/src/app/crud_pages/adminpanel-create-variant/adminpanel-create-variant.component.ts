@@ -1,12 +1,7 @@
-import {Component, DestroyRef, inject, Input, OnInit, signal} from '@angular/core';
+import {Component, inject, Input, OnInit, signal} from '@angular/core';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
-import {Router, RouterLink} from "@angular/router";
-import {LoginService} from "../../services/login.service";
-import {CustomUserService} from "../../services/customUser.service.";
+import {Router} from "@angular/router";
 import {ProductService} from "../../services/product.service";
-import {CategoryService} from "../../services/category.service.";
-import {CartService} from "../../services/cart.service";
-import {OrderService} from "../../services/order.service";
 import {Variant} from "../../models/variant";
 import {Product} from "../../models/product";
 import {VariantService} from "../../services/variant.service";
@@ -59,7 +54,6 @@ export class AdminpanelCreateVariantComponent implements OnInit {
 
     ngOnInit() {
         this.productService.loadProducts();
-        // const category = this.categoryService.getProductCategoryById(9);
 
     }
 
@@ -68,13 +62,6 @@ export class AdminpanelCreateVariantComponent implements OnInit {
 
         const formValue = this.createVariantForm.value;
         const productId = Number(formValue.productId); // parse to number if it's from input
-
-        // // const attributes = new Map<string, string>(formValue.attributeKey1, formValue.attributeValue1)
-        // // const attributes:{[key: string] : string;} = (formValue.attributeKey1, formValue.attributeValue1);
-        // const attributes = new Map<string, string[]>();
-        // attributes.set(<string>formValue.attributeKey1, [<string>formValue.attributeValue1]);
-        // // attributes.set(<string>formValue.attributeKey2, [<string>formValue.attributeValue2]);
-        // // attributes.set(<string>formValue.attributeKey3, [<string>formValue.attributeValue3]);
 
         if (
             !formValue.attributeKey1 || !formValue.attributeValue1 ||

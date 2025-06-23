@@ -1,6 +1,6 @@
 import {Component, inject} from '@angular/core';
 import {FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators} from "@angular/forms";
-import {Router, RouterLink} from "@angular/router";
+import {Router} from "@angular/router";
 import {ProductService} from "../../services/product.service";
 import {Location} from "@angular/common";
 
@@ -43,13 +43,9 @@ export class AdminpanelRequestProductComponent {
 
         console.log(this.productIdForExport);
 
-        this.requestProductForUpdateForm.reset(); // toevoegen als aparte resetknop?
+        this.requestProductForUpdateForm.reset();
 
         this.router.navigate(['/update-product']);
-    }
-
-    getProductIdForExport(): number {
-        return this.productIdForExport;
     }
 
     goBack(){
