@@ -6,13 +6,14 @@ import {ProductService} from "../../services/product.service";
 import {CartService} from "../../services/cart.service";
 import {RouterLink} from "@angular/router";
 import {VariantService} from "../../services/variant.service";
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-adminpanel-product',
     imports: [
         ImageSliderComponent,
         AdminpanelProductCardComponent,
-        RouterLink
+        RouterLink, TranslateModule
     ],
   templateUrl: './adminpanel-product.component.html',
   styleUrl: './adminpanel-product.component.scss'

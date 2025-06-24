@@ -35,7 +35,8 @@
     "gift-card-discount": "Cadeaubon korting",
     "final-total": "Eindtotaal",
     "remove-all-items": "Alle items verwijderen",
-    "checkout": "Afrekenen"
+    "checkout": "Afrekenen",
+    "pay": "Betalen"
   },
   "product-detail": {
     "description": "Beschrijving",
@@ -67,8 +68,8 @@
     "phone-number": "Telefoonnummer",
     "email": "E-mail",
     "password": "Wachtwoord",
-    "required": "verplicht",
-    "optional": "optioneel",
+    "required": "Verplicht",
+    "optional": "Optioneel",
     "submit": "Versturen",
     "correct": "Correct",
     "validation": {
@@ -109,7 +110,8 @@
   },
   "product": {
     "price": "Prijs",
-    "buy-now": "Nu kopen"
+    "buy-now": "Nu kopen",
+    "update": "Bewerken"
   },
   "create-giftcard": {
     "title": "Cadeaubon Aanmaken",
@@ -134,5 +136,9 @@
       "amount-min": "Aantal moet minimaal 1 zijn",
       "correct-format": "Correct formaat"
     }
+  },
+  "create-product": {
+  "title": "Product Toevoegen"
   }
+  
 }

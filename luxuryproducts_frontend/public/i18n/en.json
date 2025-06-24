@@ -4,7 +4,7 @@
     "all-product": "All products",
     "search-placeholder": "Search products..."
   },
-  "switch-language":{
+  "switch-language": {
     "switchToNL": "Set language to Dutch",
     "switchToEN": "Set language to English"
   },
@@ -35,7 +35,8 @@
     "gift-card-discount": "Gift Card Discount",
     "final-total": "Final Total",
     "remove-all-items": "Remove all item",
-    "checkout": "checkout"
+    "checkout": "Checkout",
+    "pay": "Pay"
   },
   "product-detail": {
     "description": "Description",
@@ -67,8 +68,8 @@
     "phone-number": "Phone number",
     "email": "Email",
     "password": "Password",
-    "required": "required",
-    "optional": "optional",
+    "required": "Required",
+    "optional": "Optional",
     "submit": "Submit",
     "correct": "Correct",
     "validation": {
@@ -109,31 +110,34 @@
   },
   "product": {
     "price": "Price",
-    "buy-now": "Buy Now"
+    "buy-now": "Buy Now",
+    "update": "Edit"
   },
   "create-giftcard": {
-  "title": "Create Gift Card",
-  "name": "Name",
-  "description": "Description",
-  "price": "Price",
-  "brand": "Brand",
-  "warranty": "Warranty",
-  "amount": "Amount",
-  "image-url": "Image URL",
-  "cancel": "Cancel",
-  "creating": "Creating...",
-  "create": "Create Gift Card",
-  "success": "Gift card successfully created! You can create another one or click outside this window to return to the product list.",
-  "validation": {
-    "name-required": "Name is required",
-    "description-required": "Description is required",
-    "price-required": "Price is required",
-    "price-min": "Price must be greater than 0",
-    "brand-required": "Brand is required",
-    "amount-required": "Amount is required",
-    "amount-min": "Amount must be at least 1",
-    "correct-format": "Correct format"
+    "title": "Create Giftcard",
+    "name": "Name",
+    "description": "Description",
+    "price": "Price",
+    "brand": "Brand",
+    "warranty": "Warranty",
+    "amount": "Amount",
+    "image-url": "Image URL",
+    "cancel": "Cancel",
+    "creating": "Creating...",
+    "create": "Create Giftcard",
+    "success": "Giftcard successfully created! You can create another one or click outside this window to return to the product list.",
+    "validation": {
+      "name-required": "Name is required",
+      "description-required": "Description is required",
+      "price-required": "Price is required",
+      "price-min": "Price must be greater than 0",
+      "brand-required": "Brand is required",
+      "amount-required": "Amount is required",
+      "amount-min": "Amount must be at least 1",
+      "correct-format": "Correct format"
+    }
+  },
+  "create-product": {
+    "title": "Create Product"
   }
-}
-
 }

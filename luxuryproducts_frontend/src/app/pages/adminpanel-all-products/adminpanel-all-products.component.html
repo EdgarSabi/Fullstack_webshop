@@ -1,8 +1,8 @@
 <div class="adminpanel_all_products">
-    <h2>All Products</h2>
+    <h2>{{ 'header.all-product' | translate }}</h2>
     <div class="action-buttons">
-        <button class="btn--create" routerLink="/create-product" style="margin-right: 10px;">Create Product</button>
-        <button class="btn--create" routerLink="/create-giftcard">Create Gift Card</button>
+        <button class="btn--create" routerLink="/create-product" style="margin-right: 10px;">{{ 'create-product.title' | translate }}</button>
+        <button class="btn--create" routerLink="/create-giftcard">{{ 'create-giftcard.title' | translate }}</button>
     </div>
     <ul class="products-container">
         @for (product of products(); track product.productId) {

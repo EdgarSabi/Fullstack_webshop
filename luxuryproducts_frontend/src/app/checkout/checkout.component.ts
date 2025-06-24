@@ -11,11 +11,12 @@ import { CustomUserService } from "../services/customUser.service.";
 import { CartService } from "../services/cart.service";
 import { forkJoin, of } from "rxjs";
 import { catchError } from "rxjs/operators";
+import { TranslateModule } from "@ngx-translate/core";
 
 
 @Component({
   selector: "app-checkout",
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, TranslateModule],
   templateUrl: "./checkout.component.html",
   styleUrl: "./checkout.component.scss",
 })

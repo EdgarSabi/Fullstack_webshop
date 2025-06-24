@@ -7,9 +7,7 @@ import {HomeNewProductsComponent} from '../products/home-new-products/home-new-p
   selector: 'app-home',
     imports: [
         SpecialProductComponent,
-        HomeCategoriesComponent,
-        HomeNewProductsComponent,
-
+        HomeNewProductsComponent
     ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
