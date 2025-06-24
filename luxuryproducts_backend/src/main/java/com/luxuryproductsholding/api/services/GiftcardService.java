@@ -1,11 +1,15 @@
 package com.luxuryproductsholding.api.services;
 
 import com.luxuryproductsholding.api.dao.GiftcardRepository;
+import com.luxuryproductsholding.api.dao.ImageUrlRepository;
 import com.luxuryproductsholding.api.dao.ProductRepository;
 import com.luxuryproductsholding.api.dao.UserRepository;
 import com.luxuryproductsholding.api.dto.GiftcardDTO;
+import com.luxuryproductsholding.api.dto.GiftcardProductDTO;
+import com.luxuryproductsholding.api.dto.ImageUrlDTO;
 import com.luxuryproductsholding.api.models.CustomUser;
 import com.luxuryproductsholding.api.models.Giftcard;
+import com.luxuryproductsholding.api.models.ImageUrl;
 import com.luxuryproductsholding.api.models.OrderItem;
 import com.luxuryproductsholding.api.models.Product;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,12 +27,15 @@ public class GiftcardService {
     private final GiftcardRepository giftcardRepository;
     private final UserRepository userRepository;
     private final ProductRepository productRepository;
+    private final ImageUrlRepository imageUrlRepository;
 
     @Autowired
-    public GiftcardService(GiftcardRepository giftcardRepository, UserRepository userRepository, ProductRepository productRepository) {
+    public GiftcardService(GiftcardRepository giftcardRepository, UserRepository userRepository, 
+                          ProductRepository productRepository, ImageUrlRepository imageUrlRepository) {
         this.giftcardRepository = giftcardRepository;
         this.userRepository = userRepository;
         this.productRepository = productRepository;
+        this.imageUrlRepository = imageUrlRepository;
     }
 
     public Giftcard createGiftcard(Long productId, Long ownerId, double amount, OrderItem orderItem
@@ -205,5 +212,61 @@ public class GiftcardService {
         );
     }
 
-}
+    /**
+     * Creates a new gift card product and an associated gift card.
+     * 
+     * @param giftcardProductDTO The DTO containing the gift card product details
+     * @return The created gift card
+     */
+    public Giftcard createGiftcardProduct(GiftcardProductDTO giftcardProductDTO) {
+        // Create the product
+        Product product = new Product(
+                giftcardProductDTO.name,
+                "GC-" + System.currentTimeMillis(), // Generate a unique manufacturer code
+                giftcardProductDTO.price,
+                giftcardProductDTO.description,
+                giftcardProductDTO.brand,
+                giftcardProductDTO.warranty,
+                giftcardProductDTO.amount,
+                true // isGiftcard = true
+        );
 
+        // Save the product
+        product = productRepository.save(product);
+
+        // Add images if provided
+        if (giftcardProductDTO.imageUrlDTO != null && !giftcardProductDTO.imageUrlDTO.isEmpty()) {
+            for (ImageUrlDTO imageUrlDTO : giftcardProductDTO.imageUrlDTO) {
+                ImageUrl imageUrl = new ImageUrl(imageUrlDTO.imageUrl, product);
+                imageUrlRepository.save(imageUrl);
+            }
+        } else {
+            // Add default gift card image if no image is provided
+            ImageUrl imageUrl = new ImageUrl("https://i.ibb.co/j990fn7P/LegeGC.png", product);
+            imageUrlRepository.save(imageUrl);
+        }
+
+        // Get the admin user
+        CustomUser admin = userRepository.findByEmail("admin@mail.com");
+        if (admin == null) {
+            throw new RuntimeException("Admin user not found");
+        }
+
+        // Create the gift card
+        String code = generateUniqueGCCode();
+
+        Giftcard giftcard = new Giftcard();
+        giftcard.setCode(code);
+        // Always use price as the initial balance
+        giftcard.setOriginalAmount(giftcardProductDTO.price);
+        giftcard.setCurrentBalance(giftcardProductDTO.price);
+        // Always set expiry date to 2 years from now
+        giftcard.setExpiryDate(LocalDateTime.now().plusYears(2));
+        giftcard.setProduct(product);
+        giftcard.setOwner(admin);
+        giftcard.setActive(true);
+
+        // Save the gift card
+        return giftcardRepository.save(giftcard);
+    }
+}

@@ -16,6 +16,12 @@
     margin-top: 0;
   }
 
+  .action-buttons {
+    display: flex;
+    margin-bottom: 20px;
+    width: 100%;
+  }
+
   .products-container {
     display: flex;
     justify-content: space-between;

@@ -35,6 +35,9 @@ import {
 import {
   AdminpanelUpdateVariantComponent
 } from "./crud_pages/adminpanel-update-variant/adminpanel-update-variant.component";
+import {
+  AdminpanelCreateGiftcardComponent
+} from "./crud_pages/adminpanel-create-giftcard/adminpanel-create-giftcard.component";
 import {lastValueFrom, of} from "rxjs";
 import {catchError} from "rxjs/operators";
 
@@ -163,5 +166,9 @@ export const routes: Routes = [
   {
     path: 'request-variant-for-updating',
     component: AdminpanelRequestVariantComponent,
+  },
+  {
+    path: 'create-giftcard',
+    component: AdminpanelCreateGiftcardComponent,
   }
 ];

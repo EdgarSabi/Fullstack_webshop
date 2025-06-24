@@ -1,5 +1,9 @@
 <div class="adminpanel_all_products">
     <h2>All Products</h2>
+    <div class="action-buttons">
+        <button class="btn--create" routerLink="/create-product" style="margin-right: 10px;">Create Product</button>
+        <button class="btn--create" routerLink="/create-giftcard">Create Gift Card</button>
+    </div>
     <ul class="products-container">
         @for (product of products(); track product.productId) {
             <li>
@@ -8,9 +12,5 @@
 
         }
     </ul>
-    <br>
-    <hr>
-    <br>
-    <button class="btn--create" routerLink="/create-product"  >Create Product</button>
 
 </div>

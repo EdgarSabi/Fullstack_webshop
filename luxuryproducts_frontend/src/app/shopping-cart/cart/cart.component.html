@@ -56,12 +56,12 @@
   </div>
 
   <div class="cart-total">
-    <strong>{{ 'shopping-cart.total' | translate }}: ${{ totalPrice() }}</strong>
-    <div class="subtotal">{{ 'shopping-cart.subtotal' | translate }}: ${{ totalPrice() }}</div>
+    <strong>{{ 'shopping-cart.total' | translate }}: €{{ totalPrice() }}</strong>
+    <div class="subtotal">{{ 'shopping-cart.subtotal' | translate }}: €{{ totalPrice() }}</div>
     @if (giftcardDiscount() > 0) {
-    <div class="discount">{{ 'shopping-cart.gift-card-discount' | translate }}: -${{ giftcardDiscount() }}</div>
+    <div class="discount">{{ 'shopping-cart.gift-card-discount' | translate }}: -€{{ giftcardDiscount() }}</div>
     }
-    <strong>{{ 'shopping-cart.final-total' | translate }}: ${{ finalTotal() }}</strong>
+    <strong>{{ 'shopping-cart.final-total' | translate }}: €{{ finalTotal() }}</strong>
 
     <section class="cart-action-btns">
       <button class="remove-items-btn" (click)="removeAllItemsFromCart()">

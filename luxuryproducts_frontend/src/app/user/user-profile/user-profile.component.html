@@ -29,18 +29,18 @@
           <p class="order-info">
             <strong><span>{{ 'user-profile.order-id' | translate }}: {{ order.orderId }}</span></strong>
             <span>{{ 'user-profile.date' | translate }}: {{ formatOrderDate(order.date) }}</span>
-            <strong><span>{{ 'user-profile.total' | translate }}: ${{ order.totalPrice }} </span></strong>
+            <strong><span>{{ 'user-profile.total' | translate }}: €{{ order.totalPrice }} </span></strong>
           </p>
           <ul class="order-item">
             @for( orderItem of order.orderItems; track orderItem.orderItemId){
             <li>
               {{ orderItem.product?.name }} - {{ 'user-profile.quantity' | translate }}:
-              {{ orderItem.quantity }} - {{ 'user-profile.price' | translate }}: ${{ orderItem.subtotal }}
+              {{ orderItem.quantity }} - {{ 'user-profile.price' | translate }}: €{{ orderItem.subtotal }}
               @if (order.usedGiftcards && order.usedGiftcards.length > 0) {
               <ul class="used-giftcards">
                 @for (gc of order.usedGiftcards; track gc.giftcardCode) {
                 <li>
-                  {{ 'user-profile.amount-paid-giftcard' | translate }}:<strong> ${{ gc.amountUsed }}</strong>
+                  {{ 'user-profile.amount-paid-giftcard' | translate }}:<strong> €{{ gc.amountUsed }}</strong>
                 </li>
                 }
               </ul>

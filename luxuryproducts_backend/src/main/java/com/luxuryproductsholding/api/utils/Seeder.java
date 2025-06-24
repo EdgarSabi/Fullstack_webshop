@@ -109,42 +109,42 @@ public class Seeder {
         imageUrlRepository.save(new ImageUrl("https://chronexttime.imgix.net/V/8/V85849/V85849_1_det.png?w=570&ar=1:1&auto=format&fm=png&q=55&usm=50&usmrad=1.5&dpr=2&trim=color&fit=fill&auto=compress&bg=FFFFFF&bg-remove=true", p9));
 
         //https://i.ibb.co/j990fn7P/LegeGC.png
-        Product gc5 = new Product("Giftcard $50", "GFT50", 50.0, "Digitale cadeaubon ter waarde van €50", "Luxury Holdings", "2 jaar", 9999//, giftcards
+        Product gc5 = new Product("Giftcard €50", "GFT50", 50.0, "Digitale cadeaubon ter waarde van €50", "Luxury Holdings", "2 jaar", 9999//, giftcards
                 , true);
         productRepository.save(gc5);
         imageUrlRepository.save(new ImageUrl("https://i.ibb.co/j990fn7P/LegeGC.png", gc5));
 
-        Product gc10 = new Product("Giftcard $100", "GFT100", 100.0, "Digitale cadeaubon ter waarde van €100", "Luxury Holdings", "2 jaar", 9999//, giftcards
+        Product gc10 = new Product("Giftcard €100", "GFT100", 100.0, "Digitale cadeaubon ter waarde van €100", "Luxury Holdings", "2 jaar", 9999//, giftcards
                 , true);
         productRepository.save(gc10);
         imageUrlRepository.save(new ImageUrl("https://i.ibb.co/j990fn7P/LegeGC.png", gc10));
 
-        Product gc25 = new Product("Giftcard $250", "GFT250", 250.0, "Digitale cadeaubon ter waarde van $250", "Luxury Holdings", "2 jaar", 9999//, giftcards
+        Product gc25 = new Product("Giftcard €250", "GFT250", 250.0, "Digitale cadeaubon ter waarde van $250", "Luxury Holdings", "2 jaar", 9999//, giftcards
                 , true);
         productRepository.save(gc25);
         imageUrlRepository.save(new ImageUrl("https://i.ibb.co/j990fn7P/LegeGC.png", gc25));
 
-        Product gc50 = new Product("Giftcard $500", "GFT500", 500.0, "Digitale cadeaubon ter waarde van $500", "Luxury Holdings", "2 jaar", 9999//, giftcards
+        Product gc50 = new Product("Giftcard €500", "GFT500", 500.0, "Digitale cadeaubon ter waarde van $500", "Luxury Holdings", "2 jaar", 9999//, giftcards
                 , true);
         productRepository.save(gc50);
         imageUrlRepository.save(new ImageUrl("https://i.ibb.co/j990fn7P/LegeGC.png", gc50));
 
-        Product gc100 = new Product("Giftcard $1.000", "GFT1000", 1000.0, "Digitale cadeaubon ter waarde van $1.000", "Luxury Holdings", "2 jaar", 9999//, giftcards
+        Product gc100 = new Product("Giftcard €1.000", "GFT1000", 1000.0, "Digitale cadeaubon ter waarde van $1.000", "Luxury Holdings", "2 jaar", 9999//, giftcards
                 , true);
         productRepository.save(gc100);
         imageUrlRepository.save(new ImageUrl("https://i.ibb.co/j990fn7P/LegeGC.png", gc100));
 
-        Product gc250 = new Product("Giftcard $2.500", "GFT2500", 2500.0, "Digitale cadeaubon ter waarde van $2.500", "Luxury Holdings", "2 jaar", 9999//, giftcards
+        Product gc250 = new Product("Giftcard €2.500", "GFT2500", 2500.0, "Digitale cadeaubon ter waarde van $2.500", "Luxury Holdings", "2 jaar", 9999//, giftcards
                 , true);
         productRepository.save(gc250);
         imageUrlRepository.save(new ImageUrl("https://i.ibb.co/j990fn7P/LegeGC.png", gc250));
 
-        Product gc500 = new Product("Giftcard $5.000", "GFT5000", 5000.0, "Digitale cadeaubon ter waarde van $5.000", "Luxury Holdings", "2 jaar", 9999//, giftcards
+        Product gc500 = new Product("Giftcard €5.000", "GFT5000", 5000.0, "Digitale cadeaubon ter waarde van $5.000", "Luxury Holdings", "2 jaar", 9999//, giftcards
                 , true);
         productRepository.save(gc500);
         imageUrlRepository.save(new ImageUrl("https://i.ibb.co/j990fn7P/LegeGC.png", gc500));
 
-        Product gc1000 = new Product("Giftcard $10.000", "GFT10000", 10000.0, "Digitale cadeaubon ter waarde van $10.000", "Luxury Holdings", "2 jaar", 9999//, giftcards
+        Product gc1000 = new Product("Giftcard €10.000", "GFT10000", 10000.0, "Digitale cadeaubon ter waarde van $10.000", "Luxury Holdings", "2 jaar", 9999//, giftcards
                 , true);
         productRepository.save(gc1000);
         imageUrlRepository.save(new ImageUrl("https://i.ibb.co/j990fn7P/LegeGC.png", gc1000));
