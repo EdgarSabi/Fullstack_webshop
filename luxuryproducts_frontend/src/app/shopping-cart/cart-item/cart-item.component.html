@@ -1,5 +1,5 @@
 <div class="item-card">
-  <img src="headphone.jpg" alt="not found">
+  <img [src]="item.product.imageUrls && item.product.imageUrls.length > 0 ? item.product.imageUrls[0].imageUrl : 'assets/images/headphones.jpg'" alt="Product Image">
   <div class="item-info-text">
     <h3>{{item.product.name}}</h3>
     <p>{{item.product.description}}</p>
