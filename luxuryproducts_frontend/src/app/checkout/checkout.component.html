@@ -1,114 +1,94 @@
-<div class="backdrop" routerLink="/cart" ></div>
-@if (loginRequest){
+<div class="backdrop" routerLink="/cart"></div>
+
+@if (loginRequest) {
   <dialog open>
     <h2>Login Request</h2>
-    <p> Please login to continue the checkout request</p>
+    <p>Please login to continue the checkout request</p>
     <p class="actions">
-      <button class="login-btn" (click)="onLoginButton()"> Login</button>
-      <button class="register-button" (click)="onRegisterButton()"> Register</button>
+      <button class="login-btn" (click)="onLoginButton()">Login</button>
+      <button class="register-button" (click)="onRegisterButton()">Register</button>
     </p>
   </dialog>
-
-
-
-
-
 } @else {
   <dialog open>
     <h2>{{ 'shopping-cart.checkout' | translate }}</h2>
-    <form [formGroup]="checkoutForm"  (ngSubmit)="onSubmit()" >
-      <div class="full-name">
+
+    <form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()">
+      <div class="form-row double">
         <p>
-          <label type="text">{{ 'register.first-name' | translate }} </label>
-          <input type="text" formControlName="firstName" placeholder="required"/>
-          @if(firstName?.touched && firstName?.invalid) {
-            <small class="wrong-message"><i class="fa-solid fa-circle-xmark"></i> {{ 'register.validation.first-name' | translate }}</small>
-          }
-          @if (firstName?.valid){
-            <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct</small>
+          <label>{{ 'register.first-name' | translate }}</label>
+          <input type="text" formControlName="firstName" placeholder="{{ 'register.required' | translate }}" />
+          @if (firstName?.touched && firstName?.invalid) {
+            <small class="wrong-message">{{ 'register.validation.first-name' | translate }}</small>
           }
         </p>
+
         <p>
-          <label type="text">{{ 'register.infix' | translate }} </label>
-          <input type="text" formControlName="infix"  placeholder="optional"/>
+          <label>{{ 'register.infix' | translate }}</label>
+          <input type="text" formControlName="infix" placeholder="{{ 'register.optional' | translate }}"  />
         </p>
+
         <p>
-          <label type="text">{{ 'register.last-name' | translate }} </label>
-          <input type="text" formControlName="lastName" placeholder="required"/>
-          @if(lastName?.touched && lastName?.invalid) {
-            <small class="wrong-message"><i class="fa-solid fa-circle-xmark"></i> {{ 'register.validation.last-name' | translate }} </small>
-          }
-          @if (lastName?.valid){
-            <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct</small>
+          <label>{{ 'register.last-name' | translate }}</label>
+          <input type="text" formControlName="lastName" placeholder="{{ 'register.required' | translate }}"  />
+          @if (lastName?.touched && lastName?.invalid) {
+            <small class="wrong-message">{{ 'register.validation.last-name' | translate }}</small>
           }
         </p>
       </div>
 
-      <p>
-        <label type="text">{{ 'register.address' | translate }} </label>
-        <input type="text" formControlName="address" placeholder="example-street "/>
-        @if(address?.touched && address?.invalid) {
-          <small class="wrong-message"><i class="fa-solid fa-circle-xmark"></i> {{ 'register.validation.address' | translate }} </small>
-        }
-        @if (address?.valid){
-          <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct</small>
-        }
-
-      </p>
-      <div class="place-postcode">
+      <div class="form-row">
         <p>
-          <label type="text">{{ 'register.house-number' | translate }} </label>
-          <input type="text" formControlName="houseNumber" placeholder="12"/>
-          @if(houseNumber?.touched && houseNumber?.invalid) {
-            <small class="wrong-message"><i class="fa-solid fa-circle-xmark"></i>{{ 'register.validation.house-number' | translate }} </small>
-          }
-          @if (houseNumber?.valid){
-            <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct</small>
-          }
-        </p>
-        <p>
-          <label type="text">{{ 'register.postcode' | translate }} </label>
-          <input type="text" formControlName="postcode" placeholder="1234 AT"/>
-          @if(postcode?.touched && postcode?.invalid) {
-            <small class="wrong-message"><i class="fa-solid fa-circle-xmark"></i> {{ 'register.validation.postcode' | translate }} </small>
-          }
-          @if (postcode?.valid){
-            <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct</small>
+          <label>{{ 'register.address' | translate }}</label>
+          <input type="text" formControlName="address" placeholder="{{ 'register.required' | translate }}"  />
+          @if (address?.touched && address?.invalid) {
+            <small class="wrong-message">{{ 'register.validation.address' | translate }}</small>
           }
         </p>
       </div>
 
-      <p>
-        <label type="text">{{ 'register.phone-number' | translate }} </label>
-        <input type="number" formControlName="phoneNumber" placeholder=" 0612345678"/>
-        @if(phoneNumber?.touched && phoneNumber?.invalid) {
-          <small class="wrong-message"> <i class="fa-solid fa-circle-xmark"></i>{{ 'register.validation.phone-number' | translate }} </small>
-        }
-        @if (phoneNumber?.valid){
-          <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct</small>
-        }
-      </p>
-      <p>
-        <label type="text">Email: </label>
-        <input type="text" formControlName="email" placeholder="example@mail.com"/>
-        @if(email?.touched && email?.invalid) {
-          <small class="wrong-message"><i class="fa-solid fa-circle-xmark"></i> {{ 'register.validation.email' | translate }}</small>
-        }
-        @if (email?.valid){
-          <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct</small>
-        }
-      </p>
-      <p class="actions">
-        <button type="button" routerLink="/cart" class="cancel-button"> {{ 'create-giftcard.cancel' | translate }}</button>
-        <button  type="submit" class="submit-button" > {{ 'shopping-cart.pay' | translate }}</button>
-        <!--      <button  type="submit" class="submit-button" [disabled]="!checkoutForm.valid" > pay</button>-->
-      </p>
+      <div class="form-row double">
+        <p>
+          <label>{{ 'register.house-number' | translate }}</label>
+          <input type="text" formControlName="houseNumber" placeholder="{{ 'register.required' | translate }}"  />
+          @if (houseNumber?.touched && houseNumber?.invalid) {
+            <small class="wrong-message">{{ 'register.validation.house-number' | translate }}</small>
+          }
+        </p>
+
+        <p>
+          <label>{{ 'register.postcode' | translate }}</label>
+          <input type="text" formControlName="postcode" placeholder="{{ 'register.required' | translate }}"  />
+          @if (postcode?.touched && postcode?.invalid) {
+            <small class="wrong-message">{{ 'register.validation.postcode' | translate }}</small>
+          }
+        </p>
+      </div>
+
+      <div class="form-row">
+        <p>
+          <label>{{ 'register.phone-number' | translate }}</label>
+          <input type="number" formControlName="phoneNumber" placeholder="{{ 'register.required' | translate }}"  />
+          @if (phoneNumber?.touched && phoneNumber?.invalid) {
+            <small class="wrong-message">{{ 'register.validation.phone-number' | translate }}</small>
+          }
+        </p>
+      </div>
+
+      <div class="form-row">
+        <p>
+          <label>Email</label>
+          <input type="text" formControlName="email" placeholder="{{ 'register.required' | translate }}"  />
+          @if (email?.touched && email?.invalid) {
+            <small class="wrong-message">{{ 'register.validation.email' | translate }}</small>
+          }
+        </p>
+      </div>
+
+      <div class="actions">
+        <button type="button" routerLink="/cart" class="cancel-button">{{ 'create-giftcard.cancel' | translate }}</button>
+        <button type="submit" class="submit-button">{{ 'shopping-cart.pay' | translate }}</button>
+      </div>
     </form>
-
   </dialog>
-
-
 }
-
-
-
