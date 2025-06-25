@@ -25,17 +25,52 @@ public class VariantDAO {
         this.productDAO = productDAO;
     }
 
+//    public VariantDTO convertToDTO(Variant variant) {
+//        return new VariantDTO(
+//                variant.getVariantId(),
+//                variant.getSku(),
+//                variant.getPrice(),
+//                variant.getCurrency(),
+//                variant.getStock(),
+//                variant.getProduct().getProductId(),
+////                variant.getProduct() != null ? variant.getProduct().getProductId() : null,
+//                variant.getAttributes()
+//        );
+//    }
+
+//    public VariantDTO convertToDTO(Variant variant) {
+//        VariantDTO variantDTO = new VariantDTO(
+//                variant.getVariantId(),
+//                variant.getSku(),
+//                variant.getPrice(),
+//                variant.getCurrency(),
+//                variant.getStock(),
+//                null, // or 0 if productId is int primitive
+//                variant.getAttributes()
+//        );
+//
+//        if (variant.getProduct() != null) {
+//            variantDTO.setProductId(variant.getProduct().getProductId());
+//        }
+//
+//        return variantDTO;
+//    }
+
     public VariantDTO convertToDTO(Variant variant) {
+        Long productId = variant.getProduct() != null ? variant.getProduct().getProductId() : null;
+
         return new VariantDTO(
                 variant.getVariantId(),
                 variant.getSku(),
                 variant.getPrice(),
                 variant.getCurrency(),
                 variant.getStock(),
-                variant.getProduct() != null ? variant.getProduct().getProductId() : null,
+                productId,
                 variant.getAttributes()
         );
     }
+
+
 
     public List<Variant> getAllVariants() {
         List<Variant> allVariants =  this.variantRepository.findAll();

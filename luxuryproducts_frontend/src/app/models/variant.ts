@@ -7,6 +7,6 @@ export interface Variant {
     currency: string;
     stock: number;
     product?: Product;
-    productId: number;
+    productId?: number;
     attributes: { [key: string]: string[] };
 }

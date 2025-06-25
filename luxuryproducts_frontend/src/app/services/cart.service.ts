@@ -63,7 +63,7 @@ export class CartService {
 
   private updateGiftcardDiscount() {
     const totalDiscount = this.appliedGiftcards().reduce(
-      (sum, giftcard) => sum + giftcard.currentBalance, 
+      (sum, giftcard) => sum + giftcard.currentBalance,
       0
     );
     this.giftcardDiscount.set(totalDiscount);
@@ -179,6 +179,9 @@ export class CartService {
   }
 
 public createOrder(user: User) {
+  console.log('Cart item variants before createOrder:', this.cartItemVariants());
+  console.log('Variant productId:', this.cartItemVariants()[0].variant.productId);
+
   const order: Order = {
     userId: user.userId!,
     totalPrice: this.getFinalTotal(),
@@ -208,11 +211,13 @@ public createOrder(user: User) {
     }))
   };
 
+  console.log(order);
+
     console.log(`Applied Giftcards: ${this.appliedGiftcards().map(g => g.code).join(', ')}`);
     console.log(`Total giftcard discount: ${this.giftcardDiscount()}`);
 
     if (this.appliedGiftcards().length > 0) {
-      const giftcardUpdates = this.appliedGiftcards().map(giftcard => 
+      const giftcardUpdates = this.appliedGiftcards().map(giftcard =>
         this.giftcardService.getGiftcardBalance(giftcard.code).pipe(
           switchMap(balance => {
             console.log(`Giftcard with code: ${giftcard.code} has an existing balance of: ${balance}`);

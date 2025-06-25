@@ -37,25 +37,72 @@ export class ProductDetailComponent implements OnInit {
   constructor(private snackBar: MatSnackBar,) {
   }
 
-  ngOnInit()  {
+  // ngOnInit()  {
+  //
+  //   this.route.paramMap.subscribe((params) => {
+  //     const id = params.get('id');
+  //
+  //     if (id) {
+  //       this.productId.set(+id);
+  //       this.productService.loadProductById(this.productId()!)
+  //     } else {
+  //       console.error('Ongeldige productId in route:', id);
+  //     }
+  //   });
+  // }
 
+  ngOnInit() {
     this.route.paramMap.subscribe((params) => {
       const id = params.get('id');
 
       if (id) {
         this.productId.set(+id);
-        this.productService.loadProductById(this.productId()!)
+        this.productService.loadProductById(this.productId()!);
+
+        // Small delay to ensure the product is loaded before patching variants
+        setTimeout(() => {
+          const prod = this.product();
+          if (prod && prod.variants) {
+            prod.variants.forEach(variant => {
+              if (!variant.productId) {
+                variant.productId = prod.productId; // Patch missing productId
+              }
+            });
+          }
+        }, 100); // 100ms delay
       } else {
         console.error('Ongeldige productId in route:', id);
       }
     });
   }
 
-  onSelectBuyVariantNow(variant: Variant | null): void {
+
+
+  onSelectBuyVariantNow(variant: Variant): void {
     if (!variant || variant.variantId == null) {
       console.warn("Attempted to add an invalid variant to cart", variant);
       return;
     }
+
+    // if(variant.productId == null) {
+    //   console.warn("Attempted to add an invalid variant to cart but productId was null", variant);
+    //   return;
+    // }
+    //
+    // if(variant.productId == undefined){
+    //   console.warn("Attempted to add an invalid variant to cart but productId was undefined", variant);
+    //   return;
+    // }
+
+    if (variant.productId == null && this.product() && this.product()!.productId != null) {
+      variant.productId = this.product()!.productId;
+    }
+
+    if(variant.productId == null) {
+      console.warn("Attempted to add an invalid variant to cart but productId was null", variant);
+      return;
+    }
+
     this.cartService.addVariantToCart(variant);
     // alert(`Variant with SKU ${variant.sku} added to cart!`);
 

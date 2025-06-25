@@ -27,4 +27,8 @@ public class VariantDTO {
         this.productId = productId;
         this.attributes = attributes;
     }
+
+    public void setProductId(Long productId) {
+        this.productId = productId;
+    }
 }
