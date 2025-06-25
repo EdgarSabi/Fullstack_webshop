@@ -146,4 +146,5 @@ export class UserProfileComponent implements OnInit {
   navigateToAdminpanel() {
     this.router.navigate(['/adminpanel']);
   }
+  
 }
