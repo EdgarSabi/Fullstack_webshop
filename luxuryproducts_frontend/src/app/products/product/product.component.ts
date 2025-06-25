@@ -5,7 +5,7 @@ import {ProductService} from '../../services/product.service';
 import {RouterLink} from '@angular/router';
 import {CartService} from '../../services/cart.service';
 import {ImageSliderComponent} from '../image-slider/image-slider.component';
-import {TranslatePipe} from '@ngx-translate/core';
+import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {NgIf} from "@angular/common";
 import {MatSnackBar, MatSnackBarModule} from "@angular/material/snack-bar";
 
@@ -32,7 +32,7 @@ export class ProductComponent implements OnInit {
 
   productIsNotGiftcard: boolean = true;
 
-    constructor(private snackBar: MatSnackBar,) {
+    constructor(private snackBar: MatSnackBar, private translate: TranslateService) {
     }
 
   ngOnInit() {
@@ -47,14 +47,17 @@ export class ProductComponent implements OnInit {
 
   onSelectBuyNow(product: Product){
     this.cartService.addToCart(product);
+    const translatedText = this.translate.instant('popup.cart-added');
+  const translatedClose = this.translate.instant('popup.close');
 
     //alert possible after running "ng add @angular/material" in the frontend terminal and choosing azure/blue theme
     //(this last part is optional, but since this was chosen for original install, this would be better for consistency)
-      this.snackBar.open(`${product.name} added to cart`, 'Close', {
-          duration: 3000, // auto-dismiss after 3 seconds
-          verticalPosition: 'top',
-          horizontalPosition: 'center',
-      });
+
+  this.snackBar.open(`${product.name} ${translatedText}`, translatedClose, {
+    duration: 3000,
+    verticalPosition: 'top',
+    horizontalPosition: 'center',
+  });
   }
 
   // checkIfProductIsGiftcard(){

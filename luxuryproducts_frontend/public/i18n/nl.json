@@ -44,7 +44,10 @@
     "warranty": "Garantie",
     "price": "Prijs",
     "add-to-cart": "Toevoegen aan winkelwagen",
-    "specifications": "Specificaties"
+    "specifications": "Specificaties",
+    "variants": "Varianten",
+    "stock": "Voorraad",
+    "attributes": "Kenmerken"
   },
   "login": {
     "title": "Inloggen",
@@ -139,6 +142,10 @@
   },
   "create-product": {
   "title": "Product Toevoegen"
+  },
+    "popup": {
+    "cart-added": "toegevoegd aan winkelwagen",
+    "close": "Sluiten"
   }
   
 }

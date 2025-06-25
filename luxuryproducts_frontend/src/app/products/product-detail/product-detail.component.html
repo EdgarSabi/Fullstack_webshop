@@ -17,7 +17,7 @@
   </div>
 
   <section *ngIf="!product()?.giftcard">
-      <h4>Variants:</h4>
+      <h4>{{ 'product-detail.variants' | translate }}:</h4>
       <br>
       <hr>
       <br>
@@ -25,10 +25,10 @@
           <li class="variant_list_item" *ngFor="let variant of product()?.variants">
               <button class="variant_button" (click)="onSelectBuyVariantNow(variant)">
                   <strong>SKU:</strong> {{ variant.sku }}<br>
-                  <strong>Price:</strong> €{{ variant.price }} {{ variant.currency }}<br>
-                  <strong>Stock:</strong> {{ variant.stock }}<br>
+                  <strong>{{ 'product-detail.price' | translate }}:</strong> €{{ variant.price }} {{ variant.currency }}<br>
+                  <strong>{{ 'product-detail.stock' | translate }}:</strong> {{ variant.stock }}<br>
                   <br>
-                  <strong>Attributes:</strong>
+                  <strong>{{ 'product-detail.attributes' | translate }}:</strong>
                   <ul class="attribute_list" *ngIf="variant.attributes">
                       <li class="attribute_list_item" *ngFor="let attr of variant.attributes | keyvalue">
                           {{ attr.key }}: {{ attr.value }}
@@ -36,7 +36,7 @@
                   </ul>
                   <br>
                   <hr>
-                  <strong>Add to Cart</strong>
+                  <strong>{{ 'product-detail.add-to-cart' | translate }}</strong>
                   <hr>
                   <br>
               </button>

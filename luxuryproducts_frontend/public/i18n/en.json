@@ -44,7 +44,10 @@
     "warranty": "Warranty",
     "price": "Price",
     "add-to-cart": "Add to cart",
-    "specifications": "Specifications"
+    "specifications": "Specifications",
+    "variants": "Variants",
+    "stock": "Stock",
+    "attributes": "Attributes"
   },
   "login": {
     "title": "Login",
@@ -139,5 +142,9 @@
   },
   "create-product": {
     "title": "Create Product"
+  },
+  "popup": {
+    "cart-added": "added to cart",
+    "close": "Close"
   }
 }
