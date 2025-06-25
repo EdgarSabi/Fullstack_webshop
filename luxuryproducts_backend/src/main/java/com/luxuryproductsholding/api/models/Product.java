@@ -33,6 +33,8 @@ public class Product {
     @JsonManagedReference
     private List<Variant> variants;
 
+
+
     private boolean isGiftcard;
 
 
@@ -150,5 +152,13 @@ public class Product {
 
     public void setProductSpecifications(List<ProductSpecifications> productSpecifications) {
         this.productSpecifications = productSpecifications;
+    }
+
+    public List<Variant> getVariants() {
+        return variants;
+    }
+
+    public void setVariants(List<Variant> variants) {
+        this.variants = variants;
     }
 }

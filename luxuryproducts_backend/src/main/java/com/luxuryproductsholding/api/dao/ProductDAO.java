@@ -145,6 +145,19 @@ public class ProductDAO {
 
         Product product = productOpt.get();
 
+        // Special handling for gift cards
+        if (product.isGiftcard()) {
+            // First, clear any giftcards associated with this product
+            if (product.getGiftcards() != null) {
+                product.getGiftcards().clear();
+            }
+
+            // Ensure variants is initialized to avoid null pointer
+            if (product.getVariants() == null) {
+                product.setVariants(List.of());
+            }
+        }
+
         this.productRepository.delete(product);
     }
 
