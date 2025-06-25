@@ -16,14 +16,14 @@
 
         </div>
 
-        <section>
+        <section *ngIf="!product()?.giftcard">
             <h4>Variants:</h4>
             <br>
             <hr>
             <br>
             <ul class="variant_list" *ngIf="product()?.variants?.length">
                 <li class="variant_list_item" *ngFor="let variant of product()?.variants">
-                    <button class="variant_button" (click)="onSelectBuyVariantNow(variant)">
+                    <button [disabled]="disabled" class="variant_button" (click)="onSelectBuyVariantNow(variant)">
                         <strong>Variant ID:</strong> {{variant.variantId}}<br>
                         <strong>SKU:</strong> {{ variant.sku }}<br>
                         <strong>Price:</strong> €{{ variant.price }} {{ variant.currency }}<br>
@@ -46,7 +46,7 @@
             <br>
             <hr>
             <br>
-            <button class="btn--create" routerLink="/create-variant">Create Variant</button>
+            <button *ngIf="!product()?.giftcard" class="btn--create" routerLink="/create-variant">Create Variant</button>
         </section>
     </section>
 

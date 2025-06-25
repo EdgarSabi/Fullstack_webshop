@@ -11,7 +11,7 @@
 
     <div class="admin-button-group" (click)="$event.stopPropagation()">
       <button class="btn btn--update" (click)="onClickUpdateSendProductId(product.productId)" [routerLink]="['/update-product-by-id', product.productId]">{{ 'product.update' | translate }}</button>
-      <button class="btn btn--delete" (click)="onSelectDeleteProduct(product)">{{ 'shopping-cart.remove' | translate }}</button>
+      <button class="btn btn--delete" (click)="onSelectDeleteProduct(product)" [disabled]="isDeleting(product.productId)">{{ 'shopping-cart.remove' | translate }}</button>
     </div>
   </article>
 </app-adminpanel-product-card>

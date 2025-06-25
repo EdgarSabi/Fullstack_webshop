@@ -71,6 +71,7 @@ export class ProductService {
     }
 
     public deleteProductById(id: number): Observable<Product> {
+        console.log("product with this id will be sent to the backend" + id);
         return this.http.delete<Product>(`${this._productsEndpoint}/${id}`);
     }
 

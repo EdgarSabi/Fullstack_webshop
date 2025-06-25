@@ -32,6 +32,10 @@ export class VariantService {
         return this.http.get<Variant>(`${this._variantsEndpoint}/${id}`);
     }
 
+    public getVariantByProductId(productId: number): Observable<Variant> {
+        return this.http.get<Variant>(`${this._variantsEndpoint}/by/${productId}`);
+    }
+
     public loadVariantById(id:number){
         this.httpClient.get<Variant>(environment.apiUrl + `/variants/${id}`).subscribe({
             next: (data) => this.variant.set(data),

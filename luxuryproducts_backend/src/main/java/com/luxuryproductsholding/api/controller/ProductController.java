@@ -60,8 +60,9 @@ public class ProductController {
 
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteProduct(@PathVariable Long id) {
+    public ResponseEntity<Map<String, String>> deleteProduct(@PathVariable Long id) {
         productDAO.deleteProductById(id);
-        return ResponseEntity.ok("Product deleted successfully");
+//        return ResponseEntity.ok("Product deleted successfully");
+        return ResponseEntity.ok(Map.of("message", "Product deleted successfully"));
     }
 }

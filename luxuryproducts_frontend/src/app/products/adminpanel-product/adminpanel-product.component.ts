@@ -7,6 +7,8 @@ import {CartService} from "../../services/cart.service";
 import {RouterLink} from "@angular/router";
 import {VariantService} from "../../services/variant.service";
 import { TranslateModule } from '@ngx-translate/core';
+import {Observable, switchMap} from "rxjs";
+import {Variant} from "../../models/variant";
 
 @Component({
   selector: 'app-adminpanel-product',
@@ -24,47 +26,62 @@ export class AdminpanelProductComponent implements OnInit {
     private variantService= inject(VariantService);
     protected products = this.productService.getProducts();
 
-    private cartService = inject(CartService);
-    private destroyRef = inject(DestroyRef);
+    private variant!: Variant;
+
+    deletingProductIds = new Set<number>();
 
     ngOnInit() {
         this.productService.loadProducts();
 
     }
 
-    onSelectBuyNow(product: Product){
-        this.cartService.addToCart(product);
-    }
+    onSelectDeleteProduct(product: Product) {
+        const productId = product.productId;
 
-    onSelectDeleteProduct(product: Product){
-        const productId = product.productId
+        if (productId === undefined) {
+            console.error("Product ID is undefined, cannot delete.");
+            return;
+        }
 
-        console.log("function 1 works");
-        console.log(product)
+        this.deletingProductIds.add(productId);
 
-        this.deleteVariantsByProduct(product);
+        this.variantService.getVariantByProductId(productId).subscribe(variant => {
+            this.variant = variant;
 
-        if (productId !== undefined) {
+            console.log("variants: ", variant);
+        });
+
+        if (this.variant !== undefined) {
+            this.variantService.deleteVariantsByProduct(product).pipe(
+                switchMap(() => this.productService.deleteProductById(productId))
+            ).subscribe({
+                next: () => {
+                    console.log("Product and variants deleted successfully");
+                    this.productService.loadProducts();
+                    this.deletingProductIds.delete(productId);
+                },
+                error: err => {
+                    console.error("Failed to delete product or variants", err)
+                    this.deletingProductIds.delete(productId);
+                }
+            });
+        } else {
             this.productService.deleteProductById(productId).subscribe({
                 next: () => {
                     console.log("Product deleted successfully");
                     this.productService.loadProducts();
+                    this.deletingProductIds.delete(productId);
                 },
-                error: err => console.error("Failed to delete product", err)
+                error: err => {
+                    console.error("Failed to delete product", err);
+                    this.deletingProductIds.delete(productId);
+                }
             });
-        } else {
-            console.error("Product ID is undefined, cannot delete.");
         }
-
     }
 
-    deleteVariantsByProduct(product: Product){
-        console.log("function 2 works")
-
-        this.variantService.deleteVariantsByProduct(product).subscribe({
-            next: () => console.log("Deleted variants for product"),
-            error: err => console.error("Failed to delete variants", err)
-        });
+    isDeleting(productId: number | undefined): boolean {
+        return productId !== undefined && this.deletingProductIds.has(productId);
     }
 
     onClickUpdateSendProductId(productId: number | undefined){

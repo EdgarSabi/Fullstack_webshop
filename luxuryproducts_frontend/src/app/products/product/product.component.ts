@@ -7,6 +7,7 @@ import {CartService} from '../../services/cart.service';
 import {ImageSliderComponent} from '../image-slider/image-slider.component';
 import {TranslatePipe} from '@ngx-translate/core';
 import {NgIf} from "@angular/common";
+import {MatSnackBar, MatSnackBarModule} from "@angular/material/snack-bar";
 
 @Component({
   selector: 'app-product',
@@ -16,6 +17,7 @@ import {NgIf} from "@angular/common";
         ImageSliderComponent,
         TranslatePipe,
         NgIf,
+        MatSnackBarModule
     ],
   templateUrl: './product.component.html',
   standalone: true,
@@ -28,24 +30,36 @@ export class ProductComponent implements OnInit {
 
   private cartService = inject(CartService);
 
-    productIsNotGiftcard: boolean = true;
+  productIsNotGiftcard: boolean = true;
+
+    constructor(private snackBar: MatSnackBar,) {
+    }
 
   ngOnInit() {
     this.productService.loadProducts();
 
-    //ervoor zorgen dat dit gecalled wordt per product
-    if(this.product.isGiftcard != undefined){
-        this.productIsNotGiftcard = !this.product.isGiftcard;
-    }
+    // //ervoor zorgen dat dit gecalled wordt per product
+    // if(this.product.isGiftcard != undefined){
+    //     this.productIsNotGiftcard = !this.product.isGiftcard;
+    // }
+    // console.log(this.product);
   }
 
   onSelectBuyNow(product: Product){
     this.cartService.addToCart(product);
+
+    //alert possible after running "ng add @angular/material" in the frontend terminal and choosing azure/blue theme
+    //(this last part is optional, but since this was chosen for original install, this would be better for consistency)
+      this.snackBar.open(`${product.name} added to cart`, 'Close', {
+          duration: 3000, // auto-dismiss after 3 seconds
+          verticalPosition: 'top',
+          horizontalPosition: 'center',
+      });
   }
 
-  checkIfProductIsGiftcard(){
-
-  }
+  // checkIfProductIsGiftcard(){
+  //
+  // }
 
 // checkIfUserIsAdmin(userType: string) {
 //     console.log(userType);

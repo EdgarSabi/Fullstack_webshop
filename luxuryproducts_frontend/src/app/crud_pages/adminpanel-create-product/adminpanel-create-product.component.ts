@@ -53,7 +53,7 @@ export class AdminpanelCreateProductComponent {
             brand: formValue.brand!,
             warranty: formValue.warranty!,
             amount: Number(formValue.amount),
-            isGiftcard: false
+            giftcard: false
         };
 
         this.productService.createProduct(product).subscribe({

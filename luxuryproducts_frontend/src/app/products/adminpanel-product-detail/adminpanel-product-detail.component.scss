@@ -75,6 +75,25 @@
       margin: 0.5rem;
     }
 
+    .variant_button {
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+      letter-spacing: 0.5px;
+      min-width: 120px;
+      background: #120e47;
+      color: #fff;
+
+      //&:hover {
+      //  background: #0056b3;
+      //}
+    }
+
     .attribute_list {
       list-style-type:none
     }

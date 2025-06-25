@@ -7,15 +7,18 @@ import {TranslatePipe} from '@ngx-translate/core';
 import {Variant} from "../../models/variant";
 import {VariantService} from "../../services/variant.service";
 import {CommonModule} from "@angular/common";
+import {MatSnackBar, MatSnackBarModule} from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-product-detail',
   imports: [
     ImageSliderComponent,
     TranslatePipe,
-    CommonModule
+    CommonModule,
+    MatSnackBarModule
   ],
   templateUrl: './product-detail.component.html',
+  standalone: true,
   styleUrl: './product-detail.component.scss'
 })
 export class ProductDetailComponent implements OnInit {
@@ -30,6 +33,9 @@ export class ProductDetailComponent implements OnInit {
 
   variantId = signal<number | null>(null);
   protected variant = this.variantService.getVariant();
+
+  constructor(private snackBar: MatSnackBar,) {
+  }
 
   ngOnInit()  {
 
@@ -51,10 +57,28 @@ export class ProductDetailComponent implements OnInit {
       return;
     }
     this.cartService.addVariantToCart(variant);
+    // alert(`Variant with SKU ${variant.sku} added to cart!`);
+
+    //alert possible after running "ng add @angular/material" in the frontend terminal and choosing azure/blue theme
+    //(this last part is optional, but since this was chosen for original install, this would be better for consistency)
+    this.snackBar.open(`Variant (SKU: ${variant.sku}) added to cart`, 'Close', {
+      duration: 3000, // auto-dismiss after 3 seconds
+      verticalPosition: 'top',
+      horizontalPosition: 'center',
+    });
   }
 
   onSelectBuyNow(){
     this.cartService.addToCart(this.product()!);
+    // alert(`Variant with SKU ${this.product()!.name} added to cart!`);
+
+    //alert possible after running "ng add @angular/material" in the frontend terminal and choosing azure/blue theme
+    //(this last part is optional, but since this was chosen for original install, this would be better for consistency)
+    this.snackBar.open(`${this.product()!.name} added to cart`, 'Close', {
+      duration: 3000, // auto-dismiss after 3 seconds
+      verticalPosition: 'top',
+      horizontalPosition: 'center',
+    });
   }
 
 

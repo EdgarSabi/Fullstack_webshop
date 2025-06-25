@@ -120,7 +120,7 @@ export class AdminpanelUpdateProductComponent implements OnInit {
             brand: formValue.brand!,
             warranty: formValue.warranty!,
             amount: Number(formValue.amount),
-            isGiftcard: false
+            giftcard: false
         };
 
         console.log(product.name);

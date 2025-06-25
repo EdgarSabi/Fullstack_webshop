@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/variants")
@@ -50,8 +51,8 @@ public class VariantController {
     }
 
 
-    @GetMapping(params = "productId")
-    public ResponseEntity<List<Variant>> getAllVariantsByProductId(@RequestParam Long productId) {
+    @GetMapping("/by/{productId}")
+    public ResponseEntity<List<Variant>> getAllVariantsByProductId(@PathVariable Long productId) {
         return ResponseEntity.ok(this.variantDAO.getVariantsByProductId(productId));
     }
 
@@ -82,7 +83,7 @@ public class VariantController {
     }
 
     @DeleteMapping("/by-product-id/{productId}")
-    public ResponseEntity<Void> deleteVariantByProduct(@PathVariable Long productId) {
+    public ResponseEntity<Map<String, String>> deleteVariantByProduct(@PathVariable Long productId) {
         System.out.println("product received and function 1 in VariantController works");
         System.out.println(productId);
         Product product = productDAO.getProductById(productId);
@@ -97,6 +98,7 @@ public class VariantController {
             variantDAO.deleteVariantByProduct(product);
         }
 
-        return ResponseEntity.noContent().build();
+//        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(Map.of("message", "Variant deleted successfully"));
     }
 }

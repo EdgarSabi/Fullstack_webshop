@@ -5,6 +5,7 @@ import {VariantService} from "../../services/variant.service";
 import {CartService} from "../../services/cart.service";
 import {ActivatedRoute, RouterLink} from "@angular/router";
 import {Variant} from "../../models/variant";
+import {MatSnackBar, MatSnackBarModule} from "@angular/material/snack-bar";
 
 @Component({
   selector: 'app-adminpanel-product-detail',
@@ -12,7 +13,8 @@ import {Variant} from "../../models/variant";
         KeyValuePipe,
         NgForOf,
         NgIf,
-        RouterLink
+        RouterLink,
+        MatSnackBarModule
     ],
   templateUrl: './adminpanel-product-detail.component.html',
   styleUrl: './adminpanel-product-detail.component.scss'
@@ -28,6 +30,11 @@ export class AdminpanelProductDetailComponent implements OnInit {
 
     variantId = signal<number | null>(null);
     protected variant = this.variantService.getVariant();
+
+    public disabled: boolean = true;
+
+    constructor(private snackBar: MatSnackBar,) {
+    }
 
     ngOnInit()  {
 
@@ -59,6 +66,14 @@ export class AdminpanelProductDetailComponent implements OnInit {
             return;
         }
         this.cartService.addVariantToCart(variant);
+
+        //alert possible after running "ng add @angular/material" in the frontend terminal and choosing azure/blue theme
+        //(this last part is optional, but since this was chosen for original install, this would be better for consistency)
+        this.snackBar.open(`Variant (SKU: ${variant.sku}) added to cart`, 'Close', {
+            duration: 3000, // auto-dismiss after 3 seconds
+            verticalPosition: 'top',
+            horizontalPosition: 'center',
+        });
     }
 
 
