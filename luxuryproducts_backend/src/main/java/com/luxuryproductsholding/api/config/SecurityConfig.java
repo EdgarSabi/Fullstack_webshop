@@ -52,8 +52,9 @@ public class SecurityConfig {
                     .requestMatchers("/admin/**").hasRole("ADMIN")
                     .requestMatchers("/orders/**").permitAll()
 
+                    .requestMatchers("/retours/**").permitAll()
                     .requestMatchers("/error").anonymous()
-
+                    .requestMatchers("/orderitems/**").permitAll()
                     .requestMatchers("/orders").authenticated()
 
                     .anyRequest().authenticated()

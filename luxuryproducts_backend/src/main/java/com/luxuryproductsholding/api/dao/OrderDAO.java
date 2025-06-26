@@ -89,7 +89,8 @@ public class OrderDAO {
                 }
                 variant = variantOptional.get();
             }
-            OrderItem orderItem = new OrderItem(orderItemDTO.orderItemId, orderItemDTO.quantity, orderItemDTO.subtotal, order, product, variant);
+            OrderItem orderItem = new OrderItem(orderItemDTO.orderItemId, orderItemDTO.quantity, orderItemDTO.subtotal, order, product, variant, false);
+
 
             if (product.isGiftcard()) {
                 List<Giftcard> giftcards = new ArrayList<>();
@@ -149,8 +150,45 @@ public class OrderDAO {
 
             orderItemRepository.save(orderItem);
         }
-
         return order;
     }
+    public List<OrderDTO> getAllOrdersByUserIdWithItems(Long userId) {
+        Optional<List<Order>> optionalOrders = this.orderRepository.findByUserUserId(userId);
+
+        if (optionalOrders.isEmpty() || optionalOrders.get().isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No orders found for user id " + userId);
+        }
+
+        List<Order> orders = optionalOrders.get();
+
+        return orders.stream().map(order -> {
+            List<OrderItemDTO> itemDTOs = order.getOrderItems().stream().map(item -> {
+                Long variantId = null;
+                if (item.getVariant() != null) {
+                    variantId = item.getVariant().getVariantId();
+                }
+                return new OrderItemDTO(
+                        item.getOrderItemId(),
+                        item.getQuantity(),
+                        item.getSubtotal(),
+                        item.getProduct().getProductId(),
+                        order.getOrderId(),
+                        item.getRetour(),
+                        variantId
+                );
+            }).toList();
+
+            return new OrderDTO(
+                    order.getOrderId(),
+                    order.getTotalPrice(),
+                    order.getDate(),
+                    order.getStatus(),
+                    order.getUser().getUserId(),
+                    itemDTOs,
+                    order.getRetour()
+            );
+        }).toList();
+    }
+
 
 }

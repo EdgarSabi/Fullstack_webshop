@@ -14,6 +14,7 @@ public class Order {
     private Double totalPrice;
     private String date;
     private String status;
+    private boolean retour;
 
     @ManyToOne(cascade = CascadeType.MERGE)
     @JsonBackReference
@@ -96,4 +97,8 @@ public class Order {
     public void addUsedGiftcard(UsedGiftcard usedGiftcard) {
         this.usedGiftcards.add(usedGiftcard);
     }
+
+    public boolean getRetour() {return retour; }
+
+    public void setRetour(boolean retour) {this.retour = retour; }
 }
