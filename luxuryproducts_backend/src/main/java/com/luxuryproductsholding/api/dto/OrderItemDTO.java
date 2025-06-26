@@ -6,6 +6,8 @@ public class OrderItemDTO {
     public long orderItemId;
     public Integer quantity;
     public Double subtotal;
+    public boolean retour;
+
 
     @JsonAlias("product_id")
     public long productId;
@@ -16,9 +18,7 @@ public class OrderItemDTO {
     @JsonAlias("order_id")
     public long orderId;
 
-    // Default constructor for Jackson deserialization
-    public OrderItemDTO() {
-    }
+    public OrderItemDTO() {}
 
     public OrderItemDTO(Integer quantity, Double subtotal, long productId, long variantId, long orderId) {
         this.quantity = quantity;
@@ -28,12 +28,13 @@ public class OrderItemDTO {
         this.orderId = orderId;
     }
 
-    public OrderItemDTO( long orderItemId, Integer quantity, Double subtotal, long productId, long variantId, long orderId) {
+    public OrderItemDTO( long orderItemId, Integer quantity, Double subtotal, long productId, long orderId, boolean retour, long variantId) {
         this.orderItemId = orderItemId;
         this.quantity = quantity;
         this.subtotal = subtotal;
         this.productId = productId;
         this.variantId = variantId;
         this.orderId = orderId;
+        this.retour = retour;
     }
 }

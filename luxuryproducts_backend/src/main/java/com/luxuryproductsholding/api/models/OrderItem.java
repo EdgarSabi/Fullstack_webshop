@@ -15,6 +15,7 @@ public class OrderItem {
     private Long orderItemId;
     private Integer quantity;
     private Double subtotal;
+    private boolean retour;
 
     @ManyToOne(cascade = CascadeType.MERGE)
     private Product product;
@@ -32,12 +33,13 @@ public class OrderItem {
 
     public OrderItem() {}
 
-    public OrderItem( long orderItemId,Integer quantity, Double subtotal, Order order, Product product, Variant variant) {
+    public OrderItem( long orderItemId,Integer quantity, Double subtotal, Order order, Product product, Variant variant, boolean retour) {
         this.orderItemId = orderItemId;
         this.quantity = quantity;
         this.subtotal = subtotal;
         this.order = order;
         this.product = product;
+        this.retour = retour;
         this.variant = variant;
     }
 
@@ -90,11 +92,15 @@ public class OrderItem {
         this.variant = variant;
     }
 
-    public Order geOrder() {
+    public Order getOrder() {
         return this.order;
     }
 
     public void setOrder(Order userOrder) {
         this.order = userOrder;
     }
+
+    public boolean getRetour() {return retour; }
+
+    public void setRetour(boolean retour) {this.retour = retour; }
 }
