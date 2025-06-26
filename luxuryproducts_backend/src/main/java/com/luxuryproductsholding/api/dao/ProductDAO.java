@@ -82,7 +82,6 @@ public class ProductDAO {
     @Transactional
     public Product updateProduct(Long productId, ProductDTO productDTO) {
         Optional<Product> existingProductOpt = this.productRepository.findById(productId);
-//        Optional<ProductCategory> productCategory = this.productCategoryRepository.findById(productDTO.categoryId);
 
         if (existingProductOpt.isEmpty()) {
             throw new ResponseStatusException(
@@ -92,6 +91,8 @@ public class ProductDAO {
 
         Product existingProduct = getProductById(productId);
 
+        boolean wasGiftcard = existingProduct.isGiftcard();
+
         existingProduct.setName(productDTO.name);
         existingProduct.setManufacturer_code(productDTO.manufacturer_code);
         existingProduct.setPrice(productDTO.price);
@@ -99,11 +100,15 @@ public class ProductDAO {
         existingProduct.setBrand(productDTO.brand);
         existingProduct.setWarranty(productDTO.warranty);
         existingProduct.setAmount(productDTO.amount);
-        existingProduct.setGiftcard(productDTO.isGiftcard);
+
+        if (wasGiftcard) {
+            existingProduct.setGiftcard(true);
+        } else {
+            existingProduct.setGiftcard(productDTO.isGiftcard);
+        }
 
         this.productRepository.save(existingProduct);
 
-        // Clear existing specifications and add new ones
         List<ProductSpecifications> existingSpecs = this.productSpecificationsRepository.findByProduct(existingProduct);
         for (ProductSpecifications spec : existingSpecs) {
             this.productSpecificationsRepository.delete(spec);
@@ -116,16 +121,19 @@ public class ProductDAO {
             }
         }
 
-        // Clear existing image URLs and add new ones
         List<ImageUrl> existingImages = this.imageUrlRepository.findByProduct(existingProduct);
-        for (ImageUrl image : existingImages) {
-            this.imageUrlRepository.delete(image);
-        }
 
-        if (productDTO.imageUrlDTO != null) {
-            for (ImageUrlDTO imageUrlDTO: productDTO.imageUrlDTO) {
-                ImageUrl imageUrl = new ImageUrl(imageUrlDTO.imageUrl, existingProduct);
-                this.imageUrlRepository.save(imageUrl);
+        if (wasGiftcard && (productDTO.imageUrlDTO == null || productDTO.imageUrlDTO.isEmpty())) {
+        } else {
+            for (ImageUrl image : existingImages) {
+                this.imageUrlRepository.delete(image);
+            }
+
+            if (productDTO.imageUrlDTO != null) {
+                for (ImageUrlDTO imageUrlDTO: productDTO.imageUrlDTO) {
+                    ImageUrl imageUrl = new ImageUrl(imageUrlDTO.imageUrl, existingProduct);
+                    this.imageUrlRepository.save(imageUrl);
+                }
             }
         }
 
@@ -145,17 +153,35 @@ public class ProductDAO {
 
         Product product = productOpt.get();
 
-        // Special handling for gift cards
-        if (product.isGiftcard()) {
-            if (product.getGiftcards() != null) {
-                product.getGiftcards().clear();
-            }
-
-             if (product.getVariants() == null) {
-                product.setVariants(List.of());
-            }
+        // Clear all collections to avoid cascade issues
+        if (product.getGiftcards() != null) {
+            product.getGiftcards().clear();
+        } else {
+            product.setGiftcards(List.of());
         }
 
+        if (product.getVariants() != null) {
+            product.getVariants().clear();
+        } else {
+            product.setVariants(List.of());
+        }
+
+        if (product.getProductSpecifications() != null) {
+            product.getProductSpecifications().clear();
+        } else {
+            product.setProductSpecifications(List.of());
+        }
+
+        if (product.getImageUrls() != null) {
+            product.getImageUrls().clear();
+        } else {
+            product.setImageUrls(List.of());
+        }
+
+        // Save the product after clearing all collections
+        this.productRepository.save(product);
+
+        // Now delete the product
         this.productRepository.delete(product);
     }
 

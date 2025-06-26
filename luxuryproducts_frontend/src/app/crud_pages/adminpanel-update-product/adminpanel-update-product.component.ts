@@ -1,17 +1,20 @@
 import {Component, inject, OnInit, signal} from '@angular/core';
 import {FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators} from "@angular/forms";
-import {Location} from "@angular/common";
+import {CommonModule, Location} from "@angular/common";
 import {ActivatedRoute, Router} from "@angular/router";
 import {ProductService} from "../../services/product.service";
 import {CategoryService} from "../../services/category.service.";
 import {Product} from "../../models/product";
 import {VariantService} from "../../services/variant.service";
+import {MatSnackBar, MatSnackBarModule} from "@angular/material/snack-bar";
 
 @Component({
   selector: 'app-adminpanel-update-product',
     imports: [
         FormsModule,
-        ReactiveFormsModule
+        ReactiveFormsModule,
+        CommonModule,
+        MatSnackBarModule
     ],
   templateUrl: './adminpanel-update-product.component.html',
   styleUrl: './adminpanel-update-product.component.scss'
@@ -22,6 +25,8 @@ export class AdminpanelUpdateProductComponent implements OnInit {
     private categoryService = inject(CategoryService);
     private variantService = inject(VariantService);
     error = signal('');
+    success = signal('');
+    loading = signal(false);
 
     protected products = this.productService.getProducts();
 
@@ -34,7 +39,7 @@ export class AdminpanelUpdateProductComponent implements OnInit {
 
     private productIdImport!: number;
 
-    constructor(private location: Location) {
+    constructor(private location: Location, private snackBar: MatSnackBar) {
     }
 
     ngOnInit() {
@@ -104,11 +109,13 @@ export class AdminpanelUpdateProductComponent implements OnInit {
     get amount() {return this.updateProductForm.get("amount");}
 
     onSubmitProductForUpdating() {
-        console.log(this.name);
         if (this.updateProductForm.invalid) return;
 
-        const formValue = this.updateProductForm.value;
+        this.error.set('');
+        this.success.set('');
+        this.loading.set(true);
 
+        const formValue = this.updateProductForm.value;
         const productIdDefined = Number(formValue.productId);
 
         const product: Product = {
@@ -123,14 +130,29 @@ export class AdminpanelUpdateProductComponent implements OnInit {
             giftcard: false
         };
 
-        console.log(product.name);
-
         this.productService.updateProductById(productIdDefined, product).subscribe({
             next: (updatedProduct) => {
                 console.log('Product updated:', updatedProduct);
-                this.router.navigate(['/adminpanel']);
+                this.loading.set(false);
+                this.success.set('Product updated successfully!');
+
+                // Show snackbar notification
+                this.snackBar.open(`Product "${updatedProduct.name}" updated successfully`, 'Close', {
+                    duration: 3000, // auto-dismiss after 3 seconds
+                    verticalPosition: 'top',
+                    horizontalPosition: 'center',
+                });
+
+                // Navigate back after a short delay to allow the user to see the success message
+                setTimeout(() => {
+                    this.router.navigate(['/adminpanel']);
+                }, 1500);
             },
-            error: (err) => console.error('Failed to update product:', err)
+            error: (err) => {
+                console.error('Failed to update product:', err);
+                this.loading.set(false);
+                this.error.set(err.error?.message || 'An error occurred while updating the product');
+            }
         });
     }
 

@@ -1,11 +1,12 @@
 import {Component, inject, OnInit, signal} from '@angular/core';
-import {KeyValuePipe, NgForOf, NgIf} from "@angular/common";
+import {KeyValuePipe, NgForOf, NgIf, Location} from "@angular/common";
 import {ProductService} from "../../services/product.service";
 import {VariantService} from "../../services/variant.service";
 import {CartService} from "../../services/cart.service";
 import {ActivatedRoute, RouterLink} from "@angular/router";
 import {Variant} from "../../models/variant";
 import {MatSnackBar, MatSnackBarModule} from "@angular/material/snack-bar";
+import {ImageSliderComponent} from '../image-slider/image-slider.component';
 
 @Component({
   selector: 'app-adminpanel-product-detail',
@@ -14,7 +15,8 @@ import {MatSnackBar, MatSnackBarModule} from "@angular/material/snack-bar";
         NgForOf,
         NgIf,
         RouterLink,
-        MatSnackBarModule
+        MatSnackBarModule,
+        ImageSliderComponent
     ],
   templateUrl: './adminpanel-product-detail.component.html',
   styleUrl: './adminpanel-product-detail.component.scss'
@@ -33,7 +35,7 @@ export class AdminpanelProductDetailComponent implements OnInit {
 
     public disabled: boolean = true;
 
-    constructor(private snackBar: MatSnackBar,) {
+    constructor(private snackBar: MatSnackBar, private location: Location) {
     }
 
     ngOnInit()  {
@@ -103,5 +105,7 @@ export class AdminpanelProductDetailComponent implements OnInit {
         }
     }
 
-
+    goBack(): void {
+        this.location.back();
+    }
 }
