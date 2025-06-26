@@ -1,112 +1,92 @@
 <div class="backdrop" (click)="goBack()"></div>
-
 <dialog open>
-    <h2>Update Product</h2>
-    <br>
-    <form [formGroup]="updateProductForm"  (ngSubmit)="onSubmitProductForUpdating()" >
-        <div class="productId-name-manufacturer_code-price">
-            <p>
-                <label type="text">Product ID: </label>
-                <input type="text" formControlName="productId"/>
-                @if(productId?.touched && productId?.invalid) {
-                    <small class="wrong-message"><i class="fa-solid fa-circle-xmark"></i> Product ID is required and must be at least 1 character </small>
-                }
-                @if (productId?.valid){
-                    <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct Format</small>
-                }
-            </p>
-            <p>
-                <label type="text">Name: </label>
-                <input type="text" formControlName="name"/>
-                @if(name?.touched && name?.invalid) {
-                    <small class="wrong-message"><i class="fa-solid fa-circle-xmark"></i> Name is required and must be at least 2 characters </small>
-                }
-                @if (name?.valid){
-                    <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct Format</small>
-                }
-            </p>
-            <p>
-                <label type="text">Manufacturer code: </label>
-                <input type="text" formControlName="manufacturer_code"/>
-                @if(manufacturer_code?.touched && manufacturer_code?.invalid) {
-                    <small class="wrong-message"><i class="fa-solid fa-circle-xmark"></i> Manufacturer code is required and must be at
-                        least 1 character </small>
-                }
-                @if (manufacturer_code?.valid){
-                    <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct Format</small>
-                }
-            </p>
-            <p>
-                <label type="text">Price: </label>
-                <input type="text" formControlName="price"/>
-                @if(price?.touched && price?.invalid) {
-                    <small class="wrong-message"><i class="fa-solid fa-circle-xmark"></i> Price is required and must be at
-                        least 1 character </small>
-                }
-                @if (price?.valid){
-                    <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct Format</small>
-                }
-            </p>
-        </div>
-        <br>
-        <p>
-            <label type="text">Description: </label>
-            <input type="text" formControlName="description"/>
-            @if(description?.touched && description?.invalid) {
-                <small class="wrong-message"><i class="fa-solid fa-circle-xmark"></i> Description is required and must be at
-                    least 2 characters </small>
-            }
-            @if (description?.valid){
-                <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct Format</small>
-            }
+  <h2>Update Product</h2>
 
-        </p>
-        <br>
-        <div class="brand-warranty">
-            <p>
-                <label type="text">Brand: </label>
-                <input type="text" formControlName="brand"/>
-                @if(brand?.touched && brand?.invalid) {
-                    <small class="wrong-message"><i class="fa-solid fa-circle-xmark"></i> Brand is required and must be at
-                        least 2 characters </small>
-                }
-                @if (brand?.valid){
-                    <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct Format</small>
-                }
-            </p>
-            <p>
-                <label type="text">Warranty: </label>
-                <input type="text" formControlName="warranty"/>
-                @if(warranty?.touched && warranty?.invalid) {
-                    <small class="wrong-message"><i class="fa-solid fa-circle-xmark"></i> Warranty is required and must be at
-                        least 2 characters </small>
-                }
-                @if (warranty?.valid){
-                    <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct Format</small>
-                }
-            </p>
-        </div>
-        <br>
-        <div class="amount-categoryId">
-            <p>
-                <label type="text">Amount in stock: </label>
-                <input type="number" formControlName="amount"/>
-                @if(amount?.touched && amount?.invalid) {
-                    <small class="wrong-message"> <i class="fa-solid fa-circle-xmark"></i>Amount is required and must be at
-                        least 1 character </small>
-                }
-                @if (amount?.valid){
-                    <small class="correct-message"><i class="fa-solid fa-circle-check"></i>Correct Format</small>
-                }
-            </p>
-        </div>
-        <p class="actions">
-            <button type="button" (click)="goBack()" class="cancel-button">Cancel</button>
-            <button  type="submit" class="submit-button" >Update Product</button>
-        </p>
-    </form>
+  <div *ngIf="error()" class="alert alert-danger">
+    {{ error() }}
+  </div>
 
+  <div *ngIf="success()" class="alert alert-success">
+    {{ success() }}
+  </div>
+
+  <form [formGroup]="updateProductForm" (ngSubmit)="onSubmitProductForUpdating()">
+    <div class="productId-name-manufacturer_code-price">
+      <p>
+        <label>Product ID</label>
+        <input type="text" formControlName="productId" placeholder="Product ID"/>
+        @if(productId?.touched && productId?.invalid) {
+          <small class="wrong-message">Product ID is required and must be at least 1 character</small>
+        }
+      </p>
+      <p>
+        <label>Name</label>
+        <input type="text" formControlName="name" placeholder="Product name"/>
+        @if(name?.touched && name?.invalid) {
+          <small class="wrong-message">Name is required and must be at least 2 characters</small>
+        }
+      </p>
+    </div>
+
+    <div class="form-row">
+      <p class="half-width">
+        <label>Manufacturer code</label>
+        <input type="text" formControlName="manufacturer_code" placeholder="Manufacturer code"/>
+        @if(manufacturer_code?.touched && manufacturer_code?.invalid) {
+          <small class="wrong-message">Manufacturer code is required and must be at least 1 character</small>
+        }
+      </p>
+      <p class="half-width">
+        <label>Price</label>
+        <input type="number" formControlName="price" placeholder="Price"/>
+        @if(price?.touched && price?.invalid) {
+          <small class="wrong-message">Price is required and must be at least 1 character</small>
+        }
+      </p>
+    </div>
+
+    <div class="form-row">
+      <p class="full-width">
+        <label>Description</label>
+        <textarea formControlName="description" placeholder="Product description"></textarea>
+        @if(description?.touched && description?.invalid) {
+          <small class="wrong-message">Description is required and must be at least 2 characters</small>
+        }
+      </p>
+    </div>
+
+    <div class="form-row">
+      <p class="half-width">
+        <label>Brand</label>
+        <input type="text" formControlName="brand" placeholder="Brand name"/>
+        @if(brand?.touched && brand?.invalid) {
+          <small class="wrong-message">Brand is required and must be at least 2 characters</small>
+        }
+      </p>
+      <p class="half-width">
+        <label>Warranty</label>
+        <input type="text" formControlName="warranty" placeholder="Warranty information"/>
+        @if(warranty?.touched && warranty?.invalid) {
+          <small class="wrong-message">Warranty is required and must be at least 2 characters</small>
+        }
+      </p>
+    </div>
+
+    <div class="form-row">
+      <p class="full-width">
+        <label>Amount in stock</label>
+        <input type="number" formControlName="amount" placeholder="Stock quantity"/>
+        @if(amount?.touched && amount?.invalid) {
+          <small class="wrong-message">Amount is required and must be at least 1 character</small>
+        }
+      </p>
+    </div>
+
+    <div class="actions">
+      <button type="button" (click)="goBack()" class="cancel-button">Cancel</button>
+      <button type="submit" [disabled]="updateProductForm.invalid || loading()" class="submit-button">
+        {{ loading() ? 'Updating...' : 'Update Product' }}
+      </button>
+    </div>
+  </form>
 </dialog>
-
-
-

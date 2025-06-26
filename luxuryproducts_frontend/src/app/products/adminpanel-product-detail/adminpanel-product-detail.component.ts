@@ -1,5 +1,5 @@
 import {Component, inject, OnInit, signal} from '@angular/core';
-import {KeyValuePipe, NgForOf, NgIf} from "@angular/common";
+import {KeyValuePipe, NgForOf, NgIf, Location} from "@angular/common";
 import {ProductService} from "../../services/product.service";
 import {VariantService} from "../../services/variant.service";
 import {CartService} from "../../services/cart.service";
@@ -35,7 +35,7 @@ export class AdminpanelProductDetailComponent implements OnInit {
 
     public disabled: boolean = true;
 
-    constructor(private snackBar: MatSnackBar,) {
+    constructor(private snackBar: MatSnackBar, private location: Location) {
     }
 
     ngOnInit()  {
@@ -105,5 +105,7 @@ export class AdminpanelProductDetailComponent implements OnInit {
         }
     }
 
-
+    goBack(): void {
+        this.location.back();
+    }
 }

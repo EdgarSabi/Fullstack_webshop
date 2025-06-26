@@ -153,16 +153,35 @@ public class ProductDAO {
 
         Product product = productOpt.get();
 
-        if (product.isGiftcard()) {
-            if (product.getGiftcards() != null) {
-                product.getGiftcards().clear();
-            }
-
-             if (product.getVariants() == null) {
-                product.setVariants(List.of());
-            }
+        // Clear all collections to avoid cascade issues
+        if (product.getGiftcards() != null) {
+            product.getGiftcards().clear();
+        } else {
+            product.setGiftcards(List.of());
         }
 
+        if (product.getVariants() != null) {
+            product.getVariants().clear();
+        } else {
+            product.setVariants(List.of());
+        }
+
+        if (product.getProductSpecifications() != null) {
+            product.getProductSpecifications().clear();
+        } else {
+            product.setProductSpecifications(List.of());
+        }
+
+        if (product.getImageUrls() != null) {
+            product.getImageUrls().clear();
+        } else {
+            product.setImageUrls(List.of());
+        }
+
+        // Save the product after clearing all collections
+        this.productRepository.save(product);
+
+        // Now delete the product
         this.productRepository.delete(product);
     }
 

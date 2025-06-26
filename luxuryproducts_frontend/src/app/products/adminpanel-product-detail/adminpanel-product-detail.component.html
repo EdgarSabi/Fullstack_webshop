@@ -1,10 +1,10 @@
 
 <article class="adminpanel_product_detail">
-
-
-
     <section class="product-carousel">
         <app-image-slider [images]="product()?.imageUrls || []"></app-image-slider>
+        <div class="back-button-container">
+            <button class="back-button" (click)="goBack()">← Go Back</button>
+        </div>
     </section>
     <section class="left-side">
         <h2>{{ product()?.name}}</h2>
