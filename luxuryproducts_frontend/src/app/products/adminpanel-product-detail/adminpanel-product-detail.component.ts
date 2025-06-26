@@ -6,6 +6,7 @@ import {CartService} from "../../services/cart.service";
 import {ActivatedRoute, RouterLink} from "@angular/router";
 import {Variant} from "../../models/variant";
 import {MatSnackBar, MatSnackBarModule} from "@angular/material/snack-bar";
+import {ImageSliderComponent} from '../image-slider/image-slider.component';
 
 @Component({
   selector: 'app-adminpanel-product-detail',
@@ -14,7 +15,8 @@ import {MatSnackBar, MatSnackBarModule} from "@angular/material/snack-bar";
         NgForOf,
         NgIf,
         RouterLink,
-        MatSnackBarModule
+        MatSnackBarModule,
+        ImageSliderComponent
     ],
   templateUrl: './adminpanel-product-detail.component.html',
   styleUrl: './adminpanel-product-detail.component.scss'

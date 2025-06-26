@@ -55,7 +55,8 @@ export class CartService {
     if (!savedVariantCart) return [];
     try {
       const parsed = JSON.parse(savedVariantCart) as CartItemVariant[];
-      return parsed.filter(item => item.variant && item.variant.variantId != null);
+      // Filter out any items with missing or invalid variants
+      return parsed.filter(item => item && item.variant && item.variant.variantId != null);
     } catch {
       return [];
     }
@@ -121,7 +122,9 @@ export class CartService {
   }
 
   public removeVariantFromCart(variantId: number) {
-    this.cartItemVariants.set(this.cartItemVariants().filter(itemVariant => itemVariant.variant.variantId !== variantId));
+    this.cartItemVariants.set(this.cartItemVariants().filter(itemVariant => 
+      itemVariant && itemVariant.variant && itemVariant.variant.variantId !== variantId
+    ));
   }
 
   public increaseQuantity(productId: number) {
@@ -137,7 +140,9 @@ export class CartService {
   public increaseVariantQuantity(variantId: number) {
     this.cartItemVariants.set(
         this.cartItemVariants().map(itemVariant =>
-            itemVariant.variant.variantId === variantId ? { ...itemVariant, quantity: itemVariant.quantity + 1 } : itemVariant
+            itemVariant && itemVariant.variant && itemVariant.variant.variantId === variantId 
+              ? { ...itemVariant, quantity: itemVariant.quantity + 1 } 
+              : itemVariant
         )
     );
   }
@@ -156,7 +161,7 @@ export class CartService {
     this.cartItemVariants.set(
         this.cartItemVariants()
             .map(itemVariant =>
-                itemVariant.variant.variantId === variantId
+                itemVariant && itemVariant.variant && itemVariant.variant.variantId === variantId
                     ? { ...itemVariant, quantity: itemVariant.quantity > 1 ? itemVariant.quantity - 1 : 1 }
                     : itemVariant
             )
@@ -165,8 +170,9 @@ export class CartService {
 
 
   public getCartCount() {
-    const cartItems = this.cartItems().reduce((total, item) => total + item.product.price * item.quantity,0)
-    const cartItemVariants = this.cartItemVariants().reduce((variantTotal, itemVariant) => variantTotal + itemVariant.variant.price * itemVariant.quantity,0)
+    const cartItems = this.cartItems().reduce((total, item) => total + item.product.price * item.quantity, 0);
+    const cartItemVariants = this.cartItemVariants().length > 0 ? 
+      this.cartItemVariants().reduce((variantTotal, itemVariant) => variantTotal + itemVariant.variant.price * itemVariant.quantity, 0) : 0;
     return cartItems + cartItemVariants;
   }
 
@@ -180,7 +186,11 @@ export class CartService {
 
 public createOrder(user: User) {
   console.log('Cart item variants before createOrder:', this.cartItemVariants());
-  console.log('Variant productId:', this.cartItemVariants()[0].variant.productId);
+
+  // Check if there are any variants in the cart before trying to access them
+  if (this.cartItemVariants().length > 0) {
+    console.log('Variant productId:', this.cartItemVariants()[0].variant.productId);
+  }
 
   const order: Order = {
     userId: user.userId!,
@@ -195,13 +205,13 @@ public createOrder(user: User) {
         subtotal: item.product.price * item.quantity,
         variantId: 0 // Default value for non-variant items
       })),
-      ...this.cartItemVariants().map((itemVariant) => ({
+      ...(this.cartItemVariants().length > 0 ? this.cartItemVariants().map((itemVariant) => ({
         orderItemId: itemVariant.id,
         productId: itemVariant.variant.productId!,
         variantId: itemVariant.variant.variantId!,
         quantity: itemVariant.quantity,
         subtotal: itemVariant.variant.price * itemVariant.quantity
-      }))
+      })) : [])
     ],
     appliedGiftcardCode: undefined,
     giftcardAmount: undefined,

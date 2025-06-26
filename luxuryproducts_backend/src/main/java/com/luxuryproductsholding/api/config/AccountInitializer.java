@@ -1,17 +1,12 @@
 package com.luxuryproductsholding.api.config;
 
-import com.luxuryproductsholding.api.dao.OrderDAO;
 import com.luxuryproductsholding.api.dao.UserRepository;
-import com.luxuryproductsholding.api.dto.OrderDTO;
-import com.luxuryproductsholding.api.dto.OrderItemDTO;
 import com.luxuryproductsholding.api.models.CustomUser;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import java.time.LocalDate;
-import java.util.List;
 
 @Configuration
 public class AccountInitializer {
