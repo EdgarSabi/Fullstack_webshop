@@ -1,0 +1,52 @@
+# docker-compose file for irdb
+# how to use psql from this:
+#
+# alias psql="docker exec -it $(docker ps | grep postgres | cut -d' ' -f1) psql -U postgres"
+#
+# or:
+#
+# alias psql="docker-compose exec postgres psql -U postgres
+#
+# This cannot be used with commandline redirection. In that case use different flags:
+# 
+# echo "CREATE DATABASE companydb" | docker-compose exec -T postgres psql -U postgres
+# docker-compose exec -T postgres psql -U postgres companydb < companydb.sql
+#
+
+
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: luxuryproducts
+      POSTGRES_USER: bobswebshop
+      POSTGRES_PASSWORD: ILovePuppies!
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./luxuryproducts_backend
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/luxuryproducts
+      SPRING_DATASOURCE_USERNAME: bobswebshop
+      SPRING_DATASOURCE_PASSWORD: ILovePuppies!
+
+  frontend:
+    build:
+      context: ./luxuryproducts_frontend 
+      dockerfile: docker/Dockerfile
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
