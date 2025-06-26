@@ -1,10 +1,15 @@
 import { Component } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import {RouterLink} from "@angular/router";
+import {TranslatePipe} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-special-product',
-  imports: [TranslatePipe],
+  imports: [
+    RouterLink,
+    TranslatePipe
+  ],
   templateUrl: './special-product.component.html',
+  standalone: true,
   styleUrl: './special-product.component.scss'
 })
 export class SpecialProductComponent {

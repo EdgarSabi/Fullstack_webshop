@@ -1,5 +1,5 @@
 import {Component, inject, OnInit} from '@angular/core';
-import {NgForOf, SlicePipe} from '@angular/common';
+import {SlicePipe} from '@angular/common';
 import {ProductService} from '../../services/product.service';
 import {ProductComponent} from '../product/product.component';
 import {TranslatePipe} from '@ngx-translate/core';

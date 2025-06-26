@@ -16,7 +16,6 @@ public class OrderDTO {
     @JsonAlias("user_id")
     public long userId;
 
-    // Default constructor for Jackson deserialization
     public OrderDTO() {}
 
     public OrderDTO(Double totalPrice, String date, String status, long userId,

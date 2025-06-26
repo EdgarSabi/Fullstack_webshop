@@ -4,41 +4,98 @@ import {ActivatedRoute} from '@angular/router';
 import {CartService} from '../../services/cart.service';
 import {ImageSliderComponent} from '../image-slider/image-slider.component';
 import {TranslatePipe} from '@ngx-translate/core';
+import {Variant} from "../../models/variant";
+import {VariantService} from "../../services/variant.service";
+import {CommonModule} from "@angular/common";
+import {MatSnackBar, MatSnackBarModule} from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-product-detail',
   imports: [
     ImageSliderComponent,
-    TranslatePipe
+    TranslatePipe,
+    CommonModule,
+    MatSnackBarModule
   ],
   templateUrl: './product-detail.component.html',
+  standalone: true,
   styleUrl: './product-detail.component.scss'
 })
 export class ProductDetailComponent implements OnInit {
 
   private productService = inject(ProductService);
+  private variantService = inject(VariantService);
   private cartService = inject(CartService);
 
   productId = signal<number | null>(null);
   private route = inject(ActivatedRoute);
   protected product = this.productService.getProduct();
 
-ngOnInit() {
-  this.route.paramMap.subscribe((params) => {
-    const productIdParam = params.get('id');
-    const parsedId = Number(productIdParam);
+  variantId = signal<number | null>(null);
+  protected variant = this.variantService.getVariant();
 
-    if (!isNaN(parsedId)) {
-      this.productId.set(parsedId);
-      this.productService.loadProductById(parsedId);
-    } else {
-      console.error('Ongeldige productId in route:', productIdParam);
+  constructor(private snackBar: MatSnackBar,) {
+  }
+
+
+  ngOnInit() {
+    this.route.paramMap.subscribe((params) => {
+      const id = params.get('id');
+
+      if (id) {
+        this.productId.set(+id);
+        this.productService.loadProductById(this.productId()!);
+
+        setTimeout(() => {
+          const prod = this.product();
+          if (prod && prod.variants) {
+            prod.variants.forEach(variant => {
+              if (!variant.productId) {
+                variant.productId = prod.productId; 
+              }
+            });
+          }
+        }, 100); // 100ms delay
+      } else {
+        console.error('Ongeldige productId in route:', id);
+      }
+    });
+  }
+
+
+
+  onSelectBuyVariantNow(variant: Variant): void {
+    if (!variant || variant.variantId == null) {
+      console.warn("Attempted to add an invalid variant to cart", variant);
+      return;
     }
-  });
-}
+
+
+    if (variant.productId == null && this.product() && this.product()!.productId != null) {
+      variant.productId = this.product()!.productId;
+    }
+
+    if(variant.productId == null) {
+      console.warn("Attempted to add an invalid variant to cart but productId was null", variant);
+      return;
+    }
+
+    this.cartService.addVariantToCart(variant);
+
+    this.snackBar.open(`Variant (SKU: ${variant.sku}) added to cart`, 'Close', {
+      duration: 3000, 
+      verticalPosition: 'top',
+      horizontalPosition: 'center',
+    });
+  }
 
   onSelectBuyNow(){
     this.cartService.addToCart(this.product()!);
+    this.snackBar.open(`${this.product()!.name} added to cart`, 'Close', {
+      duration: 3000, // auto-dismiss after 3 seconds
+      verticalPosition: 'top',
+      horizontalPosition: 'center',
+    });
   }
 
 

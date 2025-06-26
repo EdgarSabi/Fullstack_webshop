@@ -11,16 +11,12 @@
   </ul>
   <div class="search-bar">
     <input type="text" placeholder="{{ 'header.search-placeholder' | translate }}"   />
-<!--    @for(product of products(); track product.product_id){-->
-<!--      <a> {{product.name}} </a>-->
-<!--    }-->
-
     <button><i class="fas fa-search"></i></button>
   </div>
 
   <app-switch-language></app-switch-language>
   <div class="header-actions">
-    <button *ngIf="isLoggedIn && isAdmin" class="icon-btn" routerLink="/admin">  <i class="fas fa-user-shield"></i></button>
+    <button *ngIf="isAdmin" class="icon-btn" routerLink="/adminpanel">  <i class="fas fa-user-shield"></i></button>
     <button class="icon-btn" (click)="onUserClick()"><i class="fas fa-user"></i></button>
     <button class="icon-btn" routerLink="/cart"><i class="fas fa-shopping-cart"></i></button>
   </div>

@@ -8,9 +8,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class UsedGiftcardService {
-  private apiUrl = environment.apiUrl; 
-  private readonly usedGiftcardUrl = `${this.apiUrl}/used-giftcards`;
-
+  private apiUrl = environment.apiUrl;
 
   constructor(private http: HttpClient) {}
 

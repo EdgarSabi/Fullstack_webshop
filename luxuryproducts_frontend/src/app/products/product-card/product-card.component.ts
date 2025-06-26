@@ -1,6 +1,4 @@
-import {Component, inject, Input} from '@angular/core';
-import {ProductService} from '../../services/product.service';
-import {Product} from '../../models/product';
+import {Component} from '@angular/core';
 
 @Component({
   selector: 'app-product-card',

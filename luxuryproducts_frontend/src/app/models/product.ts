@@ -2,9 +2,10 @@ import {ProductCategory} from './productCategory';
 import {ProductSpecifications} from './productSpecifications';
 import {OrderItem} from './orderItem';
 import {ImageUrl} from './imageUrl';
+import {Variant} from "./variant";
 
 export interface Product{
-  id?: number;
+  productId?: number;
   name: string;
   manufacturer_code: string;
   price: number;
@@ -15,9 +16,9 @@ export interface Product{
   productCategory?: ProductCategory;
   productSpecifications?: ProductSpecifications[];
   orderItems?: OrderItem[];
+  variants?: Variant[];
   imageUrls?: ImageUrl[];
-  isGiftcard?: boolean;
-  // Additional properties for form handling
+  giftcard: boolean;
   categoryId?: number;
   productSpecificationsDTO?: any[];
   imageUrlDTO?: any[];

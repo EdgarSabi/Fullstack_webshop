@@ -6,30 +6,38 @@ import { HttpClient } from "@angular/common/http";
 import { User } from "../models/customUser";
 import { OrderService } from "./order.service";
 import { environment } from "../../environments/environment";
-import { BehaviorSubject, catchError, switchMap, tap, throwError, forkJoin, Observable, of } from "rxjs";
-import { CustomUserService } from "./customUser.service.";
+import { BehaviorSubject, switchMap, throwError, forkJoin, Observable, of } from "rxjs";
 import { GiftcardService } from "./giftcard.service";
 import { AppliedGiftcard } from "../models/applied-giftcard";
+import {CartItemVariant} from "../models/cartItemVariant";
+import {Variant} from "../models/variant";
 
 @Injectable({
   providedIn: "root",
 })
 export class CartService {
   private cartItems = signal<CartItem[]>(this.loadCartFromLocalStorage());
+  private cartItemVariants = signal<CartItemVariant[]>(this.loadVariantCartFromLocalStorage());
   private orderService = inject(OrderService);
   private httpClient = inject(HttpClient);
-  private customUserService = inject(CustomUserService);
   private appliedGiftcards = signal<AppliedGiftcard[]>([]);
   private giftcardDiscount = signal<number>(0);
   private giftcardService = inject(GiftcardService);
   private appliedGiftcardsSubject = new BehaviorSubject<AppliedGiftcard[]>([]);
-  public appliedGiftcards$ = this.appliedGiftcardsSubject.asObservable();
 
   constructor() {
     effect(() => {
       this.saveCartToLocalStorage(this.cartItems());
     });
+    effect(() => {
+      this.saveVariantCartToLocalStorage(this.cartItemVariants());
+    });
     this.loadGiftcardsFromLocalStorage();
+    this.loadVariantCartFromLocalStorage();
+  }
+
+  public getVariantCartItems(){
+    return this.cartItemVariants.asReadonly();
   }
 
   loadGiftcardsFromLocalStorage() {
@@ -42,9 +50,20 @@ export class CartService {
     }
   }
 
+  public loadVariantCartFromLocalStorage(): CartItemVariant[] {
+    const savedVariantCart = localStorage.getItem('variantcart');
+    if (!savedVariantCart) return [];
+    try {
+      const parsed = JSON.parse(savedVariantCart) as CartItemVariant[];
+      return parsed.filter(item => item.variant && item.variant.variantId != null);
+    } catch {
+      return [];
+    }
+  }
+
   private updateGiftcardDiscount() {
     const totalDiscount = this.appliedGiftcards().reduce(
-      (sum, giftcard) => sum + giftcard.currentBalance, 
+      (sum, giftcard) => sum + giftcard.currentBalance,
       0
     );
     this.giftcardDiscount.set(totalDiscount);
@@ -62,7 +81,7 @@ export class CartService {
   public addToCart(product: Product) {
     const updateCart = [...this.cartItems()];
     const existingItem = updateCart.find(
-      (item) => item.product.id === product.id
+      (item) => item.product.productId === product.productId
     );
 
     if (existingItem) {
@@ -73,56 +92,117 @@ export class CartService {
     this.cartItems.set(updateCart);
   }
 
+  public addVariantToCart(variant: Variant) {
+    if (!variant || variant.variantId == null) {
+      console.warn("Cannot add to cart: variant is null or missing ID", variant);
+      return;
+    }
+
+    const updateVariantCart = [...this.cartItemVariants()];
+
+    const existingItemVariant = updateVariantCart.find(
+        itemVariant => itemVariant.variant && itemVariant.variant.variantId === variant.variantId
+    );
+
+
+    if (existingItemVariant) {
+      existingItemVariant.quantity += 1;
+    } else {
+      updateVariantCart.push({ id: Date.now(), variant, quantity: 1 });
+    }
+
+    this.cartItemVariants.set(updateVariantCart);
+  }
+
   public removeFromCart(productId: number) {
     this.cartItems.set(
-      this.cartItems().filter((item) => item.product.id !== productId)
+      this.cartItems().filter((item) => item.product.productId !== productId)
     );
+  }
+
+  public removeVariantFromCart(variantId: number) {
+    this.cartItemVariants.set(this.cartItemVariants().filter(itemVariant => itemVariant.variant.variantId !== variantId));
   }
 
   public increaseQuantity(productId: number) {
     this.cartItems.set(
       this.cartItems().map((item) =>
-        item.product.id === productId
+        item.product.productId === productId
           ? { ...item, quantity: item.quantity + 1 }
           : item
       )
     );
   }
 
+  public increaseVariantQuantity(variantId: number) {
+    this.cartItemVariants.set(
+        this.cartItemVariants().map(itemVariant =>
+            itemVariant.variant.variantId === variantId ? { ...itemVariant, quantity: itemVariant.quantity + 1 } : itemVariant
+        )
+    );
+  }
+
   public decreaseQuantity(productId: number) {
     this.cartItems.set(
       this.cartItems().map((item) =>
-        item.product.id === productId
+        item.product.productId === productId
           ? { ...item, quantity: item.quantity > 1 ? item.quantity - 1 : 1 }
           : item
       )
     );
   }
 
-  public getCartCount() {
-    return this.cartItems().reduce(
-      (total, item) => total + item.product.price * item.quantity,
-      0
+  public decreaseVariantQuantity(variantId: number) {
+    this.cartItemVariants.set(
+        this.cartItemVariants()
+            .map(itemVariant =>
+                itemVariant.variant.variantId === variantId
+                    ? { ...itemVariant, quantity: itemVariant.quantity > 1 ? itemVariant.quantity - 1 : 1 }
+                    : itemVariant
+            )
     );
   }
 
+
+  public getCartCount() {
+    const cartItems = this.cartItems().reduce((total, item) => total + item.product.price * item.quantity,0)
+    const cartItemVariants = this.cartItemVariants().reduce((variantTotal, itemVariant) => variantTotal + itemVariant.variant.price * itemVariant.quantity,0)
+    return cartItems + cartItemVariants;
+  }
+
+
   public clearCart() {
     this.cartItems.set([]);
-    localStorage.removeItem("cart");
+    this.cartItemVariants.set([]);
+    localStorage.removeItem('cart');
+    localStorage.removeItem('variantcart');
   }
 
 public createOrder(user: User) {
+  console.log('Cart item variants before createOrder:', this.cartItemVariants());
+  console.log('Variant productId:', this.cartItemVariants()[0].variant.productId);
+
   const order: Order = {
     userId: user.userId!,
     totalPrice: this.getFinalTotal(),
     date: new Date().toISOString(),
     status: "Pending",
-    orderItems: this.cartItems().map((item) => ({
-      orderItemId: item.id,
-      productId: item.product.id!,
-      quantity: item.quantity,
-      subtotal: item.product.price * item.quantity,
-    })),
+    orderItems: [
+      ...this.cartItems().map((item) => ({
+        orderItemId: item.id,
+        productId: item.product.productId!,
+        quantity: item.quantity,
+        subtotal: item.product.price * item.quantity,
+        variantId: 0 // Default value for non-variant items
+      })),
+      ...this.cartItemVariants().map((itemVariant) => ({
+        orderItemId: itemVariant.id,
+        productId: itemVariant.variant.productId!,
+        variantId: itemVariant.variant.variantId!,
+        quantity: itemVariant.quantity,
+        subtotal: itemVariant.variant.price * itemVariant.quantity
+      }))
+    ],
     appliedGiftcardCode: undefined,
     giftcardAmount: undefined,
     usedGiftcards: this.appliedGiftcards().map(giftcard => ({
@@ -131,11 +211,13 @@ public createOrder(user: User) {
     }))
   };
 
+  console.log(order);
+
     console.log(`Applied Giftcards: ${this.appliedGiftcards().map(g => g.code).join(', ')}`);
     console.log(`Total giftcard discount: ${this.giftcardDiscount()}`);
 
     if (this.appliedGiftcards().length > 0) {
-      const giftcardUpdates = this.appliedGiftcards().map(giftcard => 
+      const giftcardUpdates = this.appliedGiftcards().map(giftcard =>
         this.giftcardService.getGiftcardBalance(giftcard.code).pipe(
           switchMap(balance => {
             console.log(`Giftcard with code: ${giftcard.code} has an existing balance of: ${balance}`);
@@ -187,6 +269,10 @@ public createOrder(user: User) {
     localStorage.setItem("cart", JSON.stringify(cart));
   }
 
+  private saveVariantCartToLocalStorage(variantcart: CartItemVariant[]) {
+    localStorage.setItem('variantcart', JSON.stringify(variantcart));
+  }
+
   public getAppliedGiftcards() {
     return this.appliedGiftcards.asReadonly();
   }
@@ -202,7 +288,7 @@ public createOrder(user: User) {
   public applyGiftcardBalance(code: string, balance: number) {
     const currentGiftcards = [...this.appliedGiftcards()];
     const existingIndex = currentGiftcards.findIndex(g => g.code === code);
-    
+
     if (existingIndex >= 0) {
       currentGiftcards[existingIndex] = { 
         ...currentGiftcards[existingIndex], 
@@ -211,7 +297,7 @@ public createOrder(user: User) {
     } else {
       currentGiftcards.push({ code, currentBalance: balance });
     }
-    
+
     this.appliedGiftcards.set(currentGiftcards);
     this.appliedGiftcardsSubject.next(currentGiftcards);
     this.updateGiftcardDiscount();
@@ -222,14 +308,14 @@ public createOrder(user: User) {
     if (this.appliedGiftcards().some(g => g.code === code)) {
       return throwError(() => new Error("This gift card is already applied"));
     }
-    
+
     return this.giftcardService.getGiftcardBalance(code).pipe(
       switchMap((balanceResponse: number) => {
         const currentTotal = this.getCartCount() - this.giftcardDiscount();
         const amountToApply = Math.min(balanceResponse, currentTotal);
-        
+
         this.applyGiftcardBalance(code, amountToApply);
-        
+
         return of({ success: true, message: `Gift card applied with amount: $${amountToApply}` });
       })
     );

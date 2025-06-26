@@ -15,12 +15,45 @@
     <p>{{ 'product-detail.brand' | translate }}: {{ product()?.brand }}</p>
     <p>{{ 'product-detail.warranty' | translate }}: {{ product()?.warranty }}</p>
   </div>
-  <section class="prica-and-button">
+
+  <section *ngIf="!product()?.giftcard">
+      <h4>{{ 'product-detail.variants' | translate }}:</h4>
+      <br>
+      <hr>
+      <br>
+      <ul class="variant_list" *ngIf="product()?.variants?.length">
+          <li class="variant_list_item" *ngFor="let variant of product()?.variants">
+              <button class="variant_button" (click)="onSelectBuyVariantNow(variant)">
+                  <strong>SKU:</strong> {{ variant.sku }}<br>
+                  <strong>{{ 'product-detail.price' | translate }}:</strong> €{{ variant.price }} {{ variant.currency }}<br>
+                  <strong>{{ 'product-detail.stock' | translate }}:</strong> {{ variant.stock }}<br>
+                  <br>
+                  <strong>{{ 'product-detail.attributes' | translate }}:</strong>
+                  <ul class="attribute_list" *ngIf="variant.attributes">
+                      <li class="attribute_list_item" *ngFor="let attr of variant.attributes | keyvalue">
+                          {{ attr.key }}: {{ attr.value }}
+                      </li>
+                  </ul>
+                  <br>
+                  <hr>
+                  <strong>{{ 'product-detail.add-to-cart' | translate }}</strong>
+                  <hr>
+                  <br>
+              </button>
+              <br>
+          </li>
+      </ul>
+      <br>
+      <hr>
+      <br>
+  </section>
+
+  <section *ngIf="product()?.giftcard" class="prica-and-button">
   <p>{{ 'product-detail.price' | translate }}: €{{ product()?.price }}</p>
     <button class="buy-now" (click)="onSelectBuyNow()">{{ 'product-detail.add-to-cart' | translate }}</button>
   </section>
 
-    <div class="specifications">
+    <div *ngIf="product()?.giftcard" class="specifications">
     <h3>{{ 'product-detail.specifications' | translate }}</h3>
     <ul>
       @for(sep of product()?.productSpecifications; track sep.id) {

@@ -35,7 +35,8 @@
     "gift-card-discount": "Cadeaubon korting",
     "final-total": "Eindtotaal",
     "remove-all-items": "Alle items verwijderen",
-    "checkout": "Afrekenen"
+    "checkout": "Afrekenen",
+    "pay": "Betalen"
   },
   "product-detail": {
     "description": "Beschrijving",
@@ -43,7 +44,10 @@
     "warranty": "Garantie",
     "price": "Prijs",
     "add-to-cart": "Toevoegen aan winkelwagen",
-    "specifications": "Specificaties"
+    "specifications": "Specificaties",
+    "variants": "Varianten",
+    "stock": "Voorraad",
+    "attributes": "Kenmerken"
   },
   "login": {
     "title": "Inloggen",
@@ -67,8 +71,8 @@
     "phone-number": "Telefoonnummer",
     "email": "E-mail",
     "password": "Wachtwoord",
-    "required": "verplicht",
-    "optional": "optioneel",
+    "required": "Verplicht",
+    "optional": "Optioneel",
     "submit": "Versturen",
     "correct": "Correct",
     "validation": {
@@ -104,10 +108,44 @@
     "inactive": "Inactief",
     "original": "Origineel",
     "current": "Huidig",
-    "expires": "Verloopt op"
+    "expires": "Verloopt op",
+    "adminpanel": "Admin Paneel"
   },
   "product": {
     "price": "Prijs",
-    "buy-now": "Nu kopen"
+    "buy-now": "Nu kopen",
+    "update": "Bewerken"
+  },
+  "create-giftcard": {
+    "title": "Cadeaubon Aanmaken",
+    "name": "Naam",
+    "description": "Beschrijving",
+    "price": "Prijs",
+    "brand": "Merk",
+    "warranty": "Garantie",
+    "amount": "Aantal",
+    "image-url": "Afbeelding URL",
+    "cancel": "Annuleren",
+    "creating": "Aanmaken...",
+    "create": "Cadeaubon Aanmaken",
+    "success": "Cadeaubon succesvol aangemaakt! Je kunt er nog een maken of klik ergens buiten dit venster om terug te gaan naar de productenlijst.",
+    "validation": {
+      "name-required": "Naam is verplicht",
+      "description-required": "Beschrijving is verplicht",
+      "price-required": "Prijs is verplicht",
+      "price-min": "Prijs moet groter zijn dan 0",
+      "brand-required": "Merk is verplicht",
+      "amount-required": "Aantal is verplicht",
+      "amount-min": "Aantal moet minimaal 1 zijn",
+      "correct-format": "Correct formaat"
+    }
+  },
+  "create-product": {
+  "title": "Product Toevoegen"
+  },
+    "popup": {
+    "cart-added": "toegevoegd aan winkelwagen",
+    "close": "Sluiten"
   }
+  
 }

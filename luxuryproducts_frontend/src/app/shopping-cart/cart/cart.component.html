@@ -2,12 +2,20 @@
   <h2><i class="fas fa-shopping-cart"></i> {{ 'shopping-cart.title' | translate }}</h2>
 
   <ul class="items-container">
-    @for(item of cartItems(); track item.product.id){
+    @for(item of cartItems(); track item.product.productId){
     <li>
       <app-cart-item [item]="item"></app-cart-item>
     </li>
     }
   </ul>
+
+    <ul class="item-variants-container">
+        @for(itemVariant of cartItemVariants(); track itemVariant.variant.variantId){
+            <li>
+                <app-cart-item-variant [itemVariant]="itemVariant"></app-cart-item-variant>
+            </li>
+        }
+    </ul>
 
   <div class="giftcard-section" *ngIf="totalPrice() > 0">
     <h3>{{ 'shopping-cart.apply-gift-cards' | translate }}</h3>
@@ -48,12 +56,12 @@
   </div>
 
   <div class="cart-total">
-    <strong>{{ 'shopping-cart.total' | translate }}: ${{ totalPrice() }}</strong>
-    <div class="subtotal">{{ 'shopping-cart.subtotal' | translate }}: ${{ totalPrice() }}</div>
+    <strong>{{ 'shopping-cart.total' | translate }}: €{{ totalPrice() }}</strong>
+    <div class="subtotal">{{ 'shopping-cart.subtotal' | translate }}: €{{ totalPrice() }}</div>
     @if (giftcardDiscount() > 0) {
-    <div class="discount">{{ 'shopping-cart.gift-card-discount' | translate }}: -${{ giftcardDiscount() }}</div>
+    <div class="discount">{{ 'shopping-cart.gift-card-discount' | translate }}: -€{{ giftcardDiscount() }}</div>
     }
-    <strong>{{ 'shopping-cart.final-total' | translate }}: ${{ finalTotal() }}</strong>
+    <strong>{{ 'shopping-cart.final-total' | translate }}: €{{ finalTotal() }}</strong>
 
     <section class="cart-action-btns">
       <button class="remove-items-btn" (click)="removeAllItemsFromCart()">

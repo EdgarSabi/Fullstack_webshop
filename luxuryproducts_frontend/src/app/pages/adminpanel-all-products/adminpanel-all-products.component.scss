@@ -1,0 +1,86 @@
+
+.adminpanel_all_products {
+  display: flex;
+  flex-wrap: wrap;
+  background: #f9f9f9;
+  padding: 30px;
+  border-radius: 20px;
+  margin: 10px 20px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+
+  h2 {
+    text-align: start;
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 20px;
+    margin-top: 0;
+  }
+
+  .action-buttons {
+    display: flex;
+    margin-bottom: 20px;
+    width: 100%;
+  }
+
+  .products-container {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 1rem 0;
+    padding: 0;
+    gap: 1rem;
+
+    li {
+      width: calc(25% - 20px);
+      margin-bottom: 20px;
+    }
+  }
+
+  .btn--create {
+    background-color: #40a600;
+    color: white;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+    letter-spacing: 0.5px;
+    min-width: 120px;
+
+    &:hover {
+      background-color: #408c00;
+      box-shadow: 0 6px 14px rgba(26, 61, 94, 0.3);
+      transform: translateY(-1px);
+    }
+  }
+
+
+  @media (max-width: 1024px) {
+    .products-container li {
+      width: calc(33.33% - 20px);
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: 15px;
+
+    .products-container li {
+      width: calc(50% - 20px);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .products-container li {
+      width: 100%;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+    }
+  }
+}

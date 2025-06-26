@@ -9,14 +9,17 @@ import { Router, RouterLink } from "@angular/router";
 import { LoginService } from "../services/login.service";
 import { CustomUserService } from "../services/customUser.service.";
 import { CartService } from "../services/cart.service";
-import { User } from "../models/customUser";
 import { forkJoin, of } from "rxjs";
 import { catchError } from "rxjs/operators";
+import { TranslateModule } from "@ngx-translate/core";
+import {MatSnackBar, MatSnackBarModule} from "@angular/material/snack-bar";
+
 
 @Component({
   selector: "app-checkout",
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, TranslateModule, MatSnackBarModule],
   templateUrl: "./checkout.component.html",
+  standalone: true,
   styleUrl: "./checkout.component.scss",
 })
 export class CheckoutComponent implements OnInit {
@@ -28,6 +31,9 @@ export class CheckoutComponent implements OnInit {
   error = signal("");
   protected loginRequest = false;
   private destroyRef = inject(DestroyRef);
+
+  constructor(private snackBar: MatSnackBar,) {
+  }
 
   protected checkoutForm = new FormGroup({
     firstName: new FormControl("", [
@@ -119,6 +125,14 @@ export class CheckoutComponent implements OnInit {
               forkJoin(giftcardObservables).subscribe({
                 next: () => {
                   this.cartService.createOrder(user);
+
+                  //alert possible after running "ng add @angular/material" in the frontend terminal and choosing azure/blue theme
+                  //(this last part is optional, but since this was chosen for original install, this would be better for consistency)
+                  this.snackBar.open(`Order placed`, 'Close', {
+                    duration: 3000, // auto-dismiss after 3 seconds
+                    verticalPosition: 'top',
+                    horizontalPosition: 'center',
+                  });
                   this.router.navigate([`userProfile/${userEmail}`]);
                 },
                 error: (err) => {
@@ -128,6 +142,14 @@ export class CheckoutComponent implements OnInit {
               });
             } else {
               this.cartService.createOrder(user);
+
+              //alert possible after running "ng add @angular/material" in the frontend terminal and choosing azure/blue theme
+              //(this last part is optional, but since this was chosen for original install, this would be better for consistency)
+              this.snackBar.open(`Order placed`, 'Close', {
+                duration: 3000, // auto-dismiss after 3 seconds
+                verticalPosition: 'top',
+                horizontalPosition: 'center',
+              });
               this.router.navigate([`userProfile/${userEmail}`]);
             }
           },

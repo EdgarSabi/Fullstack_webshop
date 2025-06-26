@@ -2,73 +2,146 @@
   <section class="container-leftside">
     <div class="user-card">
       <h2>{{ userInfo()?.firstName }} {{ userInfo()?.lastName }}</h2>
-      <!--      <p><strong>Name:</strong> {{ userInfo()?.firstName }} {{ userInfo()?.lastName }}</p>-->
       <div class="user-info">
-        <p><strong>{{ 'user-profile.date-of-birth' | translate }}:</strong> {{ userInfo()?.dateOfBirth }}</p>
-        <p><strong>{{ 'user-profile.email' | translate }}:</strong> {{ userInfo()?.email }}</p>
-        <p><strong>{{ 'user-profile.phone' | translate }}:</strong> {{ userInfo()?.phoneNumber }}</p>
-        <p><strong>{{ 'user-profile.address' | translate }}:</strong> {{ userInfo()?.address }}</p>
-        <p><strong>{{ 'user-profile.house-number' | translate }}:</strong> {{ userInfo()?.houseNumber }}</p>
-        <p><strong>{{ 'user-profile.postcode' | translate }}:</strong> {{ userInfo()?.postcode }}</p>
-        <button type="button" class="logout-button" (click)="onLogout()">
-          {{ 'user-profile.logout' | translate }}
+        <p>
+          <strong>{{ "user-profile.date-of-birth" | translate }}:</strong>
+          {{ userInfo()?.dateOfBirth }}
+        </p>
+        <p>
+          <strong>{{ "user-profile.email" | translate }}:</strong>
+          {{ userInfo()?.email }}
+        </p>
+        <p>
+          <strong>{{ "user-profile.phone" | translate }}:</strong>
+          {{ userInfo()?.phoneNumber }}
+        </p>
+        <p>
+          <strong>{{ "user-profile.address" | translate }}:</strong>
+          {{ userInfo()?.address }}
+        </p>
+        <p>
+          <strong>{{ "user-profile.house-number" | translate }}:</strong>
+          {{ userInfo()?.houseNumber }}
+        </p>
+        <p>
+          <strong>{{ "user-profile.postcode" | translate }}:</strong>
+          {{ userInfo()?.postcode }}
+        </p>
+        <button class="btn btn--danger" (click)="onLogout()">
+          {{ "user-profile.logout" | translate }}
+        </button>
+
+        <button
+          class="btn btn--accent"
+          *ngIf="userIsAdmin"
+          (click)="navigateToAdminpanel()"
+        >
+          {{ "user-profile.adminpanel" | translate }}
         </button>
       </div>
     </div>
   </section>
 
   <section class="container-rightside">
-    <h3>{{ 'user-profile.order-history' | translate }}</h3>
+    <h3>{{ "user-profile.order-history" | translate }}</h3>
     <div class="order-history">
       <ul class="order">
         @for(order of usersOrders(); track order.orderId){
         <li>
           <p class="order-info">
-            <strong><span>{{ 'user-profile.order-id' | translate }}: {{ order.orderId }}</span></strong>
-            <span>{{ 'user-profile.date' | translate }}: {{ formatOrderDate(order.date) }}</span>
-            <strong><span>{{ 'user-profile.total' | translate }}: ${{ order.totalPrice }} </span></strong>
+            <strong
+              ><span
+                >{{ "user-profile.order-id" | translate }}:
+                {{ order.orderId }}</span
+              ></strong
+            >
+            <span
+              >{{ "user-profile.date" | translate }}:
+              {{ formatOrderDate(order.date) }}</span
+            >
+            <strong
+              ><span
+                >{{ "user-profile.total" | translate }}: €{{ order.totalPrice }}
+              </span></strong
+            >
           </p>
+
           <ul class="order-item">
             @for( orderItem of order.orderItems; track orderItem.orderItemId){
             <li>
-              {{ orderItem.product?.name }} - {{ 'user-profile.quantity' | translate }}:
-              {{ orderItem.quantity }} - {{ 'user-profile.price' | translate }}: ${{ orderItem.subtotal }}
-              @if (order.usedGiftcards && order.usedGiftcards.length > 0) {
-              <ul class="used-giftcards">
-                @for (gc of order.usedGiftcards; track gc.giftcardCode) {
-                <li>
-                  {{ 'user-profile.amount-paid-giftcard' | translate }}:<strong> ${{ gc.amountUsed }}</strong>
-                </li>
-                }
-              </ul>
-              }
+              {{ orderItem.product?.name }} -
+              {{ "user-profile.quantity" | translate }}:
+              {{ orderItem.quantity }} - {{ "user-profile.price" | translate }}:
+              €{{ orderItem.subtotal }}
             </li>
             }
           </ul>
+
+          <!-- GIFT CARDS: Toon dit slechts één keer per order -->
+          @if (order.usedGiftcards && order.usedGiftcards.length > 0) {
+          <ul class="used-giftcards">
+            @for (gc of order.usedGiftcards; track gc.giftcardCode) {
+            <li>
+              {{ "user-profile.amount-paid-giftcard" | translate }}:
+              <strong>€{{ gc.amountUsed }}</strong>
+            </li>
+            }
+          </ul>
+          }
+
+          <ul class="order-item">
+            <li
+              *ngFor="
+                let orderItemVariant of order.orderItemVariants;
+                trackBy: trackByOrderItemId
+              "
+            >
+              {{ orderItemVariant.variant?.sku }} -
+              {{ "user-profile.quantity" | translate }}:
+              {{ orderItemVariant.quantity }} -
+              {{ "user-profile.price" | translate }}: €{{
+                orderItemVariant.subtotal
+              }}
+            </li>
+          </ul>
         </li>
+        <hr />
         }
       </ul>
     </div>
-    <h3>{{ 'user-profile.my-giftcards' | translate }}</h3>
+    <h3>{{ "user-profile.my-giftcards" | translate }}</h3>
     <div class="giftcards-section">
       <div class="giftcards-grid">
         @if (activeTab === 'purchased') { @if (!purchasedGiftcards().length) {
-        <p class="no-cards">{{ 'user-profile.no-giftcards' | translate }}</p>
+        <p class="no-cards">{{ "user-profile.no-giftcards" | translate }}</p>
         } @else { @for (card of purchasedGiftcards(); track card.id) {
         <div class="giftcard-item">
           <div class="card-header">
             <span class="code">{{ card.code }}</span>
             <span class="status" [class.active]="card.active">
-              {{ card.active ? ('user-profile.active' | translate) : ('user-profile.inactive' | translate) }}
+              {{
+                card.active
+                  ? ("user-profile.active" | translate)
+                  : ("user-profile.inactive" | translate)
+              }}
             </span>
           </div>
           <div class="card-body">
             <p class="amount">
-              <span>{{ 'user-profile.original' | translate }}: ${{ card.originalAmount }}</span>
-              <span>{{ 'user-profile.current' | translate }}: ${{ card.currentBalance }}</span>
+              <span
+                >{{ "user-profile.original" | translate }}: €{{
+                  card.originalAmount
+                }}</span
+              >
+              <span
+                >{{ "user-profile.current" | translate }}: €{{
+                  card.currentBalance
+                }}</span
+              >
             </p>
             <p class="expiry">
-              {{ 'user-profile.expires' | translate }}: {{ formatExpiryDate(card.expiryDate) }}
+              {{ "user-profile.expires" | translate }}:
+              {{ formatExpiryDate(card.expiryDate) }}
             </p>
           </div>
         </div>

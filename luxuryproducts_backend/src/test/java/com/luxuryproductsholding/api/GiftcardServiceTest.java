@@ -42,7 +42,7 @@ public class GiftcardServiceTest {
         user = new CustomUser();
         user.setUserId(1L);
         product = new Product();
-        product.setId(1L);
+        product.setProductId(1L);
         product.setName("Test Product");
         orderItem = new OrderItem();
     }
@@ -90,7 +90,7 @@ public class GiftcardServiceTest {
         mockUser.setUserId(1L);
 
         Product mockProduct = new Product();
-        mockProduct.setId(1L);
+        mockProduct.setProductId(1L);
 
         when(userRepository.findById(1L)).thenReturn(Optional.of(mockUser));
         when(productRepository.findById(1L)).thenReturn(Optional.of(mockProduct));

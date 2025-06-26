@@ -2,7 +2,7 @@ import { inject, Injectable, signal } from "@angular/core";
 import { Product } from "../models/product";
 import { HttpClient } from "@angular/common/http";
 import { environment } from "../../environments/environment";
-import { Observable, tap, catchError } from "rxjs";
+import { Observable, tap } from "rxjs";
 
 @Injectable({
   providedIn: "root",
@@ -13,7 +13,12 @@ export class ProductService {
   private product = signal<Product | null>(null);
   private apiUrl = environment.apiUrl;
 
-  private productUrl = `${this.apiUrl}/products`;
+  private _productIdForUpdating = signal<number>(0);
+
+  private _productsEndpoint: string = environment.apiUrl + "/products";
+
+  constructor(private http: HttpClient) {
+  }
 
   public getProducts() {
     return this.products.asReadonly();
@@ -27,16 +32,22 @@ export class ProductService {
       .get<Product>(environment.apiUrl + `/products/${id}`)
       .subscribe({
         next: (data) => this.product.set(data),
-        error: (err) => console.error("Error loading product:", err),
+        error: (err) => console.error('Error loading product:', err)
       });
   }
 
+  public getProductById(id: number): Observable<Product> {
+    return this.http.get<Product>(`${this._productsEndpoint}/${id}`);
+  }
+
   public loadProducts() {
-    this.httpClient.get<Product[]>(environment.apiUrl + "/products").subscribe({
-      next: (responseData) => {
-        this.products.set(responseData);
-      },
-    });
+    this.httpClient.get<Product[]>(
+      environment.apiUrl +'/products',
+    ).subscribe({
+        next: (responseData) => {
+          this.products.set(responseData);
+        }
+      });
   }
 
   public searchProducts(query: string): Observable<Product[]> {
@@ -50,109 +61,27 @@ export class ProductService {
       );
   }
 
-  public createProduct(product: Product): Observable<any> {
-    const productUrl = `${this.productUrl}/create`;
 
-    const productToSend = {
-      name: product.name,
-      manufacturer_code: product.manufacturer_code,
-      price: product.price,
-      description: product.description,
-      brand: product.brand,
-      warranty: product.warranty,
-      amount: product.amount,
-      categoryId: product.categoryId,
-      isGiftcard: product.isGiftcard,
-      productSpecificationsDTO:
-        Array.isArray(product.productSpecificationsDTO) &&
-        product.productSpecificationsDTO.length > 0
-          ? product.productSpecificationsDTO
-          : null,
-      imageUrlDTO:
-        Array.isArray(product.imageUrlDTO) && product.imageUrlDTO.length > 0
-          ? product.imageUrlDTO
-          : null,
-    };
+    public createProduct(product: Product): Observable<any> {
+        return this.http.post<Product>(this._productsEndpoint + '/create', product);
+    }
 
-    return new Observable((observer) => {
-      this.httpClient
-        .post<any>(productUrl, productToSend, {
-          observe: "response",
-          headers: { "Content-Type": "application/json" },
-        })
-        .subscribe({
-          next: (response) => {
-            observer.next(response.body);
-            observer.complete();
-          },
-          error: (error) => {
-            console.error("ProductService: Message", error.message);
-          },
-        });
-    });
-  }
+    public updateProductById(id: number, product: Product): Observable<Product> {
+        return this.http.put<Product>(`${this._productsEndpoint}/update/${id}`, product);
+    }
 
-  public updateProduct(id: number, product: Product): Observable<any> {
-    const productUrl = `${this.productUrl}/${id}`;
-    const productToSend = {
-      name: product.name,
-      manufacturer_code: product.manufacturer_code,
-      price: product.price,
-      description: product.description,
-      brand: product.brand,
-      warranty: product.warranty,
-      amount: product.amount,
-      categoryId: product.categoryId,
-      isGiftcard: product.isGiftcard,
-      productSpecificationsDTO:
-        Array.isArray(product.productSpecificationsDTO) &&
-        product.productSpecificationsDTO.length > 0
-          ? product.productSpecificationsDTO
-          : null,
-      imageUrlDTO:
-        Array.isArray(product.imageUrlDTO) && product.imageUrlDTO.length > 0
-          ? product.imageUrlDTO
-          : null,
-    };
+    public deleteProductById(id: number): Observable<Product> {
+        console.log("product with this id will be sent to the backend" + id);
+        return this.http.delete<Product>(`${this._productsEndpoint}/${id}`);
+    }
 
-    return new Observable((observer) => {
-      this.httpClient
-        .put<any>(productUrl, productToSend, {
-          observe: "response",
-          headers: { "Content-Type": "application/json" },
-        })
-        .subscribe({
-          next: (response) => {
-            observer.next(response.body);
-            observer.complete();
-          },
-          error: (error) => {
-            console.error("ProductService: Message", error.message);
-          },
-        });
-    });
-  }
+    updateProductIdForUpdating(productIdForUpdatingValue: number) {
+        this._productIdForUpdating.set(productIdForUpdatingValue);
+        console.log("This is the current productId that's going to be updated: " + this._productIdForUpdating);
+    }
 
-  public deleteProduct(id: number): Observable<any> {
-    const productUrl = `${this.productUrl}/${id}`;
-
-    return new Observable((observer) => {
-      this.httpClient
-        .delete<any>(productUrl, {
-          observe: "response",
-          headers: { "Content-Type": "application/json" },
-        })
-        .subscribe({
-          next: (response) => {
-            observer.next(response.body);
-            observer.complete();
-          },
-          error: (error) => {
-            console.error("ProductService: Error response", error);
-          },
-        });
-    });
-  }
-
+    getCurrentProductIdForUpdating(): number {
+        return this._productIdForUpdating();
+    }
 
 }

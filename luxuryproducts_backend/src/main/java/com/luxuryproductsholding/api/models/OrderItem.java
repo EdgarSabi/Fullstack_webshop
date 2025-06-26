@@ -17,11 +17,12 @@ public class OrderItem {
     private Double subtotal;
 
     @ManyToOne(cascade = CascadeType.MERGE)
-//    @JsonBackReference
     private Product product;
 
     @ManyToOne(cascade = CascadeType.MERGE)
-//    @JsonBackReference
+    private Variant variant;
+
+    @ManyToOne(cascade = CascadeType.MERGE)
     private Order order;
 
     @OneToMany(cascade = CascadeType.ALL)
@@ -31,12 +32,13 @@ public class OrderItem {
 
     public OrderItem() {}
 
-    public OrderItem( long orderItemId,Integer quantity, Double subtotal, Order order, Product product) {
+    public OrderItem( long orderItemId,Integer quantity, Double subtotal, Order order, Product product, Variant variant) {
         this.orderItemId = orderItemId;
         this.quantity = quantity;
         this.subtotal = subtotal;
         this.order = order;
         this.product = product;
+        this.variant = variant;
     }
 
     public void setGiftcards(List<Giftcard> giftcards) {
@@ -78,6 +80,14 @@ public class OrderItem {
 
     public void setProduct(Product product) {
         this.product = product;
+    }
+
+    public Variant getVariant() {
+        return variant;
+    }
+
+    public void setVariant(Variant variant) {
+        this.variant = variant;
     }
 
     public Order geOrder() {

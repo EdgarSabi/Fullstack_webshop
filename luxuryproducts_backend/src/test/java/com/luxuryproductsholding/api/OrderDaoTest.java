@@ -57,7 +57,7 @@ class OrderDaoTest {
     @Test
     void testCreateOrder_Success() {
         // Arrange
-        OrderItemDTO item = new OrderItemDTO(2, 246.90, 100L, 0L);
+        OrderItemDTO item = new OrderItemDTO(2, 246.90, 100L, 3L, 0L);
         OrderDTO orderDTO = new OrderDTO(246.90, "2025-05-24", "PENDING", 1L, List.of(item));
 
         when(userRepository.findById(1L)).thenReturn(Optional.of(mockUser));
@@ -94,7 +94,7 @@ class OrderDaoTest {
     @Test
     void testCreateOrder_ProductNotFound() {
         // Arrange
-        OrderItemDTO item = new OrderItemDTO(1, 100.0, 999L, 0L);
+        OrderItemDTO item = new OrderItemDTO(1, 100.0, 999L, 3L, 0L);
         OrderDTO orderDTO = new OrderDTO(100.0, "2025-05-24", "PENDING", 1L, List.of(item));
 
         when(userRepository.findById(1L)).thenReturn(Optional.of(mockUser));

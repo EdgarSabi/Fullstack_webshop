@@ -2,17 +2,15 @@ import { Component, computed, inject, OnInit, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { CartService } from "../../services/cart.service";
 import { CartItemComponent } from "../cart-item/cart-item.component";
-import { LoginService } from "../../services/login.service";
 import { GiftcardService } from "../../services/giftcard.service";
-import { BehaviorSubject, switchMap, tap } from "rxjs";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { AppliedGiftcard } from "../../models/applied-giftcard";
+import {CartItemVariantComponent} from "../cart-item-variant/cart-item-variant.component";
 import { TranslatePipe } from "@ngx-translate/core";
 
 @Component({
   selector: "app-cart",
-  imports: [RouterLink, CartItemComponent, CommonModule, FormsModule, TranslatePipe],
+  imports: [RouterLink, CartItemComponent, CommonModule, FormsModule, CartItemVariantComponent, TranslatePipe],
   templateUrl: "./cart.component.html",
   styleUrl: "./cart.component.scss",
 })
@@ -26,14 +24,15 @@ export class CartComponent implements OnInit {
   protected finalTotal = computed(() => this.cartService.getFinalTotal());
   protected giftcardMessage = signal<string>("");
   protected giftcardError = signal<boolean>(false);
+  protected cartItemVariants= this.cartService.getVariantCartItems();
 
   constructor(
     private giftcardService: GiftcardService,
-    private loginService: LoginService
   ) {}
 
   ngOnInit() {
     this.cartService.loadCartFromLocalStorage();
+    this.cartService.loadVariantCartFromLocalStorage();
   }
 
   removeAllItemsFromCart() {
