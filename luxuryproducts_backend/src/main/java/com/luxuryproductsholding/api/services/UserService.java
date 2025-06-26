@@ -30,11 +30,8 @@ public class UserService implements UserDetailsService {
         }
 
         String role = customUser.getUserType();
-        System.out.println("Gevonden gebruiker: " + email);
-        System.out.println("Toegekende rol: " + role);
 
         List<GrantedAuthority> authorities = List.of(new SimpleGrantedAuthority(role));
-        System.out.println("Authorities: " + authorities);
 
         return new User(email, customUser.getPassword(), authorities);
     }
