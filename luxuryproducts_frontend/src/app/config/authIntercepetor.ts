@@ -21,7 +21,6 @@ export function authInterceptor(
   return next(authReq).pipe(
       catchError((error: HttpErrorResponse) => {
         if (error.status === 401 && loginService.getRefreshToken()) {
-          // Attempt to refresh token
           return loginService.refreshAccessToken().pipe(
               switchMap(() => {
                 const newAuthToken = loginService.getAuthToken();

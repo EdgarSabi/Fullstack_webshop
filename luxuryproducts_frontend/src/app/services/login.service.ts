@@ -141,13 +141,12 @@ export class LoginService {
   refreshTokenIfNeeded() {
     if (this.token) {
       const tokenData = this.decodeToken(this.token);
-      const currentTime = Math.floor(Date.now() / 1000); // Get current time in seconds
+      const currentTime = Math.floor(Date.now() / 1000); 
 
-      // If token is expired, refresh it
       if (tokenData.exp < currentTime) {
         this.refreshAccessToken().subscribe({
           next: (newToken) => {
-            this.token = newToken.token; // Ensure the token is updated
+            this.token = newToken.token; 
             this.saveTokensInLocalStorage(
               newToken.token,
               newToken.refreshToken

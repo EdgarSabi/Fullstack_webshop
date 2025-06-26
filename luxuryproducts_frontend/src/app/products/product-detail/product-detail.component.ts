@@ -37,19 +37,6 @@ export class ProductDetailComponent implements OnInit {
   constructor(private snackBar: MatSnackBar,) {
   }
 
-  // ngOnInit()  {
-  //
-  //   this.route.paramMap.subscribe((params) => {
-  //     const id = params.get('id');
-  //
-  //     if (id) {
-  //       this.productId.set(+id);
-  //       this.productService.loadProductById(this.productId()!)
-  //     } else {
-  //       console.error('Ongeldige productId in route:', id);
-  //     }
-  //   });
-  // }
 
   ngOnInit() {
     this.route.paramMap.subscribe((params) => {
@@ -59,13 +46,12 @@ export class ProductDetailComponent implements OnInit {
         this.productId.set(+id);
         this.productService.loadProductById(this.productId()!);
 
-        // Small delay to ensure the product is loaded before patching variants
         setTimeout(() => {
           const prod = this.product();
           if (prod && prod.variants) {
             prod.variants.forEach(variant => {
               if (!variant.productId) {
-                variant.productId = prod.productId; // Patch missing productId
+                variant.productId = prod.productId; 
               }
             });
           }
@@ -84,15 +70,6 @@ export class ProductDetailComponent implements OnInit {
       return;
     }
 
-    // if(variant.productId == null) {
-    //   console.warn("Attempted to add an invalid variant to cart but productId was null", variant);
-    //   return;
-    // }
-    //
-    // if(variant.productId == undefined){
-    //   console.warn("Attempted to add an invalid variant to cart but productId was undefined", variant);
-    //   return;
-    // }
 
     if (variant.productId == null && this.product() && this.product()!.productId != null) {
       variant.productId = this.product()!.productId;
@@ -104,12 +81,9 @@ export class ProductDetailComponent implements OnInit {
     }
 
     this.cartService.addVariantToCart(variant);
-    // alert(`Variant with SKU ${variant.sku} added to cart!`);
 
-    //alert possible after running "ng add @angular/material" in the frontend terminal and choosing azure/blue theme
-    //(this last part is optional, but since this was chosen for original install, this would be better for consistency)
     this.snackBar.open(`Variant (SKU: ${variant.sku}) added to cart`, 'Close', {
-      duration: 3000, // auto-dismiss after 3 seconds
+      duration: 3000, 
       verticalPosition: 'top',
       horizontalPosition: 'center',
     });
@@ -117,10 +91,6 @@ export class ProductDetailComponent implements OnInit {
 
   onSelectBuyNow(){
     this.cartService.addToCart(this.product()!);
-    // alert(`Variant with SKU ${this.product()!.name} added to cart!`);
-
-    //alert possible after running "ng add @angular/material" in the frontend terminal and choosing azure/blue theme
-    //(this last part is optional, but since this was chosen for original install, this would be better for consistency)
     this.snackBar.open(`${this.product()!.name} added to cart`, 'Close', {
       duration: 3000, // auto-dismiss after 3 seconds
       verticalPosition: 'top',

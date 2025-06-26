@@ -61,7 +61,7 @@ export class AdminpanelCreateVariantComponent implements OnInit {
         if (this.createVariantForm.invalid) return;
 
         const formValue = this.createVariantForm.value;
-        const productId = Number(formValue.productId); // parse to number if it's from input
+        const productId = Number(formValue.productId);
 
         if (
             !formValue.attributeKey1 || !formValue.attributeValue1 ||
@@ -72,7 +72,7 @@ export class AdminpanelCreateVariantComponent implements OnInit {
             return;
         }
 
-        // Convert to plain object for serialization
+
         const attributes: { [key: string]: string[] } = {
             [formValue.attributeKey1]: [formValue.attributeValue1],
             [formValue.attributeKey2]: [formValue.attributeValue2],
