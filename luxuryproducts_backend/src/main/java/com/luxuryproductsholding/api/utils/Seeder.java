@@ -1,18 +1,21 @@
 package com.luxuryproductsholding.api.utils;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.luxuryproductsholding.api.dao.*;
 import com.luxuryproductsholding.api.models.*;
 import com.luxuryproductsholding.api.services.GiftcardService;
 import org.springframework.context.event.ContextRefreshedEvent;
 import org.springframework.context.event.EventListener;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.time.LocalDateTime;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Component
 public class Seeder {
@@ -43,7 +46,12 @@ public class Seeder {
 
     @EventListener
     public void Seed(ContextRefreshedEvent event) {
-        this.seedProductAndVariant();
+        this.seedProductGiftcardAndVariant();
+        try {
+            this.seedProductsFromJson();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         this.seedUser();
     }
 
@@ -54,7 +62,7 @@ public class Seeder {
         this.userRepository.saveAll(List.of(johndoe, admin));
     }
 
-    private void seedProductAndVariant() {
+    private void seedProductGiftcardAndVariant() {
         ProductCategory watches = new ProductCategory("Horloges");
         ProductCategory bracelets = new ProductCategory("Armbanden");
         ProductCategory bags = new ProductCategory("Tassen");
@@ -357,6 +365,90 @@ public class Seeder {
         Variant p9v3 = new Variant("v3", 2860.0, "EUR", 11L, p9, attributes_p9v3);
         variantRepository.save(p9v3);
     }
+
+    private void seedProductsFromJson() throws IOException {
+
+        ObjectMapper mapper = new ObjectMapper();
+        InputStream inputStream = new ClassPathResource("data/all_products_variants_extended.json").getInputStream();
+        JsonNode root = mapper.readTree(inputStream);
+        JsonNode products = root.get("products");
+
+//        ProductCategory defaultCategory = productCategoryRepository.findByCategoryName("Diversen")
+//                .orElseGet(() -> productCategoryRepository.save(new ProductCategory("Diversen")));
+
+        for (JsonNode productNode : products) {
+            String name = productNode.path("name").asText();
+            String manufacturer_code = UUID.randomUUID().toString().substring(0, 8).toUpperCase(); // fallback code
+            Double price = 1.0;
+            String description = productNode.path("description").asText(null);
+            String brand = "Luxuryproducts Holding";
+            String warranty = "2 jaar";
+            Integer amount = 0;
+            boolean isGiftcard = false;
+
+            Product product = new Product(
+                    name,
+                    manufacturer_code,
+                    price,
+                    description,
+                    brand,
+                    warranty,
+                    amount,
+                    isGiftcard
+            );
+            productRepository.save(product);
+
+            JsonNode images = productNode.path("image_urls");
+            if (images.isArray() && images.size() > 0) {
+                String imageUrl = images.get(0).asText();
+                imageUrlRepository.save(new ImageUrl(imageUrl, product));
+            }
+
+            JsonNode variants = productNode.path("variants");
+            for (JsonNode variantNode : variants) {
+                String sku = variantNode.path("sku").asText("VAR-" + UUID.randomUUID().toString().substring(0, 6).toUpperCase());
+                Double variantPrice = variantNode.path("price").asDouble(0.0);
+                String currency = variantNode.path("currency").asText("EUR");
+                Long stock = variantNode.path("stock").asLong(0);
+
+                Map<String, List<String>> attributes = new LinkedHashMap<>();
+                List<String> prioritizedKeys = List.of(
+                        "color", "size", "material", "strap_color", "bezel_color", "type", "length", "scale"
+                );
+
+                // First, collect real values
+                int count = 0;
+                for (String key : prioritizedKeys) {
+                    if (variantNode.has(key) && !variantNode.get(key).isNull()) {
+                        attributes.put(key, List.of(variantNode.get(key).asText()));
+                        count++;
+                        if (count == 3) break;
+                    }
+                }
+
+                // Fill up with placeholders if less than 3
+                int placeholderIndex = 1;
+                while (attributes.size() < 3) {
+//                    String placeholderKey = "placeholder-" + placeholderIndex;
+//                    attributes.put(placeholderKey, List.of("placeholder-value-" + placeholderIndex));
+                    String placeholderKey = "none-" + placeholderIndex;
+                    attributes.put(placeholderKey, List.of("none-" + placeholderIndex));
+                    placeholderIndex++;
+                }
+
+                Variant variant = new Variant(
+                        sku,
+                        variantPrice,
+                        currency,
+                        stock,
+                        product,
+                        attributes
+                );
+                variantRepository.save(variant);
+            }
+        }
+    }
+
 
 
 }

@@ -6,7 +6,7 @@
 
   <h3>{{ product.name }}</h3>
   <p>{{ product.description }}</p>
-  <span class="price">{{ 'product.price' | translate }}: €{{ product.price }}</span>
+  <span *ngIf="product.giftcard" class="price">{{ 'product.price' | translate }}: €{{ product.price }}</span>
   <button *ngIf="product.giftcard" class="buy-now" (click)="onSelectBuyNow(product); $event.stopPropagation();">{{ 'product.buy-now' | translate }}</button>
 
 
