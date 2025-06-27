@@ -11,6 +11,63 @@ describe("Giftcard kopen en controleren in bestelling", () => {
     cy.fixture("giftcard-order.json").then((orders) => {
       cy.intercept("GET", "/api/orders", { body: orders }).as("getOrders");
     });
+
+    // Mock product responses for shopping cart
+    cy.intercept("GET", "/api/products", {
+      statusCode: 200,
+      body: [
+        {
+          productId: 1,
+          name: "Giftcard $500",
+          price: 500.0,
+          description: "A $500 gift card",
+          brand: "Luxury Products",
+          isGiftcard: true,
+          imageUrls: [{ imageUrl: "https://example.com/giftcard.jpg" }]
+        }
+      ]
+    }).as("getProducts");
+
+    cy.intercept("GET", "/api/products/*", {
+      statusCode: 200,
+      body: {
+        productId: 1,
+        name: "Giftcard $500",
+        price: 500.0,
+        description: "A $500 gift card",
+        brand: "Luxury Products",
+        isGiftcard: true,
+        imageUrls: [{ imageUrl: "https://example.com/giftcard.jpg" }]
+      }
+    }).as("getProduct");
+
+    cy.intercept("POST", "/api/cart/add", {
+      statusCode: 200,
+      body: {
+        success: true,
+        message: "Product added to cart"
+      }
+    }).as("addToCart");
+
+    cy.intercept("GET", "/api/cart", {
+      statusCode: 200,
+      body: [
+        {
+          id: 1,
+          product: {
+            productId: 1,
+            name: "Giftcard $500",
+            price: 500.0,
+            description: "A $500 gift card",
+            brand: "Luxury Products",
+            isGiftcard: true,
+            imageUrls: [{ imageUrl: "https://example.com/giftcard.jpg" }]
+          },
+          quantity: 1,
+          totalPrice: 500.0
+        }
+      ]
+    }).as("getCart");
   });
 
   it("Koopt giftcard en controleert bestelling", () => {

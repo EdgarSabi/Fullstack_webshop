@@ -82,6 +82,7 @@ public class GiftcardController {
             @RequestParam Long userId) {
         Map<String, List<Giftcard>> giftCards = new HashMap<>();
         giftCards.put("purchased", giftcardRepository.findByOwnerUserId(userId));
+        giftCards.put("using", giftcardRepository.findByCardUserUserId(userId));
         return ResponseEntity.ok(giftCards);
     }
 

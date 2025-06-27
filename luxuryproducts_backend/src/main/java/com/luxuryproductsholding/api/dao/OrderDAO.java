@@ -171,6 +171,7 @@ public class OrderDAO {
                         item.getQuantity(),
                         item.getSubtotal(),
                         item.getProduct().getProductId(),
+                        item.getProduct().getName(), // Include product name
                         order.getOrderId(),
                         item.getRetour()
                 );
@@ -186,6 +187,7 @@ public class OrderDAO {
                        item.getQuantity(),
                        item.getSubtotal(),
                        item.getProduct().getProductId(),
+                       item.getProduct().getName(), // Include product name
                        order.getOrderId(),
                        item.getRetour(),
                        variantId
@@ -194,6 +196,14 @@ public class OrderDAO {
 
             }).toList();
 
+            // Convert UsedGiftcard entities to UsedGiftcardDTOs
+            List<UsedGiftcardDTO> usedGiftcardDTOs = order.getUsedGiftcards().stream()
+                    .map(usedGiftcard -> new UsedGiftcardDTO(
+                            usedGiftcard.getGiftcard().getCode(),
+                            usedGiftcard.getAmountUsed()
+                    ))
+                    .toList();
+
             return new OrderDTO(
                     order.getOrderId(),
                     order.getTotalPrice(),
@@ -201,7 +211,8 @@ public class OrderDAO {
                     order.getStatus(),
                     order.getUser().getUserId(),
                     itemDTOs,
-                    order.getRetour()
+                    order.getRetour(),
+                    usedGiftcardDTOs
             );
         }).toList();
 

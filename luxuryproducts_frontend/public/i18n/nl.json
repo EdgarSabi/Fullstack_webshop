@@ -102,6 +102,10 @@
     "quantity": "Aantal",
     "price": "Prijs",
     "amount-paid-giftcard": "Bedrag betaald met cadeaubon",
+    "paid-with-giftcard-code": "betaald met Cadeaubon code",
+    "items": "Artikelen",
+    "payment": "Betaling",
+    "variants": "Varianten",
     "my-giftcards": "Mijn Cadeaubonnen",
     "no-giftcards": "Je hebt nog geen cadeaubonnen gekocht.",
     "active": "Actief",
@@ -147,5 +151,5 @@
     "cart-added": "toegevoegd aan winkelwagen",
     "close": "Sluiten"
   }
-  
+
 }

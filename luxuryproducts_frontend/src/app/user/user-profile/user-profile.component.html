@@ -66,44 +66,53 @@
             >
           </p>
 
-          <ul class="order-item">
-            @for( orderItem of order.orderItems; track orderItem.orderItemId){
-            <li>
-              {{ orderItem.product?.name }} -
-              {{ "user-profile.quantity" | translate }}:
-              {{ orderItem.quantity }} - {{ "user-profile.price" | translate }}:
-              €{{ orderItem.subtotal }}
-            </li>
-            }
-          </ul>
+          <div class="order-section">
+            <h4 class="section-title">{{ "user-profile.items" | translate }}</h4>
+            <ul class="order-item">
+              @for( orderItem of order.orderItems; track orderItem.orderItemId){
+              <li>
+                {{ orderItem.productName || orderItem.product?.name }} -
+                {{ "user-profile.quantity" | translate }}:
+                {{ orderItem.quantity }} - {{ "user-profile.price" | translate }}:
+                €{{ orderItem.subtotal }}
+              </li>
+              }
+            </ul>
+          </div>
 
-          <!-- GIFT CARDS: Toon dit slechts één keer per order -->
           @if (order.usedGiftcards && order.usedGiftcards.length > 0) {
-          <ul class="used-giftcards">
-            @for (gc of order.usedGiftcards; track gc.giftcardCode) {
-            <li>
-              {{ "user-profile.amount-paid-giftcard" | translate }}:
-              <strong>€{{ gc.amountUsed }}</strong>
-            </li>
-            }
-          </ul>
+          <div class="order-section payment-section">
+            <h4 class="section-title">{{ "user-profile.payment" | translate }}</h4>
+            <ul class="used-giftcards">
+              @for (gc of order.usedGiftcards; track gc.giftcardCode) {
+              <li>
+                <strong>€{{ gc.amountUsed }}</strong> {{ "user-profile.paid-with-giftcard-code" | translate }}: {{ gc.giftcardCode }}
+              </li>
+              }
+            </ul>
+          </div>
           }
 
-          <ul class="order-item">
-            <li
-              *ngFor="
-                let orderItemVariant of order.orderItemVariants;
-                trackBy: trackByOrderItemId
-              "
-            >
-              {{ orderItemVariant.variant?.sku }} -
-              {{ "user-profile.quantity" | translate }}:
-              {{ orderItemVariant.quantity }} -
-              {{ "user-profile.price" | translate }}: €{{
-                orderItemVariant.subtotal
-              }}
-            </li>
-          </ul>
+          @if (order.orderItemVariants && order.orderItemVariants.length > 0) {
+          <div class="order-section">
+            <h4 class="section-title">{{ "user-profile.variants" | translate }}</h4>
+            <ul class="order-item">
+              <li
+                *ngFor="
+                  let orderItemVariant of order.orderItemVariants;
+                  trackBy: trackByOrderItemId
+                "
+              >
+                {{ orderItemVariant.variant?.sku }} -
+                {{ "user-profile.quantity" | translate }}:
+                {{ orderItemVariant.quantity }} -
+                {{ "user-profile.price" | translate }}: €{{
+                  orderItemVariant.subtotal
+                }}
+              </li>
+            </ul>
+          </div>
+          }
         </li>
         <hr />
         }
