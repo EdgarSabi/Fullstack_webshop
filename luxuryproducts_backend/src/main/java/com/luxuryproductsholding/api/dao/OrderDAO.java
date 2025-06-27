@@ -163,19 +163,35 @@ public class OrderDAO {
 
         return orders.stream().map(order -> {
             List<OrderItemDTO> itemDTOs = order.getOrderItems().stream().map(item -> {
-                Long variantId = null;
-                if (item.getVariant() != null) {
-                    variantId = item.getVariant().getVariantId();
-                }
+               if (item.getProduct().isGiftcard()) {
+                   System.out.println("OrderDAO: Product with id: " + item.getProduct().getProductId() + " is a Giftcard");
+
                 return new OrderItemDTO(
                         item.getOrderItemId(),
                         item.getQuantity(),
                         item.getSubtotal(),
                         item.getProduct().getProductId(),
                         order.getOrderId(),
-                        item.getRetour(),
-                        variantId
+                        item.getRetour()
                 );
+               } else {
+                   System.out.println("OrderDAO: Product with id: " + item.getProduct().getProductId() + " is not a Giftcard");
+                   Long variantId = null;
+                   if (item.getVariant() != null) {
+                       variantId = item.getVariant().getVariantId();
+                   }
+
+                   return new OrderItemDTO(
+                       item.getOrderItemId(),
+                       item.getQuantity(),
+                       item.getSubtotal(),
+                       item.getProduct().getProductId(),
+                       order.getOrderId(),
+                       item.getRetour(),
+                       variantId
+                   );
+               }
+
             }).toList();
 
             return new OrderDTO(
@@ -188,6 +204,7 @@ public class OrderDAO {
                     order.getRetour()
             );
         }).toList();
+
     }
 
 

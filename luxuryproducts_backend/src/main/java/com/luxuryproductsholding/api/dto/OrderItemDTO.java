@@ -37,4 +37,13 @@ public class OrderItemDTO {
         this.orderId = orderId;
         this.retour = retour;
     }
+
+    public OrderItemDTO( long orderItemId, Integer quantity, Double subtotal, long productId, long orderId, boolean retour) {
+        this.orderItemId = orderItemId;
+        this.quantity = quantity;
+        this.subtotal = subtotal;
+        this.productId = productId;
+        this.orderId = orderId;
+        this.retour = retour;
+    }
 }
