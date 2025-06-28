@@ -103,15 +103,13 @@ public class GiftcardService {
         Giftcard giftCard = giftcardRepository.findByCode(code)
                 .orElseThrow(() -> new RuntimeException("Gift card not found"));
 
+        // Change owner but don't modify the balance
         changeOwner(giftCard, userId);
 
-        Double amount = giftCard.getCurrentBalance();
-        Double newBalance = giftCard.getCurrentBalance() - amount;
-        giftCard.setCurrentBalance(newBalance);
-
-        if(newBalance <= 0) {
-            giftCard.setActive(false);
-        }
+        // Set the card user
+        CustomUser user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        giftCard.setCardUser(user);
 
         return giftcardRepository.save(giftCard);
     }
@@ -140,44 +138,53 @@ public class GiftcardService {
     }
 
     public Giftcard redeemGiftCard(String code, Long userId) {
+        System.out.println("Attempting to redeem gift card with code: " + code + " for user ID: " + userId);
+
+        // Validate the giftcard and set the cardUser
         Giftcard giftCard = validateAndUseGiftCard(code, userId);
-        Double amount = giftCard.getCurrentBalance();
-        Double newBalance = giftCard.getCurrentBalance() - amount;
-        giftCard.setCurrentBalance(newBalance);
+        System.out.println("Gift card validated successfully. Current owner will be changed.");
 
-        if (newBalance <= 0) {
-            giftCard.setActive(false);
-        }
-
+        // Change owner but don't modify the balance
         changeOwner(giftCard, userId);
+        System.out.println("Gift card ownership changed to user ID: " + userId);
 
-        return giftcardRepository.save(giftCard);
+        Giftcard savedGiftCard = giftcardRepository.save(giftCard);
+        System.out.println("Gift card successfully saved after redemption. New owner: " + savedGiftCard.getCardUser());
+
+        return savedGiftCard;
     }
 
-
     public Giftcard updateGiftcardBalance(String code, Double amountUsed) {
+        System.out.println("Updating balance for gift card with code: " + code + ". Amount used: " + amountUsed);
+
         Giftcard giftCard = giftcardRepository.findByCode(code)
                 .orElseThrow(() -> new RuntimeException("Gift card not found"));
 
         if (giftCard.getExpiryDate() != null && giftCard.getExpiryDate().isBefore(LocalDateTime.now())) {
+            System.out.println("Gift card has expired.");
             throw new RuntimeException("Gift card has expired");
         }
 
         if (!giftCard.isActive() && giftCard.getCurrentBalance() > 0) {
-
+            System.out.println("Gift card is not active but has a balance.");
             throw new RuntimeException("Gift card is not active. Please check if it has been used or deactivated.");
         }
 
         Double newBalance = giftCard.getCurrentBalance() - amountUsed;
+        System.out.println("New balance calculated: " + newBalance);
 
         giftCard.setCurrentBalance(newBalance);
 
         if (newBalance <= 0) {
             giftCard.setActive(false);
             giftCard.setCurrentBalance(0.0);
+            System.out.println("Gift card balance is depleted. Marking as inactive.");
         }
 
-        return giftcardRepository.save(giftCard);
+        Giftcard updatedGiftCard = giftcardRepository.save(giftCard);
+        System.out.println("Gift card balance updated and saved. Current balance: " + updatedGiftCard.getCurrentBalance());
+
+        return updatedGiftCard;
     }
 
     public boolean isGiftCardValid(String code) {
@@ -195,9 +202,17 @@ public class GiftcardService {
 
 
     public Double getGiftCardBalance(String code) {
-        return giftcardRepository.findByCode(code)
+        System.out.println("Retrieving balance for gift card with code: " + code);
+
+        Double balance = giftcardRepository.findByCode(code)
                 .map(Giftcard::getCurrentBalance)
-                .orElseThrow(() -> new RuntimeException("Gift card not found"));
+                .orElseThrow(() -> {
+                    System.out.println("Gift card not found.");
+                    return new RuntimeException("Gift card not found");
+                });
+
+        System.out.println("Gift card balance: " + balance);
+        return balance;
     }
 
 

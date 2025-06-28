@@ -36,7 +36,12 @@
     "final-total": "Final Total",
     "remove-all-items": "Remove all item",
     "checkout": "Checkout",
-    "pay": "Pay"
+    "pay": "Pay",
+    "my-giftcards": "My Giftcards",
+    "loading-giftcards": "Loading gift cards",
+    "no-giftcards": "You don't have any active gift cards.",
+    "expires": "Expires",
+    "apply": "Apply"
   },
   "product-detail": {
     "description": "Description",

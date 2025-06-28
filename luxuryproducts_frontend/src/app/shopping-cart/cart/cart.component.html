@@ -1,4 +1,44 @@
 <div class="shopping-cart">
+  <div class="my-giftcards-button" (click)="toggleMyGiftcards()">
+    <i class="fas fa-gift"></i> {{ 'shopping-cart.my-giftcards' | translate }}
+  </div>
+
+  <div class="my-giftcards-panel" *ngIf="showMyGiftcards()">
+    <div class="panel-header">
+      <h3>{{ 'shopping-cart.my-giftcards' | translate }}</h3>
+      <button class="close-button" (click)="toggleMyGiftcards()">×</button>
+    </div>
+
+    <div class="panel-content">
+      <div *ngIf="loadingGiftcards()" class="loading">
+        {{ 'shopping-cart.loading-giftcards' | translate }}...
+      </div>
+
+      <div *ngIf="giftcardError2()" class="error-message">
+        {{ giftcardError2() }}
+      </div>
+
+      <div *ngIf="!loadingGiftcards() && !giftcardError2() && userGiftcards().length === 0" class="no-giftcards">
+        {{ 'shopping-cart.no-giftcards' | translate }}
+      </div>
+
+      <div class="giftcards-list" *ngIf="userGiftcards().length > 0">
+        <div class="giftcard-item" *ngFor="let card of userGiftcards()">
+          <div class="card-header">
+            <span class="code">{{ card.code }}</span>
+            <span class="balance">€{{ card.currentBalance }}</span>
+          </div>
+          <div class="card-body">
+            <p class="expiry">{{ 'shopping-cart.expires' | translate }}: {{ formatExpiryDate(card.expiryDate) }}</p>
+            <button class="apply-button" (click)="applyGiftcardFromList(card.code)">
+              {{ 'shopping-cart.apply' | translate }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <h2><i class="fas fa-shopping-cart"></i> {{ 'shopping-cart.title' | translate }}</h2>
 
   <ul class="items-container">

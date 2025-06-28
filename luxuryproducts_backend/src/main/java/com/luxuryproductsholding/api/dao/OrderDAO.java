@@ -106,6 +106,8 @@ public class OrderDAO {
                     giftcards.add(giftcard);
                 }
                 orderItem.setGiftcards(giftcards);
+                // Save the order item again to ensure the giftcards association is persisted
+                orderItemRepository.save(orderItem);
             }
 
             if (orderDTO.appliedGiftcardCode != null && orderDTO.giftcardAmount != null) {

@@ -36,7 +36,12 @@
     "final-total": "Eindtotaal",
     "remove-all-items": "Alle items verwijderen",
     "checkout": "Afrekenen",
-    "pay": "Betalen"
+    "pay": "Betalen",
+    "my-giftcards": "Mijn Cadeaubonnen",
+    "loading-giftcards": "Cadeaubonnen laden",
+    "no-giftcards": "Je hebt geen actieve cadeaubonnen.",
+    "expires": "Verloopt op",
+    "apply": "Toepassen"
   },
   "product-detail": {
     "description": "Beschrijving",
