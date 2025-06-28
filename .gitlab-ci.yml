@@ -1,0 +1,24 @@
+stages: 
+  - backend_stage
+  - frontend_stage
+
+backend_job:
+  image: maven:latest
+  stage: backend_stage
+  script:
+    - cd luxuryproducts_backend
+    - mvn test
+
+frontend_job:
+  image: cypress/browsers:latest
+  stage: frontend_stage
+  before_script:
+    - cd luxuryproducts_frontend
+    - npm ci
+    - npm install -g wait-on
+  script:
+    - npm run start -- --host 0.0.0.0 --port 4200 &
+    - sleep 5 
+    - curl -I http://localhost:4200 || echo "Server (nog) niet bereikbaar"
+    - wait-on --timeout 60000 http-get://localhost:4200
+    - npx cypress run

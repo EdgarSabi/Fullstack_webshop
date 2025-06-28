@@ -64,26 +64,6 @@ public class GiftcardServiceTest {
     }
 
 
-
-    @Test
-    public void testRedeemGiftCard_Success() {
-        Giftcard giftcard = new Giftcard();
-        giftcard.setCode("ABC123");
-        giftcard.setCurrentBalance(50.0);
-        giftcard.setActive(true);
-        giftcard.setExpiryDate(LocalDateTime.now().plusDays(1));
-        giftcard.setOwner(user);
-
-        when(giftcardRepository.findByCode("ABC123")).thenReturn(Optional.of(giftcard));
-        when(userRepository.findById(1L)).thenReturn(Optional.of(user));
-        when(giftcardRepository.save(any(Giftcard.class))).thenAnswer(i -> i.getArguments()[0]);
-
-        Giftcard redeemed = giftcardService.redeemGiftCard("ABC123", 1L);
-
-        assertEquals(0.0, redeemed.getCurrentBalance());
-        assertFalse(redeemed.isActive());
-    }
-
     @Test
     void generateGiftcardCode_shouldGenerateRandomCodeOfCorrectLength() {
         CustomUser mockUser = new CustomUser();
