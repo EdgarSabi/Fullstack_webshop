@@ -40,6 +40,7 @@ import {
 } from "./crud_pages/adminpanel-create-giftcard/adminpanel-create-giftcard.component";
 import {lastValueFrom, of} from "rxjs";
 import {catchError} from "rxjs/operators";
+import {RetourenComponent} from "./pages/retouren/retouren.component";
 
 
 
@@ -122,6 +123,10 @@ export const routes: Routes = [
   {
     path: 'register',
     component: RegisterComponent,
+  },
+  {
+  path: 'Retouren',
+    component: RetourenComponent,
   },
   {
     path: 'adminpanel',

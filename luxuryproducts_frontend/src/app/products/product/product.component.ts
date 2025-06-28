@@ -1,4 +1,4 @@
-import { Component, inject, Input, OnInit } from "@angular/core";
+import { Component, inject, Input, OnInit, DestroyRef } from "@angular/core";
 import { ProductCardComponent } from "../product-card/product-card.component";
 import { Product } from "../../models/product";
 import { ProductService } from "../../services/product.service";
@@ -8,9 +8,11 @@ import { ImageSliderComponent } from "../image-slider/image-slider.component";
 import { TranslatePipe, TranslateService } from "@ngx-translate/core";
 import { NgIf } from "@angular/common";
 import { MatSnackBar, MatSnackBarModule } from "@angular/material/snack-bar";
+import {CommonModule} from "@angular/common";
 
 @Component({
-  selector: "app-product",
+  selector: 'app-product',
+  standalone: true,
   imports: [
     ProductCardComponent,
     RouterLink,
@@ -18,14 +20,15 @@ import { MatSnackBar, MatSnackBarModule } from "@angular/material/snack-bar";
     TranslatePipe,
     NgIf,
     MatSnackBarModule,
+    CommonModule
   ],
-  templateUrl: "./product.component.html",
-  standalone: true,
-  styleUrl: "./product.component.scss",
+  templateUrl: './product.component.html',
+  styleUrl: './product.component.scss'
 })
 export class ProductComponent implements OnInit {
-  @Input({ required: true }) product!: Product;
-  private productService = inject(ProductService);
+  @Input({required: true}) product!: Product;
+  @Input() hideBuyButton = false;
+  private productService= inject(ProductService);
   protected products = this.productService.getProducts();
 
   private cartService = inject(CartService);

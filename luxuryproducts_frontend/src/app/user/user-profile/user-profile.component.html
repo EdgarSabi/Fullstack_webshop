@@ -66,18 +66,19 @@
             >
           </p>
 
+
           <div class="order-section">
             <h4 class="section-title">{{ "user-profile.items" | translate }}</h4>
-            <ul class="order-item">
-              @for( orderItem of order.orderItems; track orderItem.orderItemId){
-              <li>
-                {{ orderItem.productName || orderItem.product?.name }} -
-                {{ "user-profile.quantity" | translate }}:
-                {{ orderItem.quantity }} - {{ "user-profile.price" | translate }}:
-                €{{ orderItem.subtotal }}
-              </li>
-              }
-            </ul>
+              <ul class="order-item">
+                  @for( orderItem of order.orderItems; track orderItem.orderItemId){
+                      <li>
+                          {{ getProductName(orderItem.productId) }}
+                          {{ "user-profile.quantity" | translate }}:
+                          {{ orderItem.quantity }} - {{ "user-profile.price" | translate }}:
+                          €{{ orderItem.subtotal }}
+                  </li>
+                  }
+              </ul>
           </div>
 
           @if (order.usedGiftcards && order.usedGiftcards.length > 0) {
@@ -142,11 +143,10 @@
                   card.originalAmount
                 }}</span
               >
-              <span
-                >{{ "user-profile.current" | translate }}: €{{
-                  card.currentBalance
-                }}</span
-              >
+                <span>
+                    {{ "user-profile.current" | translate }}: €
+                    {{ card.currentBalance | number:'1.2-2' }}
+                </span>
             </p>
             <p class="expiry">
               {{ "user-profile.expires" | translate }}:

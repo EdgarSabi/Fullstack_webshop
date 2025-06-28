@@ -6,5 +6,6 @@ export interface OrderItem {
   productId: number;
   subtotal: number;
   product?: Product;
+  retour: boolean;
   productName?: string;
 }

@@ -25,6 +25,9 @@ export class CartService {
   private giftcardService = inject(GiftcardService);
   private appliedGiftcardsSubject = new BehaviorSubject<AppliedGiftcard[]>([]);
 
+  private isOrderBeingCreated = false;
+
+
   constructor() {
     effect(() => {
       this.saveCartToLocalStorage(this.cartItems());
@@ -55,7 +58,6 @@ export class CartService {
     if (!savedVariantCart) return [];
     try {
       const parsed = JSON.parse(savedVariantCart) as CartItemVariant[];
-      // Filter out any items with missing or invalid variants
       return parsed.filter(item => item && item.variant && item.variant.variantId != null);
     } catch {
       return [];
@@ -122,7 +124,7 @@ export class CartService {
   }
 
   public removeVariantFromCart(variantId: number) {
-    this.cartItemVariants.set(this.cartItemVariants().filter(itemVariant => 
+    this.cartItemVariants.set(this.cartItemVariants().filter(itemVariant =>
       itemVariant && itemVariant.variant && itemVariant.variant.variantId !== variantId
     ));
   }
@@ -140,8 +142,8 @@ export class CartService {
   public increaseVariantQuantity(variantId: number) {
     this.cartItemVariants.set(
         this.cartItemVariants().map(itemVariant =>
-            itemVariant && itemVariant.variant && itemVariant.variant.variantId === variantId 
-              ? { ...itemVariant, quantity: itemVariant.quantity + 1 } 
+            itemVariant && itemVariant.variant && itemVariant.variant.variantId === variantId
+              ? { ...itemVariant, quantity: itemVariant.quantity + 1 }
               : itemVariant
         )
     );
@@ -171,7 +173,7 @@ export class CartService {
 
   public getCartCount() {
     const cartItems = this.cartItems().reduce((total, item) => total + item.product.price * item.quantity, 0);
-    const cartItemVariants = this.cartItemVariants().length > 0 ? 
+    const cartItemVariants = this.cartItemVariants().length > 0 ?
       this.cartItemVariants().reduce((variantTotal, itemVariant) => variantTotal + itemVariant.variant.price * itemVariant.quantity, 0) : 0;
     return cartItems + cartItemVariants;
   }
@@ -184,15 +186,22 @@ export class CartService {
     localStorage.removeItem('variantcart');
   }
 
-public createOrder(user: User) {
-  console.log('Cart item variants before createOrder:', this.cartItemVariants());
+public createOrder(user: User, orders: Order[]) {
+    if (this.isOrderBeingCreated) {
+        console.warn("Order is already being created, skipping duplicate request.");
+        return;
+    }
 
-  // Check if there are any variants in the cart before trying to access them
-  if (this.cartItemVariants().length > 0) {
-    console.log('Variant productId:', this.cartItemVariants()[0].variant.productId);
-  }
+    this.isOrderBeingCreated = true;
+
+    console.log('Cart item variants before createOrder:', this.cartItemVariants());
+    if (this.cartItemVariants().length > 0) {
+        console.log('Variant productId:', this.cartItemVariants()[0].variant.productId);
+    }
+    const newOrderId = orders.length > 0 ? Math.max(...orders.map(o => o.orderId ?? 0)) + 1 : 1;
 
   const order: Order = {
+    orderId: newOrderId,
     userId: user.userId!,
     totalPrice: this.getFinalTotal(),
     date: new Date().toISOString(),
@@ -203,14 +212,16 @@ public createOrder(user: User) {
         productId: item.product.productId!,
         quantity: item.quantity,
         subtotal: item.product.price * item.quantity,
-        variantId: 0 // Default value for non-variant items
+        variantId: 0,
+        retour: false
       })),
       ...(this.cartItemVariants().length > 0 ? this.cartItemVariants().map((itemVariant) => ({
         orderItemId: itemVariant.id,
         productId: itemVariant.variant.productId!,
         variantId: itemVariant.variant.variantId!,
         quantity: itemVariant.quantity,
-        subtotal: itemVariant.variant.price * itemVariant.quantity
+        subtotal: itemVariant.variant.price * itemVariant.quantity,
+        retour: false
       })) : [])
     ],
     appliedGiftcardCode: undefined,
@@ -218,7 +229,8 @@ public createOrder(user: User) {
     usedGiftcards: this.appliedGiftcards().map(giftcard => ({
       giftcardCode: giftcard.code,
       amountUsed: giftcard.currentBalance
-    }))
+    })),
+    retour: false
   };
 
   console.log(order);
@@ -241,36 +253,34 @@ public createOrder(user: User) {
         switchMap(() => this.httpClient.post<Order>(`${environment.apiUrl}/orders`, order))
       ).subscribe({
         next: (response) => {
-          console.log("Order created successfully!", response);
+          console.log("Order created successfully with giftcards!", response);
           this.clearCart();
           this.removeAllGiftcards();
-          this.orderService.updateOrder(order);
+          this.orderService.createOrder(order);
+          this.isOrderBeingCreated = false;
+
         },
         error: (error) => {
           console.error("Failed to create the order:", error);
-          alert(
-            `Failed to create the order: ${
-              error.error?.message || error.message || "Unknown error occurred"
-            }`
-          );
-        },
+          this.isOrderBeingCreated = false;
+          alert(`Failed to create the order: ${error.error?.message || error.message || "Unknown error occurred"}`);
+        }
       });
     } else {
       console.log(`Creating order without any giftcards.`);
+      console.log(order);
       this.httpClient.post<Order>(`${environment.apiUrl}/orders`, order).subscribe({
         next: (response) => {
-          console.log("Order created successfully!", response);
+          console.log("Order created successfully without giftcards!", response);
           this.clearCart();
-          this.orderService.updateOrder(order);
+          this.orderService.createOrder(order);
+          this.isOrderBeingCreated = false;
         },
         error: (error) => {
           console.error("Failed to create the order:", error);
-          alert(
-            `Failed to create the order: ${
-              error.error?.message || error.message || "Unknown error occurred"
-            }`
-          );
-        },
+          this.isOrderBeingCreated = false;
+          alert(`Failed to create the order: ${error.error?.message || error.message || "Unknown error occurred"}`);
+        }
       });
     }
   }
