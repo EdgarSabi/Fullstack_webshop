@@ -1,4 +1,11 @@
-import {Component, DestroyRef, effect, inject, OnInit, signal} from "@angular/core";
+import {
+  Component,
+  DestroyRef,
+  effect,
+  inject,
+  OnInit,
+  signal,
+} from "@angular/core";
 import { CustomUserService } from "../../services/customUser.service.";
 import { ActivatedRoute, Router } from "@angular/router";
 import { OrderService } from "../../services/order.service";
@@ -42,11 +49,14 @@ export class UserProfileComponent implements OnInit {
     effect(() => {
       const user = this.userInfo();
       if (!user && this.error()) {
-        this.router.navigate(['/login']);
+        this.router.navigate(["/login"]);
       }
     });
   }
 
+  trackByGiftcardCode(index: number, item: any) {
+    return item.giftcardCode;
+  }
 
   ngOnInit() {
     this.route.paramMap.subscribe((params) => {
@@ -144,7 +154,22 @@ export class UserProfileComponent implements OnInit {
   }
 
   navigateToAdminpanel() {
-    this.router.navigate(['/adminpanel']);
+    this.router.navigate(["/adminpanel"]);
   }
-  
+
+  getUniqueGiftcards(giftcards: any[]): any[] {
+    if (!giftcards || giftcards.length === 0) {
+      return [];
+    }
+
+    const uniqueGiftcards = new Map();
+
+    giftcards.forEach(gc => {
+      if (!uniqueGiftcards.has(gc.giftcardCode)) {
+        uniqueGiftcards.set(gc.giftcardCode, gc);
+      }
+    });
+
+    return Array.from(uniqueGiftcards.values());
+  }
 }

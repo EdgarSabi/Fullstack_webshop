@@ -29,9 +29,10 @@ public class Seeder {
     private final OrderItemRepository orderItemRepository;
     private final ImageUrlRepository imageUrlRepository;
     private final GiftcardService giftcardService;
+    private final GiftcardRepository giftcardRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public Seeder(ProductRepository productRepository, ProductCategoryRepository productCategoryRepository, ProductSpecificationsRepository productSpecificationsRepository, VariantRepository variantRepository, UserRepository userRepository, OrderRepository orderRepository, OrderItemRepository orderItemRepository, ImageUrlRepository imageUrlRepository, GiftcardService giftcardService, PasswordEncoder passwordEncoder) {
+    public Seeder(ProductRepository productRepository, ProductCategoryRepository productCategoryRepository, ProductSpecificationsRepository productSpecificationsRepository, VariantRepository variantRepository, UserRepository userRepository, OrderRepository orderRepository, OrderItemRepository orderItemRepository, ImageUrlRepository imageUrlRepository, GiftcardService giftcardService, GiftcardRepository giftcardRepository, PasswordEncoder passwordEncoder) {
         this.productRepository = productRepository;
         this.productCategoryRepository = productCategoryRepository;
         this.productSpecificationsRepository = productSpecificationsRepository;
@@ -41,6 +42,7 @@ public class Seeder {
         this.orderItemRepository = orderItemRepository;
         this.imageUrlRepository = imageUrlRepository;
         this.giftcardService = giftcardService;
+        this.giftcardRepository = giftcardRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -53,6 +55,52 @@ public class Seeder {
             throw new RuntimeException(e);
         }
         this.seedUser();
+        this.seedGiftcards();
+    }
+
+    private void seedGiftcards() {
+        // Get the admin user
+        CustomUser admin = userRepository.findByEmail("admin@mail.com");
+        if (admin == null) {
+            System.out.println("Admin user not found, skipping giftcard seeding");
+            return;
+        }
+
+        // Find a giftcard product
+        List<Product> giftcardProducts = productRepository.findByNameContainingIgnoreCaseOrDescriptionContainingIgnoreCase("Giftcard", "Giftcard");
+        Product giftcardProduct = null;
+
+        if (!giftcardProducts.isEmpty()) {
+            giftcardProduct = giftcardProducts.stream()
+                .filter(Product::isGiftcard)
+                .findFirst()
+                .orElse(null);
+        }
+
+        if (giftcardProduct == null) {
+            System.out.println("No giftcard products found, creating a new one");
+
+            // Create a new giftcard product
+            giftcardProduct = new Product("Test Giftcard", "TESTGC", 100.0, "Test giftcard for validation", "Luxury Holdings", "2 jaar", 9999, true);
+            productRepository.save(giftcardProduct);
+            imageUrlRepository.save(new ImageUrl("https://i.ibb.co/j990fn7P/LegeGC.png", giftcardProduct));
+
+            System.out.println("Created new giftcard product: " + giftcardProduct.getName());
+        }
+
+        // Create a test giftcard that can be used in tests
+        Giftcard testGiftcard = new Giftcard();
+        testGiftcard.setCode("TESTCODE12345");
+        testGiftcard.setOriginalAmount(100.0);
+        testGiftcard.setCurrentBalance(100.0);
+        testGiftcard.setExpiryDate(LocalDateTime.now().plusYears(2));
+        testGiftcard.setProduct(giftcardProduct);
+        testGiftcard.setOwner(admin);
+        testGiftcard.setActive(true);
+
+        // Save the giftcard
+        giftcardRepository.save(testGiftcard);
+        System.out.println("Created test giftcard with code: " + testGiftcard.getCode());
     }
 
     private void seedUser() {
