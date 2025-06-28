@@ -1,0 +1,267 @@
+.retouren {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+
+  h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: bold;
+    color: #222;
+  }
+
+  > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    > li {
+      flex: 1 1 320px;
+      max-width: 350px;
+      box-sizing: border-box;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 1rem;
+
+      > h3 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        color: #444;
+        border-bottom: 2px solid #f05a28;
+        padding-bottom: 0.5rem;
+      }
+
+      > ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+
+        > li {
+          flex: 1 1 calc(45% - 1rem);
+
+          .product-label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            user-select: none;
+
+            input[type="checkbox"] {
+              position: absolute;
+              opacity: 0;
+              height: 0;
+              width: 0;
+
+              &:checked + .custom-checkbox {
+                background-color: #28a745;
+                border-color: #28a745;
+
+                &::after {
+                  opacity: 1;
+                  transform: scale(1) rotate(45deg);
+                }
+              }
+
+              &:focus + .custom-checkbox {
+                box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.4);
+              }
+            }
+
+            .custom-checkbox {
+              width: 22px;
+              height: 22px;
+              background-color: #fff;
+              border: 2px solid #ccc;
+              border-radius: 4px;
+              transition: all 0.25s ease;
+              position: relative;
+              flex-shrink: 0;
+
+              &::after {
+                content: '';
+                position: absolute;
+                left: 6px;
+                top: 2px;
+                width: 6px;
+                height: 12px;
+                border: solid white;
+                border-width: 0 2px 2px 0;
+                transform: scale(0) rotate(45deg);
+                opacity: 0;
+                transition: all 0.25s ease;
+              }
+            }
+
+            app-product {
+              flex-grow: 1;
+            }
+            .product-label app-product {
+              flex-grow: 1;
+              display: inline-flex;
+              align-items: center;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Modal styles */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 1000;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 1.5rem 2rem;
+  border-radius: 8px;
+  max-width: 500px;
+  width: 90%;
+  z-index: 1001;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+
+  h2 {
+    margin: 0;
+    font-weight: bold;
+    font-size: 1.75rem;
+    color: #222;
+  }
+}
+
+.close-button {
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  cursor: pointer;
+  line-height: 1;
+  color: #666;
+
+  &:hover {
+    color: #f05a28;
+  }
+}
+
+/* Form inside modal */
+.modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  label, fieldset {
+    display: flex;
+    flex-direction: column;
+    font-weight: 600;
+    color: #444;
+
+    input, select {
+      margin-top: 0.3rem;
+      padding: 0.5rem 0.75rem;
+      border: 1.5px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 400;
+      outline-offset: 2px;
+
+      &:focus {
+        border-color: #f05a28;
+        box-shadow: 0 0 0 3px rgba(240, 90, 40, 0.3);
+      }
+    }
+  }
+
+  fieldset {
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+
+    legend {
+      padding: 0 0.5rem;
+      font-weight: 700;
+      color: #333;
+    }
+  }
+
+  button {
+    padding: 0.6rem 1.25rem;
+    border-radius: 5px;
+    border: none;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:first-of-type {
+      background-color: #f05a28;
+      color: white;
+      margin-right: 0.5rem;
+
+      &:hover {
+        background-color: #d44a1f;
+      }
+    }
+
+    &:last-of-type {
+      background-color: #ddd;
+      color: #444;
+
+      &:hover {
+        background-color: #ccc;
+      }
+    }
+  }
+
+  .button-group {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1rem;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .retouren > ul {
+    flex-direction: column;
+  }
+
+  .retouren > ul > li {
+    max-width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .retouren ul ul > li {
+    flex: 1 1 100%;
+
+    .product-label {
+      width: 100%;
+    }
+  }
+}

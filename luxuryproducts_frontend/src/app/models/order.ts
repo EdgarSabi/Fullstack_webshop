@@ -3,14 +3,15 @@ import { SimpleUsedGiftcard } from './simple-used-giftcard';
 import {OrderItemVariant} from "./orderItemVariant";
 
 export interface Order {
-  orderId?: number;
+  orderId: number;
   totalPrice: number;
   date: string;
   status: string;
   userId: number;
-  orderItems?: OrderItem[];
+  orderItems: OrderItem[];
   orderItemVariants?: OrderItemVariant[]
   appliedGiftcardCode?: string | undefined;
   giftcardAmount?: number;
   usedGiftcards?: SimpleUsedGiftcard[];
+  retour: boolean;
 }

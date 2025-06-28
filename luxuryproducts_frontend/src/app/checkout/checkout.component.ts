@@ -14,6 +14,7 @@ import { catchError } from "rxjs/operators";
 import { TranslateModule } from "@ngx-translate/core";
 import {MatSnackBar, MatSnackBarModule} from "@angular/material/snack-bar";
 
+import {OrderService} from "../services/order.service";
 
 @Component({
   selector: "app-checkout",
@@ -24,6 +25,7 @@ import {MatSnackBar, MatSnackBarModule} from "@angular/material/snack-bar";
 })
 export class CheckoutComponent implements OnInit {
   private router = inject(Router);
+  private orderService = inject(OrderService);
   private loginService = inject(LoginService);
   private customUserService = inject(CustomUserService);
   private cartService = inject(CartService);
@@ -124,7 +126,8 @@ export class CheckoutComponent implements OnInit {
 
               forkJoin(giftcardObservables).subscribe({
                 next: () => {
-                  this.cartService.createOrder(user);
+                  const currentOrders = this.orderService.getOrders()?.() ?? [];
+                  this.cartService.createOrder(user, currentOrders);
 
                   //alert possible after running "ng add @angular/material" in the frontend terminal and choosing azure/blue theme
                   //(this last part is optional, but since this was chosen for original install, this would be better for consistency)
@@ -133,6 +136,7 @@ export class CheckoutComponent implements OnInit {
                     verticalPosition: 'top',
                     horizontalPosition: 'center',
                   });
+                  this.cartService.createOrder(user, currentOrders);
                   this.router.navigate([`userProfile/${userEmail}`]);
                 },
                 error: (err) => {
@@ -141,7 +145,8 @@ export class CheckoutComponent implements OnInit {
                 },
               });
             } else {
-              this.cartService.createOrder(user);
+              const currentOrder = this.orderService.getOrders()?.() ?? [];
+              this.cartService.createOrder(user, currentOrder);
 
               //alert possible after running "ng add @angular/material" in the frontend terminal and choosing azure/blue theme
               //(this last part is optional, but since this was chosen for original install, this would be better for consistency)
@@ -150,6 +155,8 @@ export class CheckoutComponent implements OnInit {
                 verticalPosition: 'top',
                 horizontalPosition: 'center',
               });
+              const currentOrders = this.orderService.getOrders()?.() ?? [];
+              this.cartService.createOrder(user, currentOrders);
               this.router.navigate([`userProfile/${userEmail}`]);
             }
           },
