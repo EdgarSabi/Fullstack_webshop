@@ -156,4 +156,20 @@ export class UserProfileComponent implements OnInit {
   navigateToAdminpanel() {
     this.router.navigate(["/adminpanel"]);
   }
+
+  getUniqueGiftcards(giftcards: any[]): any[] {
+    if (!giftcards || giftcards.length === 0) {
+      return [];
+    }
+
+    const uniqueGiftcards = new Map();
+
+    giftcards.forEach(gc => {
+      if (!uniqueGiftcards.has(gc.giftcardCode)) {
+        uniqueGiftcards.set(gc.giftcardCode, gc);
+      }
+    });
+
+    return Array.from(uniqueGiftcards.values());
+  }
 }

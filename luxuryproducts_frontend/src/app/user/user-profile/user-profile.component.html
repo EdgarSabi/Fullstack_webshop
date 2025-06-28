@@ -84,7 +84,7 @@
           <div class="order-section payment-section">
             <h4 class="section-title">{{ "user-profile.payment" | translate }}</h4>
             <ul class="used-giftcards">
-              @for (gc of order.usedGiftcards; track gc.giftcardCode) {
+              @for (gc of getUniqueGiftcards(order.usedGiftcards); track gc.giftcardCode) {
               <li>
                 <strong>€{{ gc.amountUsed }}</strong> {{ "user-profile.paid-with-giftcard-code" | translate }}: {{ gc.giftcardCode }}
               </li>
@@ -124,10 +124,10 @@
         @if (activeTab === 'purchased') { @if (!purchasedGiftcards().length) {
         <p class="no-cards">{{ "user-profile.no-giftcards" | translate }}</p>
         } @else { @for (card of purchasedGiftcards(); track card.id) {
-        <div class="giftcard-item">
+        <div class="giftcard-item" [class.inactive-card]="!card.active">
           <div class="card-header">
             <span class="code">{{ card.code }}</span>
-            <span class="status" [class.active]="card.active">
+            <span class="status" [class.active]="card.active" [class.inactive]="!card.active">
               {{
                 card.active
                   ? ("user-profile.active" | translate)
