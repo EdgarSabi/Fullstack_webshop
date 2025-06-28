@@ -4,6 +4,153 @@
   border-radius: 20px;
   margin: 10px 20px;
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  position: relative; /* For absolute positioning of the My Giftcards button */
+
+  .my-giftcards-button {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background: linear-gradient(135deg, #120e47, #462397);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    i {
+      font-size: 1.2rem;
+    }
+  }
+
+  .my-giftcards-panel {
+    position: fixed;
+    top: 150px;
+    right: 20px;
+    width: 350px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    z-index: 20;
+    overflow: hidden;
+
+    .panel-header {
+      background: linear-gradient(135deg, #120e47, #462397);
+      color: white;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      h3 {
+        margin: 0;
+        font-size: 1.3rem;
+      }
+
+      .close-button {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+        padding: 0;
+        line-height: 1;
+
+        &:hover {
+          transform: scale(1.2);
+        }
+      }
+    }
+
+    .panel-content {
+      padding: 15px;
+      max-height: 400px;
+      overflow-y: auto;
+
+      .loading, .error-message, .no-giftcards {
+        padding: 15px;
+        text-align: center;
+        font-size: 1rem;
+      }
+
+      .error-message {
+        color: #c62828;
+        background-color: #ffebee;
+        border-radius: 8px;
+      }
+
+      .giftcards-list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+
+        .giftcard-item {
+          background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+          border-radius: 12px;
+          overflow: hidden;
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+          .card-header {
+            background: linear-gradient(135deg, #120e47, #462397);
+            color: white;
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            .code {
+              font-weight: bold;
+              font-size: 1rem;
+            }
+
+            .balance {
+              font-weight: bold;
+              font-size: 1.2rem;
+            }
+          }
+
+          .card-body {
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            .expiry {
+              margin: 0;
+              font-size: 0.9rem;
+              color: #666;
+            }
+
+            .apply-button {
+              background: #120e47;
+              color: white;
+              border: none;
+              border-radius: 5px;
+              padding: 8px 12px;
+              cursor: pointer;
+              font-size: 0.9rem;
+              transition: background 0.3s;
+
+              &:hover {
+                background: #36297a;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 
   h2 {
     text-align: start;
@@ -267,7 +414,7 @@
 
     strong {
       font-size: 1.2rem;
-      
+
       &:last-of-type {
         color: #1a1ae0;
       }
@@ -281,7 +428,7 @@
   border-radius: 4px;
   background-color: #e8f5e9;
   color: #2e7d32;
-  
+
   &.error {
     background-color: #ffebee;
     color: #c62828;
