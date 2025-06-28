@@ -200,7 +200,20 @@ public createOrder(user: User, orders: Order[]) {
     }
     const newOrderId = orders.length > 0 ? Math.max(...orders.map(o => o.orderId ?? 0)) + 1 : 1;
 
-  const order: Order = {
+    // Calculate the amount to use from each giftcard
+    const totalCartAmount = this.getCartCount();
+    let remainingAmount = totalCartAmount;
+    const giftcardAmounts = new Map<string, number>();
+
+    // Distribute the total amount across giftcards
+    for (const giftcard of this.appliedGiftcards()) {
+      if (remainingAmount <= 0) break;
+      const amountToUse = Math.min(giftcard.currentBalance, remainingAmount);
+      giftcardAmounts.set(giftcard.code, amountToUse);
+      remainingAmount -= amountToUse;
+    }
+
+    const order: Order = {
     orderId: newOrderId,
     userId: user.userId!,
     totalPrice: this.getFinalTotal(),
@@ -228,7 +241,7 @@ public createOrder(user: User, orders: Order[]) {
     giftcardAmount: undefined,
     usedGiftcards: this.appliedGiftcards().map(giftcard => ({
       giftcardCode: giftcard.code,
-      amountUsed: giftcard.currentBalance
+      amountUsed: giftcardAmounts.get(giftcard.code) || 0
     })),
     retour: false
   };
@@ -239,19 +252,8 @@ public createOrder(user: User, orders: Order[]) {
     console.log(`Total giftcard discount: ${this.giftcardDiscount()}`);
 
     if (this.appliedGiftcards().length > 0) {
-      const giftcardUpdates = this.appliedGiftcards().map(giftcard =>
-        this.giftcardService.getGiftcardBalance(giftcard.code).pipe(
-          switchMap(balance => {
-            console.log(`Giftcard with code: ${giftcard.code} has an existing balance of: ${balance}`);
-            const amountUsed = Math.min(balance, giftcard.currentBalance);
-            return this.giftcardService.updateGiftcardBalance(giftcard.code, amountUsed);
-          })
-        )
-      );
-
-      forkJoin(giftcardUpdates).pipe(
-        switchMap(() => this.httpClient.post<Order>(`${environment.apiUrl}/orders`, order))
-      ).subscribe({
+      // Don't update giftcard balances here, let the backend handle it
+      this.httpClient.post<Order>(`${environment.apiUrl}/orders`, order).subscribe({
         next: (response) => {
           console.log("Order created successfully with giftcards!", response);
           this.clearCart();
