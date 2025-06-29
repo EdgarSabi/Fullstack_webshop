@@ -81,7 +81,7 @@ const canAccessUserProfile: CanMatchFn = async (route, segments) => {
 };
 
 export const routes: Routes = [
-
+    
   {
     path: "my-giftcards",
     component: MyGiftcardsComponent,
