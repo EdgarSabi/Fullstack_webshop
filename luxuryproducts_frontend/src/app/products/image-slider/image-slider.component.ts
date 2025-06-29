@@ -1,10 +1,11 @@
 import {Component, Input} from '@angular/core';
 import {environment} from '../../../environments/environment';
 import {ImageUrl} from '../../models/imageUrl';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-image-slider',
-  imports: [],
+  imports: [CommonModule],
   templateUrl:'./image-slider.component.html',
   styleUrl: './image-slider.component.scss'
 })
@@ -14,10 +15,14 @@ export class ImageSliderComponent {
   currentIndex = 0;
 
   nextImage() {
-    this.currentIndex = (this.currentIndex + 1) % this.images.length;
+    if (this.images && this.images.length > 0) {
+      this.currentIndex = (this.currentIndex + 1) % this.images.length;
+    }
   }
 
   prevImage() {
-    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
+    if (this.images && this.images.length > 0) {
+      this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
+    }
   }
 }

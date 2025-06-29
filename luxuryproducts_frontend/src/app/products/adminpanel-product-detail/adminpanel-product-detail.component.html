@@ -1,0 +1,55 @@
+
+<article class="adminpanel_product_detail">
+    <section class="product-carousel">
+        <app-image-slider [images]="product()?.imageUrls || []"></app-image-slider>
+        <div class="back-button-container">
+            <button class="back-button" (click)="goBack()">← Go Back</button>
+        </div>
+    </section>
+    <section class="left-side">
+        <h2>{{ product()?.name}}</h2>
+
+        <div class="product-info">
+
+            <p>Description: {{ product()?.description }}</p>
+            <p>Brand: {{ product()?.brand }}</p>
+            <p>Warranty: {{ product()?.warranty }}</p>
+
+        </div>
+
+        <section *ngIf="!product()?.giftcard">
+            <h4>Variants:</h4>
+            <br>
+            <hr>
+            <br>
+            <ul class="variant_list" *ngIf="product()?.variants?.length">
+                <li class="variant_list_item" *ngFor="let variant of product()?.variants">
+                    <button [disabled]="disabled" class="variant_button" (click)="onSelectBuyVariantNow(variant)">
+                        <strong>Variant ID:</strong> {{variant.variantId}}<br>
+                        <strong>SKU:</strong> {{ variant.sku }}<br>
+                        <strong>Price:</strong> €{{ variant.price }} {{ variant.currency }}<br>
+                        <strong>Stock:</strong> {{ variant.stock }}<br>
+                        <strong>Attributes:</strong>
+                        <ul class="attribute_list" *ngIf="variant.attributes">
+                            <li class="attribute_list_item" *ngFor="let attr of variant.attributes | keyvalue">
+                                {{ attr.key }}: {{ attr.value }}
+                            </li>
+                        </ul>
+                    </button>
+                    <br>
+                    <div class="admin-button-group" (click)="$event.stopPropagation()">
+                        <button class="btn btn--update" (click)="onClickUpdateSendVariantId(variant.variantId)" [routerLink]="['/update-variant-by-id', variant.variantId]">Update</button>
+                        <button class="btn btn--delete" (click)="onSelectDeleteVariant(variant)">Delete</button>
+                    </div>
+                    <br>
+                </li>
+            </ul>
+            <br>
+            <hr>
+            <br>
+            <button *ngIf="!product()?.giftcard" class="btn--create" routerLink="/create-variant">Create Variant</button>
+        </section>
+    </section>
+
+
+</article>

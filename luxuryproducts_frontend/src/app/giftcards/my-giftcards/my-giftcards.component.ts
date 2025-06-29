@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { GiftcardService } from '../../services/giftcard.service';
 import { Giftcard } from '../../models/giftcard';
-import { CustomUserService } from '../../services/customUser.service.';// Assuming you have this
+import { CustomUserService } from '../../services/customUser.service.';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 

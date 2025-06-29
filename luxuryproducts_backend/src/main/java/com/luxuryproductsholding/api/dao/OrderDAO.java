@@ -19,16 +19,18 @@ public class OrderDAO {
     private final OrderRepository orderRepository;
     private final UserRepository userRepository;
     private final ProductRepository productRepository;
+    private final VariantRepository variantRepository;
     private final OrderItemRepository orderItemRepository;
     private final GiftcardService giftcardService;
     private final UsedGiftcardRepository usedGiftcardRepository;
 
-    public OrderDAO(OrderRepository orderRepository, UserRepository userRepository, 
-                   ProductRepository productRepository, OrderItemRepository orderItemRepository, 
-                   GiftcardService giftcardService, UsedGiftcardRepository usedGiftcardRepository) {
+    public OrderDAO(OrderRepository orderRepository, UserRepository userRepository,
+                    ProductRepository productRepository, VariantRepository variantRepository, OrderItemRepository orderItemRepository,
+                    GiftcardService giftcardService, UsedGiftcardRepository usedGiftcardRepository) {
         this.orderRepository = orderRepository;
         this.userRepository = userRepository;
         this.productRepository = productRepository;
+        this.variantRepository = variantRepository;
         this.orderItemRepository = orderItemRepository;
         this.giftcardService = giftcardService;
         this.usedGiftcardRepository = usedGiftcardRepository;
@@ -72,13 +74,23 @@ public class OrderDAO {
 
         for (OrderItemDTO orderItemDTO : orderDTO.orderItems) {
             Optional<Product> productOptional = this.productRepository.findById(orderItemDTO.productId);
-
             if (productOptional.isEmpty()) {
                 throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found with ID: " + orderItemDTO.productId);
             }
 
             Product product = productOptional.get();
-            OrderItem orderItem = new OrderItem(orderItemDTO.orderItemId, orderItemDTO.quantity, orderItemDTO.subtotal, order, product);
+            Variant variant = null;
+
+            // Only look for a variant if the variantId is not 0 (0 means no variant)
+            if (orderItemDTO.variantId != 0) {
+                Optional<Variant> variantOptional = this.variantRepository.findById(orderItemDTO.variantId);
+                if (variantOptional.isEmpty()) {
+                    throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Variant not found with ID: " + orderItemDTO.variantId);
+                }
+                variant = variantOptional.get();
+            }
+            OrderItem orderItem = new OrderItem(orderItemDTO.orderItemId, orderItemDTO.quantity, orderItemDTO.subtotal, order, product, variant, false);
+
 
             if (product.isGiftcard()) {
                 List<Giftcard> giftcards = new ArrayList<>();
@@ -86,7 +98,7 @@ public class OrderDAO {
 
                 for (int i = 0; i < orderItemDTO.quantity; i++) {
                     Giftcard giftcard = giftcardService.createGiftcard(
-                            product.getId(),
+                            product.getProductId(),
                             user.getUserId(),
                             product.getPrice(),
                             savedOrderItem
@@ -94,6 +106,8 @@ public class OrderDAO {
                     giftcards.add(giftcard);
                 }
                 orderItem.setGiftcards(giftcards);
+                // Save the order item again to ensure the giftcards association is persisted
+                orderItemRepository.save(orderItem);
             }
 
             if (orderDTO.appliedGiftcardCode != null && orderDTO.giftcardAmount != null) {
@@ -138,8 +152,73 @@ public class OrderDAO {
 
             orderItemRepository.save(orderItem);
         }
-
         return order;
     }
+    public List<OrderDTO> getAllOrdersByUserIdWithItems(Long userId) {
+        Optional<List<Order>> optionalOrders = this.orderRepository.findByUserUserId(userId);
+
+        if (optionalOrders.isEmpty() || optionalOrders.get().isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No orders found for user id " + userId);
+        }
+
+        List<Order> orders = optionalOrders.get();
+
+        return orders.stream().map(order -> {
+            List<OrderItemDTO> itemDTOs = order.getOrderItems().stream().map(item -> {
+               if (item.getProduct().isGiftcard()) {
+                   System.out.println("OrderDAO: Product with id: " + item.getProduct().getProductId() + " is a Giftcard");
+
+                return new OrderItemDTO(
+                        item.getOrderItemId(),
+                        item.getQuantity(),
+                        item.getSubtotal(),
+                        item.getProduct().getProductId(),
+                        item.getProduct().getName(), // Include product name
+                        order.getOrderId(),
+                        item.getRetour()
+                );
+               } else {
+                   System.out.println("OrderDAO: Product with id: " + item.getProduct().getProductId() + " is not a Giftcard");
+                   Long variantId = null;
+                   if (item.getVariant() != null) {
+                       variantId = item.getVariant().getVariantId();
+                   }
+
+                   return new OrderItemDTO(
+                       item.getOrderItemId(),
+                       item.getQuantity(),
+                       item.getSubtotal(),
+                       item.getProduct().getProductId(),
+                       item.getProduct().getName(), // Include product name
+                       order.getOrderId(),
+                       item.getRetour(),
+                       variantId
+                   );
+               }
+
+            }).toList();
+
+            // Convert UsedGiftcard entities to UsedGiftcardDTOs
+            List<UsedGiftcardDTO> usedGiftcardDTOs = order.getUsedGiftcards().stream()
+                    .map(usedGiftcard -> new UsedGiftcardDTO(
+                            usedGiftcard.getGiftcard().getCode(),
+                            usedGiftcard.getAmountUsed()
+                    ))
+                    .toList();
+
+            return new OrderDTO(
+                    order.getOrderId(),
+                    order.getTotalPrice(),
+                    order.getDate(),
+                    order.getStatus(),
+                    order.getUser().getUserId(),
+                    itemDTOs,
+                    order.getRetour(),
+                    usedGiftcardDTOs
+            );
+        }).toList();
+
+    }
+
 
 }

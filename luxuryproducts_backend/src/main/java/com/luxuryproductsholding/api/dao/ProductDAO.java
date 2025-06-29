@@ -21,20 +21,22 @@ public class ProductDAO {
     private final ProductCategoryRepository productCategoryRepository;
     private final ProductSpecificationsRepository productSpecificationsRepository;
     private final ImageUrlRepository imageUrlRepository;
+    private final VariantRepository variantRepository;
 
     public ProductDAO(ProductRepository productRepository, ProductCategoryRepository productCategoryRepository,
-                      ProductSpecificationsRepository productSpecificationsRepository, ImageUrlRepository imageUrlRepository) {
+                      ProductSpecificationsRepository productSpecificationsRepository, ImageUrlRepository imageUrlRepository, VariantRepository variantRepository) {
         this.productRepository = productRepository;
         this.productCategoryRepository = productCategoryRepository;
         this.productSpecificationsRepository = productSpecificationsRepository;
         this.imageUrlRepository = imageUrlRepository;
+        this.variantRepository = variantRepository;
     }
 
     public List<Product> getAllProducts() {
         List<Product> allProducts =  this.productRepository.findAll();
         if (allProducts.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
-        };
+        }
         return allProducts;
 
     }
@@ -43,28 +45,18 @@ public class ProductDAO {
         Optional<Product> product = this.productRepository.findById(id);
         if (product.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
-        };
+        }
         return product.get();
     }
 
-    public List<Product> getProductsByCategoryId(long categoryId) {
-        Optional<List<Product>> products = this.productRepository.findByProductCategoryCategoryId(categoryId);
-        if (products.get().isEmpty()){
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND, "No tasks found with that category id"
-            );
-        }
-        return products.get();
-    }
 
     public List<Product> searchProducts(String query) {
         return productRepository.findByNameContainingIgnoreCaseOrDescriptionContainingIgnoreCase(query, query);
     }
 
     @Transactional
-    public void createProduct(ProductDTO productDTO) {
-        Optional<ProductCategory> productCategory = this.productCategoryRepository.findById(productDTO.categoryId);
-         if (productCategory.isPresent()) {
+    public Product createProduct(ProductDTO productDTO) {
+         if (true) {
             Product product = new Product(
                     productDTO.name,
                     productDTO.manufacturer_code,
@@ -73,20 +65,13 @@ public class ProductDAO {
                     productDTO.brand,
                     productDTO.warranty,
                     productDTO.amount,
-                    productCategory.get(),
                     productDTO.isGiftcard
             );
 
              product = this.productRepository.save(product);
 
-             for (ProductSpecificationsDTO specDTO: productDTO.productSpecificationsDTO) {
-                 ProductSpecifications productSpecifications = new ProductSpecifications(specDTO.name, specDTO.value, product);
-                  this.productSpecificationsRepository.save(productSpecifications);
-             }
-             for (ImageUrlDTO imageUrlDTO: productDTO.imageUrlDTO) {
-                 ImageUrl imageUrl = new ImageUrl(imageUrlDTO.imageUrl, product);
-             }
-             return;
+
+             return product;
 
          }
         throw new ResponseStatusException(
@@ -95,9 +80,8 @@ public class ProductDAO {
     }
 
     @Transactional
-    public void updateProduct(Long productId, ProductDTO productDTO) {
+    public Product updateProduct(Long productId, ProductDTO productDTO) {
         Optional<Product> existingProductOpt = this.productRepository.findById(productId);
-        Optional<ProductCategory> productCategory = this.productCategoryRepository.findById(productDTO.categoryId);
 
         if (existingProductOpt.isEmpty()) {
             throw new ResponseStatusException(
@@ -105,15 +89,10 @@ public class ProductDAO {
             );
         }
 
-        if (productCategory.isEmpty()) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND, "Product category not found"
-            );
-        }
+        Product existingProduct = getProductById(productId);
 
-        Product existingProduct = existingProductOpt.get();
+        boolean wasGiftcard = existingProduct.isGiftcard();
 
-        // Update product fields
         existingProduct.setName(productDTO.name);
         existingProduct.setManufacturer_code(productDTO.manufacturer_code);
         existingProduct.setPrice(productDTO.price);
@@ -121,27 +100,49 @@ public class ProductDAO {
         existingProduct.setBrand(productDTO.brand);
         existingProduct.setWarranty(productDTO.warranty);
         existingProduct.setAmount(productDTO.amount);
-        existingProduct.setProductCategory(productCategory.get());
-        existingProduct.setGiftcard(productDTO.isGiftcard);
 
-        // Save updated product
+        if (wasGiftcard) {
+            existingProduct.setGiftcard(true);
+        } else {
+            existingProduct.setGiftcard(productDTO.isGiftcard);
+        }
+
         this.productRepository.save(existingProduct);
 
-        // Clear existing specifications and add new ones
         List<ProductSpecifications> existingSpecs = this.productSpecificationsRepository.findByProduct(existingProduct);
         for (ProductSpecifications spec : existingSpecs) {
             this.productSpecificationsRepository.delete(spec);
         }
 
-        for (ProductSpecificationsDTO specDTO: productDTO.productSpecificationsDTO) {
-            ProductSpecifications productSpecifications = new ProductSpecifications(specDTO.name, specDTO.value, existingProduct);
-            this.productSpecificationsRepository.save(productSpecifications);
+        if (productDTO.productSpecificationsDTO != null) {
+            for (ProductSpecificationsDTO specDTO: productDTO.productSpecificationsDTO) {
+                ProductSpecifications productSpecifications = new ProductSpecifications(specDTO.name, specDTO.value, existingProduct);
+                this.productSpecificationsRepository.save(productSpecifications);
+            }
         }
 
+        List<ImageUrl> existingImages = this.imageUrlRepository.findByProduct(existingProduct);
+
+        if (wasGiftcard && (productDTO.imageUrlDTO == null || productDTO.imageUrlDTO.isEmpty())) {
+        } else {
+            for (ImageUrl image : existingImages) {
+                this.imageUrlRepository.delete(image);
+            }
+
+            if (productDTO.imageUrlDTO != null) {
+                for (ImageUrlDTO imageUrlDTO: productDTO.imageUrlDTO) {
+                    ImageUrl imageUrl = new ImageUrl(imageUrlDTO.imageUrl, existingProduct);
+                    this.imageUrlRepository.save(imageUrl);
+                }
+            }
+        }
+
+        return existingProduct;
     }
 
+
     @Transactional
-    public void deleteProduct(Long productId) {
+    public void deleteProductById(Long productId) {
         Optional<Product> productOpt = this.productRepository.findById(productId);
 
         if (productOpt.isEmpty()) {
@@ -152,18 +153,35 @@ public class ProductDAO {
 
         Product product = productOpt.get();
 
-        List<ProductSpecifications> specs = this.productSpecificationsRepository.findByProduct(product);
-        for (ProductSpecifications spec : specs) {
-            this.productSpecificationsRepository.delete(spec);
+        // Clear all collections to avoid cascade issues
+        if (product.getGiftcards() != null) {
+            product.getGiftcards().clear();
+        } else {
+            product.setGiftcards(List.of());
         }
 
-        List<ImageUrl> imageUrls = product.getImageUrls();
-        if (imageUrls != null) {
-            for (ImageUrl imageUrl : imageUrls) {
-                this.imageUrlRepository.delete(imageUrl);
-            }
+        if (product.getVariants() != null) {
+            product.getVariants().clear();
+        } else {
+            product.setVariants(List.of());
         }
 
+        if (product.getProductSpecifications() != null) {
+            product.getProductSpecifications().clear();
+        } else {
+            product.setProductSpecifications(List.of());
+        }
+
+        if (product.getImageUrls() != null) {
+            product.getImageUrls().clear();
+        } else {
+            product.setImageUrls(List.of());
+        }
+
+        // Save the product after clearing all collections
+        this.productRepository.save(product);
+
+        // Now delete the product
         this.productRepository.delete(product);
     }
 

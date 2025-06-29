@@ -5,5 +5,7 @@ export interface OrderItem {
   quantity: number;
   productId: number;
   subtotal: number;
-  product?: Product
+  product?: Product;
+  retour: boolean;
+  productName?: string;
 }

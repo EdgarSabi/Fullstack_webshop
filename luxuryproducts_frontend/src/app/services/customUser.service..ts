@@ -1,50 +1,48 @@
-import {inject, Injectable, signal} from '@angular/core';
-import {CartItem} from '../models/cartItem';
-import {HttpClient} from '@angular/common/http';
-import {User} from '../models/customUser';
-import {Product} from '../models/product';
-import {environment} from '../../environments/environment';
-import {catchError, map, tap, throwError} from 'rxjs';
+import { inject, Injectable, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { User } from '../models/customUser';
+import { environment } from '../../environments/environment';
+import { catchError, tap, throwError } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root'
+    providedIn: 'root',
 })
 export class CustomUserService {
-  private users = signal<User[]>([]);
-  private user = signal<User | null> (null)
-  private httpClient = inject(HttpClient);
+    private user = signal<User | null>(null);
+    private httpClient = inject(HttpClient);
 
-  getUserInfo() {
-    return this.user.asReadonly();
-  }
-  public loadUserByEmail(email: string) {
-     return  this.httpClient.get<User>(environment.apiUrl + `/users/${email}`).pipe(tap({
-      next: (data) => this.user.set(data),
-      error: (err) => console.error('Error loading user:', err)
+    constructor() {
+        // Load from localStorage on app init
+        const storedUser = localStorage.getItem('user');
+        if (storedUser) {
+            this.user.set(JSON.parse(storedUser));
+        }
+    }
 
-    }))
-  }
+    getUserInfo() {
+        return this.user.asReadonly();
+    }
 
+    setUserInfo(user: User) {
+        this.user.set(user);
+        localStorage.setItem('user', JSON.stringify(user)); // save to localStorage
+    }
 
+    clearUserInfo() {
+        this.user.set(null);
+        localStorage.removeItem('user'); // remove from localStorage
+    }
 
-
-  // loadUserByEmail(email: string) {
-  //   return this.getUserByEmail(email).pipe(tap({
-  //     next: (user) => {this.user.set(user)}
-  //   }));
-  // }
-  //
-  // private getUserByEmail(email: string) {
-  //   return this.httpClient.get<{ user: User }>(environment.apiUrl + `/users/${email}`).pipe(
-  //     map(response => response.user),
-  //     catchError((error) => {
-  //       console.log(error);
-  //       return throwError(()=> new Error("something went wrong, Please try again later"));
-  //     })
-  //
-  //   )
-  //
-  // }
-
-
+    public loadUserByEmail(email: string) {
+        return this.httpClient.get<User>(`${environment.apiUrl}/users/${email}`).pipe(
+            tap((userData) => {
+                this.user.set(userData);
+                localStorage.setItem('user', JSON.stringify(userData)); // persist
+            }),
+            catchError((error) => {
+                console.error('Failed to load user:', error);
+                return throwError(() => new Error('Failed to load user.'));
+            })
+        );
+    }
 }

@@ -1,0 +1,93 @@
+<div class="retouren">
+    <h2>Retouren</h2>
+    <ul>
+        <li *ngFor="let order of filteredOrders; trackBy: trackByOrderId">
+            <h3>Order #{{ order.orderId }}</h3>
+            <div class="order-items">
+                <ng-container *ngFor="let item of order.orderItems; trackBy: trackByOrderItemId">
+                    <div class="product-card" *ngIf="item.product && item.orderItemId">
+                        <ng-container *ngFor="let i of createRange(item.quantity); trackBy: trackByIndex">
+                            <label class="product-label">
+                                <input
+                                        type="checkbox"
+                                        class="styled-checkbox"
+                                        [ngModel]="itemSelections[order.orderId.toString()]?.[item.orderItemId.toString()]?.[i]"
+                                        (ngModelChange)="onCheckboxChange(order.orderId.toString(), item.orderItemId.toString(), i, $event)"
+                                />
+                                <span class="custom-checkbox"></span>
+                                <app-product
+                                        [product]="item.product"
+                                        [hideBuyButton]="true">
+                                </app-product>
+                            </label>
+                        </ng-container>
+                    </div>
+                </ng-container>
+            </div>
+        </li>
+    </ul>
+
+
+    <button (click)="handleRetouren()" [disabled]="!isAnyItemSelected()">Retouren</button>
+
+    <div class="modal-backdrop" *ngIf="showReturnForm" (click)="cancelReturnRequest()"></div>
+
+    <div class="modal" *ngIf="showReturnForm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header">
+            <h2 id="modalTitle">Retouraanvraag</h2>
+            <button type="button" class="close-button" (click)="cancelReturnRequest()" aria-label="Close modal">&times;</button>
+        </div>
+
+        <form (ngSubmit)="submitReturnRequest()">
+
+            <label>
+                Ordernummer:
+                <input type="text" [(ngModel)]="returnForm.ordernummer" name="ordernummer" readonly />
+            </label>
+
+            <fieldset>
+                <legend>Klantgegevens</legend>
+                <label>
+                    Naam:
+                    <input type="text" [(ngModel)]="returnForm.klantNaam" name="klantNaam" required />
+                </label>
+                <label>
+                    E-mailadres:
+                    <input type="email" [(ngModel)]="returnForm.klantEmail" name="klantEmail" required />
+                </label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Productgegevens</legend>
+                <label>
+                    Productnaam:
+                    <input type="text" [(ngModel)]="returnForm.productNaam" name="productNaam" readonly />
+                </label>
+            </fieldset>
+
+            <label>
+                Reden van retour:
+                <select [(ngModel)]="returnForm.reden" name="reden" required>
+                    <option value="" disabled selected>Selecteer een reden</option>
+                    <option value="Breuk">Breuk</option>
+                    <option value="Schade">Schade</option>
+                    <option value="Miscellaneous">Miscellaneous</option>
+                </select>
+            </label>
+
+            <label>
+                Datum van retouraanvraag:
+                <input type="date" [value] ="returnForm.datumRetouraanvraag" disabled />
+            </label>
+            <label>
+                Datum van ontvangst:
+                <input type="date" [value]="returnForm.datumOntvangst" disabled />
+            </label>
+
+            <button type="submit">Verzenden</button>
+            <button type="button" (click)="cancelReturnRequest()">Annuleren</button>
+        </form>
+    </div>
+
+
+</div>

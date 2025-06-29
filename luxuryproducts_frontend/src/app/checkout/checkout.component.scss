@@ -1,91 +1,161 @@
+// Kleuren en typografie
+$primary-color: #4a6cf7;
+$accent-color: #f7f9fc;
+$danger-color: #ff4d4f;
+$success-color: #28a745;
+$text-color: #333;
+$border-color: #d0d7e2;
+
+$font-base: 'Inter', sans-serif;
+$font-size-base: 1rem;
+$font-size-small: 0.875rem;
+$font-size-heading: 1.5rem;
+
 .backdrop {
-  background-color: rgba(0, 0, 0, 0.9);
+  background-color: rgba(0, 0, 0, 0.75);
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100vh;
+  z-index: 10;
 }
 
 dialog {
   width: 90%;
   max-width: 40rem;
-  background-color: #ffffff;
-  border-radius: 15px;
+  margin: 5rem auto;
+  background-color: white;
   border: none;
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
-  overflow: hidden;
-  padding: 1rem;
-  top: 5rem;
-  margin: 0 auto;
-  .h2{
-    margin: 0;
-    color: black;
+  border-radius: 1rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  padding: 2.5rem;
+  font-family: $font-base;
+  font-size: $font-size-base;
+  z-index: 20;
+
+  h2 {
+    font-size: $font-size-heading;
+    color: $text-color;
+    margin-top: 0;
+    margin-bottom: 1rem;
   }
-  .full-name,
-  .place-postcode{
+
+  .form-row {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     gap: 1rem;
-  }
+    margin-bottom: 1.5rem;
+
+    &.double {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+
+      p {
+        flex: 1;
+        min-width: 45%;
+      }
+    }
 
     label {
-      display: flex;
-      font-weight: bold;
-      font-size: 0.85rem;
-      color: #000000;
+      font-weight: 600;
+      font-size: $font-size-small;
+      color: $text-color;
+      margin-bottom: 0.25rem;
+      display: block;
     }
-  input,
-  textarea {
-    width: 100%;
-    font: inherit;
-    padding: 0.15rem 0.25rem;
-    border-radius: 4px;
-    border: 1px solid #7400ff;
-    background-color: #e5e5ff;
 
-  }
-  input::placeholder {
-    opacity: 0.3;
-  }
-  input[type=number]::-webkit-outer-spin-button,
-  input[type=number]::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
+    input,
+    textarea,
+    select {
+      width: 100%;
+      font: inherit;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      border: 1px solid $border-color;
+      background-color: $accent-color;
+      transition: border-color 0.2s, background-color 0.2s;
+      color: $text-color;
+
+      &:focus {
+        outline: none;
+        border-color: $primary-color;
+        background-color: white;
+      }
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      opacity: 0.6;
+    }
+
+    input[type='number']::-webkit-outer-spin-button,
+    input[type='number']::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    small {
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      display: block;
+    }
   }
 
-  .actions{
-    margin: 1rem 0 0;
+  .actions {
     display: flex;
     justify-content: flex-end;
-    gap: 0.5rem;
-  }
-  button{
-    font: inherit;
-    font-size: 0.85rem;
-    cursor: pointer;
-    border: none;
-    padding: 1rem 1.25rem;
-    border-radius: 7px;
-    background-color: #93b3f3 ;
+    gap: 1rem;
+    margin-top: 2rem;
+
+    button {
+      font: inherit;
+      font-size: $font-size-small;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background-color: $accent-color;
+      color: $text-color;
+    }
+
+    .submit-button {
+      background-color: $primary-color;
+      color: white;
+
+      &:hover {
+        background-color: darken($primary-color, 10%);
+      }
+    }
+
+    .cancel-button {
+      background-color: #e0e0e0;
+      color: #333;
+
+      &:hover {
+        background-color: $danger-color;
+        color: white;
+      }
+    }
+
+    .login-btn,
+    .register-button {
+      background-color: $primary-color;
+      color: white;
+
+      &:hover {
+        background-color: darken($primary-color, 10%);
+      }
+    }
   }
 
+  .wrong-message {
+    color: $danger-color;
+  }
 
-  .submit-button:hover{
-    background-color: blue;
-    color: white;
-  }
-  .cancel-button:hover{
-    background-color: red;
-    color: white;
-  }
-  .wrong-message{
-    color: red;
-  }
   .correct-message {
-    color: green;
-
+    color: $success-color;
   }
-
 }
-

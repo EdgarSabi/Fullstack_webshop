@@ -1,0 +1,17 @@
+<app-adminpanel-product-card>
+  <article class="product-info" [routerLink]="['/adminpanel_products', product.productId]">
+    <figure class="product-images">
+      <app-image-slider [images]="product.imageUrls || []"></app-image-slider>
+    </figure>
+
+    <h2>Product ID: {{ product.productId }}</h2>
+    <h3>{{ product.name }}</h3>
+    <p>{{ product.description }}</p>
+    <span class="price">€{{ product.price }}</span>
+
+    <div class="admin-button-group" (click)="$event.stopPropagation()">
+      <button class="btn btn--update" (click)="onClickUpdateSendProductId(product.productId)" [routerLink]="['/update-product-by-id', product.productId]">{{ 'product.update' | translate }}</button>
+      <button class="btn btn--delete" (click)="onSelectDeleteProduct(product)" [disabled]="isDeleting(product.productId)">{{ 'shopping-cart.remove' | translate }}</button>
+    </div>
+  </article>
+</app-adminpanel-product-card>
