@@ -28,6 +28,11 @@ export class CustomUserService {
         localStorage.setItem('user', JSON.stringify(user)); // save to localStorage
     }
 
+    clearUserInfo() {
+        this.user.set(null);
+        localStorage.removeItem('user'); // remove from localStorage
+    }
+
     public loadUserByEmail(email: string) {
         return this.httpClient.get<User>(`${environment.apiUrl}/users/${email}`).pipe(
             tap((userData) => {

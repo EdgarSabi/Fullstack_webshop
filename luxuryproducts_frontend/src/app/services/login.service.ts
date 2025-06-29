@@ -4,12 +4,14 @@ import { HttpClient } from "@angular/common/http";
 import { Token } from "../models/token";
 import { BehaviorSubject, tap } from "rxjs";
 import { environment } from "../../environments/environment";
+import { CustomUserService } from "./customUser.service.";
 
 @Injectable({
   providedIn: "root",
 })
 export class LoginService {
   private httpClient = inject(HttpClient);
+  private customUserService = inject(CustomUserService);
   private loggedIn: boolean = false;
   private token: string | null = null;
   private loginStatusSubject: BehaviorSubject<boolean> =
@@ -20,6 +22,7 @@ export class LoginService {
     this.loadTokensFromLocalStorage();
     if (this.token != null) {
       this.loggedIn = true;
+      this.loggedInSignal.set(true);
       this.isAdminSignal.set(this.checkAdmin(this.token));
       this.refreshTokenIfNeeded();
     }
@@ -55,7 +58,10 @@ export class LoginService {
   public logout() {
     this.loggedIn = false;
     this.token = null;
+    this.loggedInSignal.set(false);
+    this.isAdminSignal.set(false);
     this.removeTokensFromLocalStorage();
+    this.customUserService.clearUserInfo(); // Clear user info when logging out
   }
 
   login(login: Login) {
@@ -75,9 +81,6 @@ export class LoginService {
 
 
 
-  private loadTokenFromLocalStorage() {
-    this.token = localStorage.getItem("authToken");
-  }
 
   public getLoggedInEmail(): string | null {
     const token = this.getAuthToken();
