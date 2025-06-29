@@ -81,7 +81,7 @@
       <ul class="giftcard-list">
         @for (giftcard of appliedGiftcards(); track giftcard.code) {
         <li class="applied-giftcard">
-          <span>{{ giftcard.code }}: -€{{ giftcard.currentBalance }}</span>
+          <span>{{ giftcard.code }}: - €{{ giftcard.currentBalance.toFixed(2) }}</span>
           <button (click)="removeGiftcard(giftcard.code)">{{ 'shopping-cart.remove' | translate }}</button>
         </li>
         }
