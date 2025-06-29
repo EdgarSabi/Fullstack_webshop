@@ -42,7 +42,7 @@ public class GiftcardServiceTest {
         user = new CustomUser();
         user.setUserId(1L);
         product = new Product();
-        product.setId(1L);
+        product.setProductId(1L);
         product.setName("Test Product");
         orderItem = new OrderItem();
     }
@@ -64,33 +64,13 @@ public class GiftcardServiceTest {
     }
 
 
-
-    @Test
-    public void testRedeemGiftCard_Success() {
-        Giftcard giftcard = new Giftcard();
-        giftcard.setCode("ABC123");
-        giftcard.setCurrentBalance(50.0);
-        giftcard.setActive(true);
-        giftcard.setExpiryDate(LocalDateTime.now().plusDays(1));
-        giftcard.setOwner(user);
-
-        when(giftcardRepository.findByCode("ABC123")).thenReturn(Optional.of(giftcard));
-        when(userRepository.findById(1L)).thenReturn(Optional.of(user));
-        when(giftcardRepository.save(any(Giftcard.class))).thenAnswer(i -> i.getArguments()[0]);
-
-        Giftcard redeemed = giftcardService.redeemGiftCard("ABC123", 1L);
-
-        assertEquals(0.0, redeemed.getCurrentBalance());
-        assertFalse(redeemed.isActive());
-    }
-
     @Test
     void generateGiftcardCode_shouldGenerateRandomCodeOfCorrectLength() {
         CustomUser mockUser = new CustomUser();
         mockUser.setUserId(1L);
 
         Product mockProduct = new Product();
-        mockProduct.setId(1L);
+        mockProduct.setProductId(1L);
 
         when(userRepository.findById(1L)).thenReturn(Optional.of(mockUser));
         when(productRepository.findById(1L)).thenReturn(Optional.of(mockProduct));
@@ -170,6 +150,76 @@ public class GiftcardServiceTest {
 
         assertEquals(0.0, updated.getCurrentBalance());
         assertFalse(updated.isActive());
+    }
+
+    @Test
+    public void testUpdateGiftcardBalance_PartialUse() {
+        Giftcard giftcard = new Giftcard();
+        giftcard.setCode("XYZ456");
+        giftcard.setCurrentBalance(10000.0);
+        giftcard.setActive(true);
+        giftcard.setExpiryDate(LocalDateTime.now().plusDays(1));
+
+        when(giftcardRepository.findByCode("XYZ456")).thenReturn(Optional.of(giftcard));
+        when(giftcardRepository.save(any(Giftcard.class))).thenAnswer(i -> i.getArguments()[0]);
+
+        Giftcard updated = giftcardService.updateGiftcardBalance("XYZ456", 6699.0);
+
+        assertEquals(3301.0, updated.getCurrentBalance());
+        assertTrue(updated.isActive());
+    }
+
+    @Test
+    public void testExecuteGiftcardRedemption_DoesNotModifyBalance() {
+        // Arrange
+        Giftcard giftcard = new Giftcard();
+        giftcard.setCode("TEST123");
+        giftcard.setCurrentBalance(10000.0);
+        giftcard.setActive(true);
+        giftcard.setExpiryDate(LocalDateTime.now().plusDays(1));
+        giftcard.setOwner(new CustomUser());
+
+        CustomUser newOwner = new CustomUser();
+        newOwner.setUserId(2L);
+
+        when(giftcardRepository.findByCode("TEST123")).thenReturn(Optional.of(giftcard));
+        when(userRepository.findById(2L)).thenReturn(Optional.of(newOwner));
+        when(giftcardRepository.save(any(Giftcard.class))).thenAnswer(i -> i.getArguments()[0]);
+
+        // Act
+        Giftcard redeemed = giftcardService.executeGiftcardRedemption("TEST123", 2L);
+
+        // Assert
+        assertEquals(10000.0, redeemed.getCurrentBalance());
+        assertTrue(redeemed.isActive());
+        assertEquals(newOwner, redeemed.getOwner());
+        assertEquals(newOwner, redeemed.getCardUser());
+    }
+
+    @Test
+    public void testRedeemGiftCard_DoesNotModifyBalance() {
+        // Arrange
+        Giftcard giftcard = new Giftcard();
+        giftcard.setCode("TEST456");
+        giftcard.setCurrentBalance(10000.0);
+        giftcard.setActive(true);
+        giftcard.setExpiryDate(LocalDateTime.now().plusDays(1));
+        giftcard.setOwner(new CustomUser());
+
+        CustomUser newOwner = new CustomUser();
+        newOwner.setUserId(2L);
+
+        when(giftcardRepository.findByCode("TEST456")).thenReturn(Optional.of(giftcard));
+        when(userRepository.findById(2L)).thenReturn(Optional.of(newOwner));
+        when(giftcardRepository.save(any(Giftcard.class))).thenAnswer(i -> i.getArguments()[0]);
+
+        // Act
+        Giftcard redeemed = giftcardService.redeemGiftCard("TEST456", 2L);
+
+        // Assert
+        assertEquals(10000.0, redeemed.getCurrentBalance());
+        assertTrue(redeemed.isActive());
+        assertEquals(newOwner, redeemed.getOwner());
     }
 
 

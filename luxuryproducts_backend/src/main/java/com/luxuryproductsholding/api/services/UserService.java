@@ -29,13 +29,9 @@ public class UserService implements UserDetailsService {
             throw new UsernameNotFoundException("User not found with email: " + email);
         }
 
-        String role = customUser.isAdmin() ? "ROLE_ADMIN" : "ROLE_USER";
-        System.out.println("Gevonden gebruiker: " + email);
-        System.out.println("Is admin? " + customUser.isAdmin());
-        System.out.println("Toegekende rol: " + role);
+        String role = customUser.getUserType();
 
         List<GrantedAuthority> authorities = List.of(new SimpleGrantedAuthority(role));
-        System.out.println("Authorities: " + authorities);
 
         return new User(email, customUser.getPassword(), authorities);
     }

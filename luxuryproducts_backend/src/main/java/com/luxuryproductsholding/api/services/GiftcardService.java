@@ -1,11 +1,15 @@
 package com.luxuryproductsholding.api.services;
 
 import com.luxuryproductsholding.api.dao.GiftcardRepository;
+import com.luxuryproductsholding.api.dao.ImageUrlRepository;
 import com.luxuryproductsholding.api.dao.ProductRepository;
 import com.luxuryproductsholding.api.dao.UserRepository;
 import com.luxuryproductsholding.api.dto.GiftcardDTO;
+import com.luxuryproductsholding.api.dto.GiftcardProductDTO;
+import com.luxuryproductsholding.api.dto.ImageUrlDTO;
 import com.luxuryproductsholding.api.models.CustomUser;
 import com.luxuryproductsholding.api.models.Giftcard;
+import com.luxuryproductsholding.api.models.ImageUrl;
 import com.luxuryproductsholding.api.models.OrderItem;
 import com.luxuryproductsholding.api.models.Product;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,12 +27,15 @@ public class GiftcardService {
     private final GiftcardRepository giftcardRepository;
     private final UserRepository userRepository;
     private final ProductRepository productRepository;
+    private final ImageUrlRepository imageUrlRepository;
 
     @Autowired
-    public GiftcardService(GiftcardRepository giftcardRepository, UserRepository userRepository, ProductRepository productRepository) {
+    public GiftcardService(GiftcardRepository giftcardRepository, UserRepository userRepository, 
+                          ProductRepository productRepository, ImageUrlRepository imageUrlRepository) {
         this.giftcardRepository = giftcardRepository;
         this.userRepository = userRepository;
         this.productRepository = productRepository;
+        this.imageUrlRepository = imageUrlRepository;
     }
 
     public Giftcard createGiftcard(Long productId, Long ownerId, double amount, OrderItem orderItem
@@ -96,15 +103,13 @@ public class GiftcardService {
         Giftcard giftCard = giftcardRepository.findByCode(code)
                 .orElseThrow(() -> new RuntimeException("Gift card not found"));
 
+        // Change owner but don't modify the balance
         changeOwner(giftCard, userId);
 
-        Double amount = giftCard.getCurrentBalance();
-        Double newBalance = giftCard.getCurrentBalance() - amount;
-        giftCard.setCurrentBalance(newBalance);
-
-        if(newBalance <= 0) {
-            giftCard.setActive(false);
-        }
+        // Set the card user
+        CustomUser user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        giftCard.setCardUser(user);
 
         return giftcardRepository.save(giftCard);
     }
@@ -133,44 +138,53 @@ public class GiftcardService {
     }
 
     public Giftcard redeemGiftCard(String code, Long userId) {
+        System.out.println("Attempting to redeem gift card with code: " + code + " for user ID: " + userId);
+
+        // Validate the giftcard and set the cardUser
         Giftcard giftCard = validateAndUseGiftCard(code, userId);
-        Double amount = giftCard.getCurrentBalance();
-        Double newBalance = giftCard.getCurrentBalance() - amount;
-        giftCard.setCurrentBalance(newBalance);
+        System.out.println("Gift card validated successfully. Current owner will be changed.");
 
-        if (newBalance <= 0) {
-            giftCard.setActive(false);
-        }
-
+        // Change owner but don't modify the balance
         changeOwner(giftCard, userId);
+        System.out.println("Gift card ownership changed to user ID: " + userId);
 
-        return giftcardRepository.save(giftCard);
+        Giftcard savedGiftCard = giftcardRepository.save(giftCard);
+        System.out.println("Gift card successfully saved after redemption. New owner: " + savedGiftCard.getCardUser());
+
+        return savedGiftCard;
     }
 
-
     public Giftcard updateGiftcardBalance(String code, Double amountUsed) {
+        System.out.println("Updating balance for gift card with code: " + code + ". Amount used: " + amountUsed);
+
         Giftcard giftCard = giftcardRepository.findByCode(code)
                 .orElseThrow(() -> new RuntimeException("Gift card not found"));
 
         if (giftCard.getExpiryDate() != null && giftCard.getExpiryDate().isBefore(LocalDateTime.now())) {
+            System.out.println("Gift card has expired.");
             throw new RuntimeException("Gift card has expired");
         }
 
         if (!giftCard.isActive() && giftCard.getCurrentBalance() > 0) {
-
+            System.out.println("Gift card is not active but has a balance.");
             throw new RuntimeException("Gift card is not active. Please check if it has been used or deactivated.");
         }
 
         Double newBalance = giftCard.getCurrentBalance() - amountUsed;
+        System.out.println("New balance calculated: " + newBalance);
 
         giftCard.setCurrentBalance(newBalance);
 
         if (newBalance <= 0) {
             giftCard.setActive(false);
             giftCard.setCurrentBalance(0.0);
+            System.out.println("Gift card balance is depleted. Marking as inactive.");
         }
 
-        return giftcardRepository.save(giftCard);
+        Giftcard updatedGiftCard = giftcardRepository.save(giftCard);
+        System.out.println("Gift card balance updated and saved. Current balance: " + updatedGiftCard.getCurrentBalance());
+
+        return updatedGiftCard;
     }
 
     public boolean isGiftCardValid(String code) {
@@ -188,9 +202,17 @@ public class GiftcardService {
 
 
     public Double getGiftCardBalance(String code) {
-        return giftcardRepository.findByCode(code)
+        System.out.println("Retrieving balance for gift card with code: " + code);
+
+        Double balance = giftcardRepository.findByCode(code)
                 .map(Giftcard::getCurrentBalance)
-                .orElseThrow(() -> new RuntimeException("Gift card not found"));
+                .orElseThrow(() -> {
+                    System.out.println("Gift card not found.");
+                    return new RuntimeException("Gift card not found");
+                });
+
+        System.out.println("Gift card balance: " + balance);
+        return balance;
     }
 
 
@@ -200,10 +222,66 @@ public class GiftcardService {
                 giftcard.getCurrentBalance(),
                 giftcard.getExpiryDate(),
                 giftcard.isActive(),
-                giftcard.getProduct().getId(),
+                giftcard.getProduct().getProductId(),
                 giftcard.getProduct().getName()
         );
     }
 
-}
+    /**
+     * Creates a new gift card product and an associated gift card.
+     * 
+     * @param giftcardProductDTO The DTO containing the gift card product details
+     * @return The created gift card
+     */
+    public Giftcard createGiftcardProduct(GiftcardProductDTO giftcardProductDTO) {
+        // Create the product
+        Product product = new Product(
+                giftcardProductDTO.name,
+                "GC-" + System.currentTimeMillis(), // Generate a unique manufacturer code
+                giftcardProductDTO.price,
+                giftcardProductDTO.description,
+                giftcardProductDTO.brand,
+                giftcardProductDTO.warranty,
+                giftcardProductDTO.amount,
+                true // isGiftcard = true
+        );
 
+        // Save the product
+        product = productRepository.save(product);
+
+        // Add images if provided
+        if (giftcardProductDTO.imageUrlDTO != null && !giftcardProductDTO.imageUrlDTO.isEmpty()) {
+            for (ImageUrlDTO imageUrlDTO : giftcardProductDTO.imageUrlDTO) {
+                ImageUrl imageUrl = new ImageUrl(imageUrlDTO.imageUrl, product);
+                imageUrlRepository.save(imageUrl);
+            }
+        } else {
+            // Add default gift card image if no image is provided
+            ImageUrl imageUrl = new ImageUrl("https://i.ibb.co/j990fn7P/LegeGC.png", product);
+            imageUrlRepository.save(imageUrl);
+        }
+
+        // Get the admin user
+        CustomUser admin = userRepository.findByEmail("admin@mail.com");
+        if (admin == null) {
+            throw new RuntimeException("Admin user not found");
+        }
+
+        // Create the gift card
+        String code = generateUniqueGCCode();
+
+        Giftcard giftcard = new Giftcard();
+        giftcard.setCode(code);
+        // Always use price as the initial balance
+        giftcard.setOriginalAmount(giftcardProductDTO.price);
+        giftcard.setCurrentBalance(giftcardProductDTO.price);
+        // Always set expiry date to 2 years from now
+        giftcard.setExpiryDate(LocalDateTime.now().plusYears(2));
+        giftcard.setProduct(product);
+        giftcard.setOwner(admin);
+        giftcard.setActive(true);
+
+        // Save the gift card
+        return giftcardRepository.save(giftcard);
+    }
+}

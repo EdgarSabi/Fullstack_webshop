@@ -8,19 +8,16 @@
   <ul class="navbar" [class.active]="isNavbarActive">
     <li><a routerLink="/">{{ 'header.home' | translate}} </a></li>
     <li><a routerLink="/products">{{ 'header.all-product' | translate}}</a></li>
+    <li><a routerLink="/Retouren">Retouren</a>
   </ul>
   <div class="search-bar">
-    <input type="text" placeholder="Search products..."   />
-<!--    @for(product of products(); track product.product_id){-->
-<!--      <a> {{product.name}} </a>-->
-<!--    }-->
-
+    <input type="text" placeholder="{{ 'header.search-placeholder' | translate }}"   />
     <button><i class="fas fa-search"></i></button>
   </div>
 
   <app-switch-language></app-switch-language>
   <div class="header-actions">
-    <button *ngIf="isLoggedIn && isAdmin" class="icon-btn" routerLink="/admin">  <i class="fas fa-user-shield"></i></button>
+    <button *ngIf="isAdmin" class="icon-btn" routerLink="/adminpanel">  <i class="fas fa-user-shield"></i></button>
     <button class="icon-btn" (click)="onUserClick()"><i class="fas fa-user"></i></button>
     <button class="icon-btn" routerLink="/cart"><i class="fas fa-shopping-cart"></i></button>
   </div>

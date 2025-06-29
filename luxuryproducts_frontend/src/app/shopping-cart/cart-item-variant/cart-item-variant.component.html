@@ -1,0 +1,15 @@
+<div class="itemVariant-card">
+    <img src="https://chronexttime.imgix.net/V/8/V85849/V85849_1_det.png?w=570&ar=1:1&auto=format&fm=png&q=55&usm=50&usmrad=1.5&dpr=2&trim=color&fit=fill&auto=compress&bg=FFFFFF&bg-remove=true" alt="not found">
+    <div class="itemVariant-info-text">
+        <h3>{{itemVariant.variant.sku}}</h3>
+        <p>{{itemVariant.variant.product}}</p>
+        <p class="price">Price: €{{ itemVariant.variant.price }}</p>
+        <p class="price">Total: €{{ itemVariant.variant.price * itemVariant.quantity }}</p>
+    </div>
+    <div class="itemVariant-info-button">
+        <button class="minus-itemVariant" (click)="decreaseVariantQuantity(itemVariant.variant.variantId!)">-</button>
+        <span class="quantity">{{itemVariant.quantity}}</span>
+        <button class="minus-itemVariant" (click)="increaseVariantQuantity(itemVariant.variant.variantId!)">+</button>
+        <button class="remove-btn" (click)="removeItemVariant(itemVariant.variant.variantId!)"> Remove <i class="fa-solid fa-trash-can"></i></button>
+    </div>
+</div>

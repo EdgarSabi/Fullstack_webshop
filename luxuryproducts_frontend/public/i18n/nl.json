@@ -1,10 +1,160 @@
 {
   "header": {
-    "home": "Hoofd pagina",
-    "all-product": "Alle producten"
+    "home": "Hoofdpagina",
+    "all-product": "Alle producten",
+    "search-placeholder": "Zoek producten..."
   },
   "switch-language":{
     "switchToNL": "Zet de taal naar Nederlands",
     "switchToEN": "Zet de taal naar Engels"
+  },
+  "special-product": {
+    "title": "Luxe producten",
+    "description": "Dompel jezelf onder in hoogwaardige producten",
+    "buy-now": "Nu kopen"
+  },
+  "home-categories": {
+    "title": "Welke categorie zoek je?",
+    "wireless": "Draadloos",
+    "gaming": "Gaming",
+    "studio": "Studio & Professioneel",
+    "sports": "Sport & Workout"
+  },
+  "home-new-products": {
+    "title": "Producten"
+  },
+  "shopping-cart": {
+    "title": "Winkelwagen",
+    "apply-gift-cards": "Cadeaubonnen toepassen",
+    "gift-card-code-placeholder": "Voer cadeauboncode in",
+    "apply-gift-card": "Cadeaubon toepassen",
+    "remove": "Verwijderen",
+    "remove-all-gift-cards": "Alle cadeaubonnen verwijderen",
+    "total": "Totaal",
+    "subtotal": "Subtotaal",
+    "gift-card-discount": "Cadeaubon korting",
+    "final-total": "Eindtotaal",
+    "remove-all-items": "Alle items verwijderen",
+    "checkout": "Afrekenen",
+    "pay": "Betalen",
+    "my-giftcards": "Mijn Cadeaubonnen",
+    "loading-giftcards": "Cadeaubonnen laden",
+    "no-giftcards": "Je hebt geen actieve cadeaubonnen.",
+    "expires": "Verloopt op",
+    "apply": "Toepassen"
+  },
+  "product-detail": {
+    "description": "Beschrijving",
+    "brand": "Merk",
+    "warranty": "Garantie",
+    "price": "Prijs",
+    "add-to-cart": "Toevoegen aan winkelwagen",
+    "specifications": "Specificaties",
+    "variants": "Varianten",
+    "stock": "Voorraad",
+    "attributes": "Kenmerken"
+  },
+  "login": {
+    "title": "Inloggen",
+    "welcome": "Welkom terug! Log in op je account.",
+    "email-placeholder": "Voer je e-mailadres in",
+    "password-placeholder": "Voer je wachtwoord in",
+    "error-message": "Het e-mailadres of wachtwoord dat je hebt ingevoerd is onjuist. Controleer je gegevens en probeer het opnieuw. Als je problemen blijft ondervinden, overweeg dan je wachtwoord opnieuw in te stellen of je e-mailadres te verifiëren",
+    "login-button": "Inloggen",
+    "new-user": "Nieuwe gebruiker?",
+    "register-button": "Registreren"
+  },
+  "register": {
+    "title": "Registreren",
+    "first-name": "Voornaam",
+    "infix": "Tussenvoegsel",
+    "last-name": "Achternaam",
+    "date-of-birth": "Geboortedatum",
+    "address": "Adres",
+    "house-number": "Huisnummer",
+    "postcode": "Postcode",
+    "phone-number": "Telefoonnummer",
+    "email": "E-mail",
+    "password": "Wachtwoord",
+    "required": "Verplicht",
+    "optional": "Optioneel",
+    "submit": "Versturen",
+    "correct": "Correct",
+    "validation": {
+      "first-name": "Voornaam is verplicht en moet minimaal 2 tekens bevatten",
+      "last-name": "Achternaam is verplicht en moet minimaal 2 tekens bevatten",
+      "date-of-birth": "Geboortedatum is verplicht",
+      "address": "Adres is verplicht",
+      "house-number": "Voer je huisnummer correct in",
+      "postcode": "Er is iets misgegaan, voer een geldige postcode in",
+      "phone-number": "Er is iets misgegaan, voer een geldig telefoonnummer in",
+      "email": "Er is iets misgegaan, voer een geldig e-mailadres in.",
+      "password": "Ongeldig wachtwoord. Je wachtwoord moet minimaal één hoofdletter, één kleine letter, één cijfer en één speciaal teken bevatten. Probeer het opnieuw."
+    }
+  },
+  "user-profile": {
+    "date-of-birth": "Geboortedatum",
+    "email": "E-mail",
+    "phone": "Telefoon",
+    "address": "Adres",
+    "house-number": "Huisnummer",
+    "postcode": "Postcode",
+    "logout": "Uitloggen",
+    "order-history": "Bestelgeschiedenis",
+    "order-id": "Bestelnummer",
+    "date": "Datum",
+    "total": "Totaal",
+    "quantity": "Aantal",
+    "price": "Prijs",
+    "amount-paid-giftcard": "Bedrag betaald met cadeaubon",
+    "paid-with-giftcard-code": "betaald met Cadeaubon code",
+    "items": "Artikelen",
+    "payment": "Betaling",
+    "variants": "Varianten",
+    "my-giftcards": "Mijn Cadeaubonnen",
+    "no-giftcards": "Je hebt nog geen cadeaubonnen gekocht.",
+    "active": "Actief",
+    "inactive": "Inactief",
+    "original": "Origineel",
+    "current": "Huidig",
+    "expires": "Verloopt op",
+    "adminpanel": "Admin Paneel"
+  },
+  "product": {
+    "price": "Prijs",
+    "buy-now": "Nu kopen",
+    "update": "Bewerken"
+  },
+  "create-giftcard": {
+    "title": "Cadeaubon Aanmaken",
+    "name": "Naam",
+    "description": "Beschrijving",
+    "price": "Prijs",
+    "brand": "Merk",
+    "warranty": "Garantie",
+    "amount": "Aantal",
+    "image-url": "Afbeelding URL",
+    "cancel": "Annuleren",
+    "creating": "Aanmaken...",
+    "create": "Cadeaubon Aanmaken",
+    "success": "Cadeaubon succesvol aangemaakt! Je kunt er nog een maken of klik ergens buiten dit venster om terug te gaan naar de productenlijst.",
+    "validation": {
+      "name-required": "Naam is verplicht",
+      "description-required": "Beschrijving is verplicht",
+      "price-required": "Prijs is verplicht",
+      "price-min": "Prijs moet groter zijn dan 0",
+      "brand-required": "Merk is verplicht",
+      "amount-required": "Aantal is verplicht",
+      "amount-min": "Aantal moet minimaal 1 zijn",
+      "correct-format": "Correct formaat"
+    }
+  },
+  "create-product": {
+  "title": "Product Toevoegen"
+  },
+    "popup": {
+    "cart-added": "toegevoegd aan winkelwagen",
+    "close": "Sluiten"
   }
+
 }

@@ -29,13 +29,35 @@ public class JWTUtil {
                 .sign(Algorithm.HMAC256(secret));
     }
 
-    public String validateTokenAndRetrieveSubject(String token) throws JWTVerificationException {
-        JWTVerifier verifier = JWT.require(Algorithm.HMAC256(secret))
-                .withSubject("User Details")
+    public String generateRefreshToken(String email, String role) throws IllegalArgumentException, JWTCreationException {
+        return JWT.create()
+                .withSubject("Refresh Token")
+                .withClaim("email", email)
+                .withClaim("role", role)
+                .withIssuedAt(new Date())
+                .withExpiresAt(this.createRefreshTokenExpirationDate())
                 .withIssuer("Duck Studios")
-                .build();
-        DecodedJWT jwt = verifier.verify(token);
-        return jwt.getClaim("email").asString();
+                .sign(Algorithm.HMAC256(secret));
+    }
+
+    public String validateTokenAndRetrieveSubject(String token) throws JWTVerificationException {
+        try {
+            // Try to verify as an access token
+            JWTVerifier accessVerifier = JWT.require(Algorithm.HMAC256(secret))
+                    .withSubject("User Details")
+                    .withIssuer("Duck Studios")
+                    .build();
+            DecodedJWT jwt = accessVerifier.verify(token);
+            return jwt.getClaim("email").asString();
+        } catch (JWTVerificationException e) {
+            // If that fails, try to verify as a refresh token
+            JWTVerifier refreshVerifier = JWT.require(Algorithm.HMAC256(secret))
+                    .withSubject("Refresh Token")
+                    .withIssuer("Duck Studios")
+                    .build();
+            DecodedJWT jwt = refreshVerifier.verify(token);
+            return jwt.getClaim("email").asString();
+        }
     }
 
     private Date createExpirationDate(){
@@ -44,5 +66,23 @@ public class JWTUtil {
         appendableDate.setTime(new Date());
         appendableDate.add(Calendar.HOUR, expirationHours);
         return appendableDate.getTime();
+    }
+
+    private Date createRefreshTokenExpirationDate() {
+        int expirationDays = 30; // Longer expiration time for refresh tokens
+        Calendar appendableDate = Calendar.getInstance();
+        appendableDate.setTime(new Date());
+        appendableDate.add(Calendar.DAY_OF_MONTH, expirationDays);
+        return appendableDate.getTime();
+    }
+
+    public String extractUserType(String token) {
+        DecodedJWT jwt = JWT.require(Algorithm.HMAC256(secret))
+                .withSubject("Refresh Token")
+                .withIssuer("Duck Studios")
+                .build()
+                .verify(token);
+
+        return jwt.getClaim("role").asString();
     }
 }

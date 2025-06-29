@@ -2,9 +2,11 @@ package com.luxuryproductsholding.api.controller;
 
 import com.luxuryproductsholding.api.dao.GiftcardDAO;
 import com.luxuryproductsholding.api.dao.GiftcardRepository;
+import com.luxuryproductsholding.api.dto.GiftcardProductDTO;
 import com.luxuryproductsholding.api.models.Giftcard;
 import com.luxuryproductsholding.api.services.GiftcardService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
@@ -80,8 +82,16 @@ public class GiftcardController {
             @RequestParam Long userId) {
         Map<String, List<Giftcard>> giftCards = new HashMap<>();
         giftCards.put("purchased", giftcardRepository.findByOwnerUserId(userId));
+        giftCards.put("using", giftcardRepository.findByCardUserUserId(userId));
         return ResponseEntity.ok(giftCards);
     }
 
-
+    @PostMapping("/create-product")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Giftcard> createGiftcardProduct(
+            @RequestBody GiftcardProductDTO giftcardProductDTO) {
+        System.out.println("Creating gift card with data: " + giftcardProductDTO);
+        Giftcard giftcard = giftcardService.createGiftcardProduct(giftcardProductDTO);
+        return ResponseEntity.ok(giftcard);
+    }
 }

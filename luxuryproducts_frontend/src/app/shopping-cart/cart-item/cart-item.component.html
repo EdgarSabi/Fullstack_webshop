@@ -1,16 +1,16 @@
 <div class="item-card">
-  <img src="headphone.jpg" alt="not found">
+  <img [src]="item.product.imageUrls && item.product.imageUrls.length > 0 ? item.product.imageUrls[0].imageUrl : 'assets/images/headphones.jpg'" alt="Product Image">
   <div class="item-info-text">
     <h3>{{item.product.name}}</h3>
     <p>{{item.product.description}}</p>
-    <p class="price">Price: €{{ item.product.price }}</p>
-    <p class="price">Total: €{{ item.product.price * item.quantity }}</p>
+    <p class="price">{{ 'product-detail.price' | translate }}: €{{ item.product.price }}</p>
+    <p class="price">{{ 'shopping-cart.total' | translate }}: €{{ item.product.price * item.quantity }}</p>
   </div>
   <div class="item-info-button">
-    <button class="minus-item" (click)="decreaseQuantity(item.product.id!)">-</button>
+    <button class="minus-item" (click)="decreaseQuantity(item.product.productId!)">-</button>
     <span class="quantity">{{item.quantity}}</span>
-    <button class="minus-item" (click)="increaseQuantity(item.product.id!)">+</button>
-    <button class="remove-btn" (click)="removeItem(item.product.id!)"> Remove <i class="fa-solid fa-trash-can"></i></button>
+    <button class="minus-item" (click)="increaseQuantity(item.product.productId!)">+</button>
+    <button class="remove-btn" (click)="removeItem(item.product.productId!)"> Remove <i class="fa-solid fa-trash-can"></i></button>
   </div>
 
 </div>

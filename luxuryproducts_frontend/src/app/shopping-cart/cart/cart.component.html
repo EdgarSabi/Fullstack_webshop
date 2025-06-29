@@ -1,26 +1,74 @@
 <div class="shopping-cart">
-  <h2><i class="fas fa-shopping-cart"></i> Shopping cart</h2>
+  <div class="my-giftcards-button" (click)="toggleMyGiftcards()">
+    <i class="fas fa-gift"></i> {{ 'shopping-cart.my-giftcards' | translate }}
+  </div>
+
+  <div class="my-giftcards-panel" *ngIf="showMyGiftcards()">
+    <div class="panel-header">
+      <h3>{{ 'shopping-cart.my-giftcards' | translate }}</h3>
+      <button class="close-button" (click)="toggleMyGiftcards()">×</button>
+    </div>
+
+    <div class="panel-content">
+      <div *ngIf="loadingGiftcards()" class="loading">
+        {{ 'shopping-cart.loading-giftcards' | translate }}...
+      </div>
+
+      <div *ngIf="giftcardError2()" class="error-message">
+        {{ giftcardError2() }}
+      </div>
+
+      <div *ngIf="!loadingGiftcards() && !giftcardError2() && userGiftcards().length === 0" class="no-giftcards">
+        {{ 'shopping-cart.no-giftcards' | translate }}
+      </div>
+
+      <div class="giftcards-list" *ngIf="userGiftcards().length > 0">
+        <div class="giftcard-item" *ngFor="let card of userGiftcards()">
+          <div class="card-header">
+            <span class="code">{{ card.code }}</span>
+            <span class="balance">€{{ card.currentBalance }}</span>
+          </div>
+          <div class="card-body">
+            <p class="expiry">{{ 'shopping-cart.expires' | translate }}: {{ formatExpiryDate(card.expiryDate) }}</p>
+            <button class="apply-button" (click)="applyGiftcardFromList(card.code)">
+              {{ 'shopping-cart.apply' | translate }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2><i class="fas fa-shopping-cart"></i> {{ 'shopping-cart.title' | translate }}</h2>
 
   <ul class="items-container">
-    @for(item of cartItems(); track item.product.id){
+    @for(item of cartItems(); track item.product.productId){
     <li>
       <app-cart-item [item]="item"></app-cart-item>
     </li>
     }
   </ul>
 
+    <ul class="item-variants-container">
+        @for(itemVariant of cartItemVariants(); track itemVariant.variant.variantId){
+            <li>
+                <app-cart-item-variant [itemVariant]="itemVariant"></app-cart-item-variant>
+            </li>
+        }
+    </ul>
+
   <div class="giftcard-section" *ngIf="totalPrice() > 0">
-    <h3>Apply Gift Cards</h3>
+    <h3>{{ 'shopping-cart.apply-gift-cards' | translate }}</h3>
 
     <div class="giftcard-form">
       <input
         type="text"
         [(ngModel)]="giftcardCode"
-        placeholder="Enter gift card code"
+        placeholder="{{ 'shopping-cart.gift-card-code-placeholder' | translate }}"
         class="giftcard-input"
       />
       <button (click)="applyGiftcard()" [disabled]="!giftcardCode">
-        Apply Gift Card
+        {{ 'shopping-cart.apply-gift-card' | translate }}
       </button>
     </div>
 
@@ -34,13 +82,13 @@
         @for (giftcard of appliedGiftcards(); track giftcard.code) {
         <li class="applied-giftcard">
           <span>{{ giftcard.code }}: -€{{ giftcard.currentBalance }}</span>
-          <button (click)="removeGiftcard(giftcard.code)">Remove</button>
+          <button (click)="removeGiftcard(giftcard.code)">{{ 'shopping-cart.remove' | translate }}</button>
         </li>
         }
       </ul>
       @if (appliedGiftcards().length > 1) {
       <button class="remove-all-btn" (click)="removeAllGiftcards()">
-        Remove All Gift Cards
+        {{ 'shopping-cart.remove-all-gift-cards' | translate }}
       </button>
       }
     </div>
@@ -48,18 +96,18 @@
   </div>
 
   <div class="cart-total">
-    <strong>Total: ${{ totalPrice() }}</strong>
-    <div class="subtotal">Subtotal: ${{ totalPrice() }}</div>
+    <strong>{{ 'shopping-cart.total' | translate }}: €{{ totalPrice() }}</strong>
+    <div class="subtotal">{{ 'shopping-cart.subtotal' | translate }}: €{{ totalPrice() }}</div>
     @if (giftcardDiscount() > 0) {
-    <div class="discount">Gift Card Discount: -${{ giftcardDiscount() }}</div>
+    <div class="discount">{{ 'shopping-cart.gift-card-discount' | translate }}: -€{{ giftcardDiscount() }}</div>
     }
-    <strong>Final Total: ${{ finalTotal() }}</strong>
+    <strong>{{ 'shopping-cart.final-total' | translate }}: €{{ finalTotal() }}</strong>
 
     <section class="cart-action-btns">
       <button class="remove-items-btn" (click)="removeAllItemsFromCart()">
-        <i class="fa-solid fa-trash-can"></i> Remove all item
+        <i class="fa-solid fa-trash-can"></i> {{ 'shopping-cart.remove-all-items' | translate }}
       </button>
-      <button class="checkout-button" routerLink="/checkout">checkout</button>
+      <button class="checkout-button" routerLink="/checkout">{{ 'shopping-cart.checkout' | translate }}</button>
     </section>
   </div>
 </div>

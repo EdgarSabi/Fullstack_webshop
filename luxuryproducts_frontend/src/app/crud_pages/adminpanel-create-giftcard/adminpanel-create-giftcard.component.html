@@ -1,0 +1,87 @@
+<div class="backdrop" (click)="goBack()"></div>
+<dialog open>
+  <h2>{{ 'create-giftcard.title' | translate }}</h2>
+
+  <div *ngIf="error" class="alert alert-danger">
+    {{ error }}
+  </div>
+
+  <div *ngIf="success" class="alert alert-success">
+    {{ success }}
+  </div>
+
+  <form [formGroup]="giftcardForm" (ngSubmit)="onSubmit()">
+    <div class="form-row">
+      <p>
+        <label>{{ 'create-giftcard.name' | translate }}</label>
+        <input type="text" formControlName="name" placeholder="Giftcard €.....">
+        @if(giftcardForm.get('name')?.touched && giftcardForm.get('name')?.errors?.['required']) {
+          <small class="wrong-message">{{ 'create-giftcard.validation.name-required' | translate }}</small>
+        }
+      </p>
+    </div>
+
+    <div class="form-row">
+      <p>
+        <label>{{ 'create-giftcard.description' | translate }}</label>
+        <textarea formControlName="description" placeholder="Digitale cadeaubon ter waarde van €....."></textarea>
+        @if(giftcardForm.get('description')?.touched && giftcardForm.get('description')?.errors?.['required']) {
+          <small class="wrong-message">{{ 'create-giftcard.validation.description-required' | translate }}</small>
+        }
+      </p>
+    </div>
+
+    <div class="form-row">
+      <p class="half-width">
+        <label>{{ 'create-giftcard.price' | translate }}</label>
+        <input type="number" formControlName="price" placeholder="Price">
+        @if(giftcardForm.get('price')?.touched && giftcardForm.get('price')?.errors?.['required']) {
+          <small class="wrong-message">{{ 'create-giftcard.validation.price-required' | translate }}</small>
+        }
+        @if(giftcardForm.get('price')?.touched && giftcardForm.get('price')?.errors?.['min']) {
+          <small class="wrong-message">{{ 'create-giftcard.validation.price-min' | translate }}</small>
+        }
+      </p>
+
+      <p class="half-width">
+        <label>{{ 'create-giftcard.brand' | translate }}</label>
+        <input type="text" formControlName="brand" placeholder="Luxury Products Holding">
+        @if(giftcardForm.get('brand')?.touched && giftcardForm.get('brand')?.errors?.['required']) {
+          <small class="wrong-message">{{ 'create-giftcard.validation.brand-required' | translate }}</small>
+        }
+      </p>
+    </div>
+
+    <div class="form-row">
+      <p class="half-width">
+        <label>{{ 'create-giftcard.warranty' | translate }}</label>
+        <input type="text" formControlName="warranty" placeholder="2 jaar">
+      </p>
+
+      <p class="half-width">
+        <label>{{ 'create-giftcard.amount' | translate }}</label>
+        <input type="number" formControlName="amount" placeholder="9999">
+        @if(giftcardForm.get('amount')?.touched && giftcardForm.get('amount')?.errors?.['required']) {
+          <small class="wrong-message">{{ 'create-giftcard.validation.amount-required' | translate }}</small>
+        }
+        @if(giftcardForm.get('amount')?.touched && giftcardForm.get('amount')?.errors?.['min']) {
+          <small class="wrong-message">{{ 'create-giftcard.validation.amount-min' | translate }}</small>
+        }
+      </p>
+    </div>
+
+    <div class="form-row">
+      <p class="full-width">
+        <label>{{ 'create-giftcard.image-url' | translate }}</label>
+        <input type="text" formControlName="imageUrl" placeholder="https://i.ibb.co/j990fn7P/LegeGC.png">
+      </p>
+    </div>
+
+    <div class="actions">
+      <button type="button" (click)="goBack()" class="cancel-button">{{ 'create-giftcard.cancel' | translate }}</button>
+      <button type="submit" [disabled]="giftcardForm.invalid || loading" class="submit-button">
+        {{ loading ? ('create-giftcard.creating' | translate) : ('create-giftcard.create' | translate) }}
+      </button>
+    </div>
+  </form>
+</dialog>
