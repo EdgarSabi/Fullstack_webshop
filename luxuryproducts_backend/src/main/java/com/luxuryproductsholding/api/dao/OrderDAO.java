@@ -91,7 +91,6 @@ public class OrderDAO {
             }
             OrderItem orderItem = new OrderItem(orderItemDTO.orderItemId, orderItemDTO.quantity, orderItemDTO.subtotal, order, product, variant, false);
 
-
             if (product.isGiftcard()) {
                 List<Giftcard> giftcards = new ArrayList<>();
                 OrderItem savedOrderItem = orderItemRepository.save(orderItem);
