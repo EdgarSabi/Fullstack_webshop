@@ -198,7 +198,7 @@ public class OrderDAO {
 
             }).toList();
 
-            // Convert UsedGiftcard entities to UsedGiftcardDTOs
+
             List<UsedGiftcardDTO> usedGiftcardDTOs = order.getUsedGiftcards().stream()
                     .map(usedGiftcard -> new UsedGiftcardDTO(
                             usedGiftcard.getGiftcard().getCode(),

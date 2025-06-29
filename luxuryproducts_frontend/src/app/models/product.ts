@@ -19,6 +19,7 @@ export interface Product{
   variants?: Variant[];
   imageUrls?: ImageUrl[];
   giftcard: boolean;
+  isGiftcard?: boolean;
   categoryId?: number;
   productSpecificationsDTO?: any[];
   imageUrlDTO?: any[];

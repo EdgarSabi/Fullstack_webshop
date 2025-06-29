@@ -1,9 +1,12 @@
 package com.luxuryproductsholding.api.dao;
 
 import com.luxuryproductsholding.api.models.Giftcard;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Optional;
 
 @Component
 public class GiftcardDAO {
@@ -21,6 +24,5 @@ public class GiftcardDAO {
     public List<Giftcard> getUserGiftCards(Long userId) {
         return giftcardRepository.findByCardUserUserId(userId);
     }
-
 
 }
