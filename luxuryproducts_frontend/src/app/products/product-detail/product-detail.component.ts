@@ -1,28 +1,27 @@
-import {Component, inject, OnInit, signal} from '@angular/core';
-import {ProductService} from '../../services/product.service';
-import {ActivatedRoute} from '@angular/router';
-import {CartService} from '../../services/cart.service';
-import {ImageSliderComponent} from '../image-slider/image-slider.component';
-import {TranslatePipe} from '@ngx-translate/core';
-import {Variant} from "../../models/variant";
-import {VariantService} from "../../services/variant.service";
-import {CommonModule} from "@angular/common";
-import {MatSnackBar, MatSnackBarModule} from '@angular/material/snack-bar';
+import { Component, inject, OnInit, signal } from "@angular/core";
+import { ProductService } from "../../services/product.service";
+import { ActivatedRoute } from "@angular/router";
+import { CartService } from "../../services/cart.service";
+import { ImageSliderComponent } from "../image-slider/image-slider.component";
+import { TranslatePipe } from "@ngx-translate/core";
+import { Variant } from "../../models/variant";
+import { VariantService } from "../../services/variant.service";
+import { CommonModule, Location } from "@angular/common";
+import { MatSnackBar, MatSnackBarModule } from "@angular/material/snack-bar";
 
 @Component({
-  selector: 'app-product-detail',
+  selector: "app-product-detail",
   imports: [
     ImageSliderComponent,
     TranslatePipe,
     CommonModule,
-    MatSnackBarModule
+    MatSnackBarModule,
   ],
-  templateUrl: './product-detail.component.html',
+  templateUrl: "./product-detail.component.html",
   standalone: true,
-  styleUrl: './product-detail.component.scss'
+  styleUrl: "./product-detail.component.scss",
 })
 export class ProductDetailComponent implements OnInit {
-
   private productService = inject(ProductService);
   private variantService = inject(VariantService);
   private cartService = inject(CartService);
@@ -34,13 +33,11 @@ export class ProductDetailComponent implements OnInit {
   variantId = signal<number | null>(null);
   protected variant = this.variantService.getVariant();
 
-  constructor(private snackBar: MatSnackBar,) {
-  }
-
+  constructor(private snackBar: MatSnackBar, private location: Location) {}
 
   ngOnInit() {
     this.route.paramMap.subscribe((params) => {
-      const id = params.get('id');
+      const id = params.get("id");
 
       if (id) {
         this.productId.set(+id);
@@ -49,20 +46,18 @@ export class ProductDetailComponent implements OnInit {
         setTimeout(() => {
           const prod = this.product();
           if (prod && prod.variants) {
-            prod.variants.forEach(variant => {
+            prod.variants.forEach((variant) => {
               if (!variant.productId) {
-                variant.productId = prod.productId; 
+                variant.productId = prod.productId;
               }
             });
           }
         }, 100); // 100ms delay
       } else {
-        console.error('Ongeldige productId in route:', id);
+        console.error("Ongeldige productId in route:", id);
       }
     });
   }
-
-
 
   onSelectBuyVariantNow(variant: Variant): void {
     if (!variant || variant.variantId == null) {
@@ -70,33 +65,41 @@ export class ProductDetailComponent implements OnInit {
       return;
     }
 
-
-    if (variant.productId == null && this.product() && this.product()!.productId != null) {
+    if (
+      variant.productId == null &&
+      this.product() &&
+      this.product()!.productId != null
+    ) {
       variant.productId = this.product()!.productId;
     }
 
-    if(variant.productId == null) {
-      console.warn("Attempted to add an invalid variant to cart but productId was null", variant);
+    if (variant.productId == null) {
+      console.warn(
+        "Attempted to add an invalid variant to cart but productId was null",
+        variant
+      );
       return;
     }
 
     this.cartService.addVariantToCart(variant);
 
-    this.snackBar.open(`Variant (SKU: ${variant.sku}) added to cart`, 'Close', {
-      duration: 3000, 
-      verticalPosition: 'top',
-      horizontalPosition: 'center',
+    this.snackBar.open(`Variant (SKU: ${variant.sku}) added to cart`, "Close", {
+      duration: 3000,
+      verticalPosition: "top",
+      horizontalPosition: "center",
     });
   }
 
-  onSelectBuyNow(){
+  onSelectBuyNow() {
     this.cartService.addToCart(this.product()!);
-    this.snackBar.open(`${this.product()!.name} added to cart`, 'Close', {
+    this.snackBar.open(`${this.product()!.name} added to cart`, "Close", {
       duration: 3000, // auto-dismiss after 3 seconds
-      verticalPosition: 'top',
-      horizontalPosition: 'center',
+      verticalPosition: "top",
+      horizontalPosition: "center",
     });
   }
-
-
+  
+  goBack(): void {
+    this.location.back();
+  }
 }

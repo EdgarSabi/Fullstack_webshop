@@ -26,7 +26,7 @@
         <div class="giftcard-item" *ngFor="let card of userGiftcards()">
           <div class="card-header">
             <span class="code">{{ card.code }}</span>
-            <span class="balance">€{{ card.currentBalance }}</span>
+            <span class="balance">€{{ card.currentBalance.toFixed(2) }}</span>
           </div>
           <div class="card-body">
             <p class="expiry">{{ 'shopping-cart.expires' | translate }}: {{ formatExpiryDate(card.expiryDate) }}</p>
@@ -96,12 +96,12 @@
   </div>
 
   <div class="cart-total">
-    <strong>{{ 'shopping-cart.total' | translate }}: €{{ totalPrice() }}</strong>
-    <div class="subtotal">{{ 'shopping-cart.subtotal' | translate }}: €{{ totalPrice() }}</div>
+    <strong>{{ 'shopping-cart.total' | translate }}: €{{ totalPrice().toFixed(2) }}</strong>
+    <div class="subtotal">{{ 'shopping-cart.subtotal' | translate }}: €{{ totalPrice().toFixed(2) }}</div>
     @if (giftcardDiscount() > 0) {
-    <div class="discount">{{ 'shopping-cart.gift-card-discount' | translate }}: -€{{ giftcardDiscount() }}</div>
+    <div class="discount">{{ 'shopping-cart.gift-card-discount' | translate }}: -€{{ giftcardDiscount().toFixed(2) }}</div>
     }
-    <strong>{{ 'shopping-cart.final-total' | translate }}: €{{ finalTotal() }}</strong>
+    <strong>{{ 'shopping-cart.final-total' | translate }}: €{{ finalTotal().toFixed(2) }}</strong>
 
     <section class="cart-action-btns">
       <button class="remove-items-btn" (click)="removeAllItemsFromCart()">
