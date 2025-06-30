@@ -49,7 +49,7 @@ export class AdminpanelProductComponent implements OnInit {
                 this.deletingProductIds.add(productId);
 
                 if (product.isGiftcard) {
-                    // For giftcards, don't check for variants
+                    
                     this.productService.deleteProductById(productId).subscribe({
                         next: () => {
                             console.log("Giftcard product deleted successfully");
