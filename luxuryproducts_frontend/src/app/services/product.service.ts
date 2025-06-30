@@ -31,13 +31,30 @@ export class ProductService {
     this.httpClient
       .get<Product>(environment.apiUrl + `/products/${id}`)
       .subscribe({
-        next: (data) => this.product.set(data),
+        next: (data) => {
+          // Ensure both giftcard and isGiftcard properties are set correctly
+          if (data.isGiftcard !== undefined) {
+            data.giftcard = data.isGiftcard;
+          } else if (data.giftcard !== undefined) {
+            data.isGiftcard = data.giftcard;
+          }
+          this.product.set(data);
+        },
         error: (err) => console.error('Error loading product:', err)
       });
   }
 
   public getProductById(id: number): Observable<Product> {
-    return this.http.get<Product>(`${this._productsEndpoint}/${id}`);
+    return this.http.get<Product>(`${this._productsEndpoint}/${id}`).pipe(
+      tap(product => {
+        // Ensure both giftcard and isGiftcard properties are set correctly
+        if (product.isGiftcard !== undefined) {
+          product.giftcard = product.isGiftcard;
+        } else if (product.giftcard !== undefined) {
+          product.isGiftcard = product.giftcard;
+        }
+      })
+    );
   }
 
   public loadProducts() {
@@ -45,7 +62,16 @@ export class ProductService {
       environment.apiUrl +'/products',
     ).subscribe({
         next: (responseData) => {
-          this.products.set(responseData);
+          // Ensure both giftcard and isGiftcard properties are set correctly
+          const processedData = responseData.map(product => {
+            if (product.isGiftcard !== undefined) {
+              product.giftcard = product.isGiftcard;
+            } else if (product.giftcard !== undefined) {
+              product.isGiftcard = product.giftcard;
+            }
+            return product;
+          });
+          this.products.set(processedData);
         }
       });
   }
@@ -55,7 +81,18 @@ export class ProductService {
       .get<Product[]>(environment.apiUrl + `/products/search?query=${query}`)
       .pipe(
         tap({
-          next: (data) => this.products.set(data),
+          next: (data) => {
+            // Ensure both giftcard and isGiftcard properties are set correctly
+            const processedData = data.map(product => {
+              if (product.isGiftcard !== undefined) {
+                product.giftcard = product.isGiftcard;
+              } else if (product.giftcard !== undefined) {
+                product.isGiftcard = product.giftcard;
+              }
+              return product;
+            });
+            this.products.set(processedData);
+          },
           error: (err) => console.error("Error loading products:", err),
         })
       );

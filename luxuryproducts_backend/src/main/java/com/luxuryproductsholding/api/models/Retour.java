@@ -77,13 +77,5 @@ public class Retour {
     public void setDateofArrival(String dateofArrival) {
         this.dateofArrival = dateofArrival;
     }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
 }
 

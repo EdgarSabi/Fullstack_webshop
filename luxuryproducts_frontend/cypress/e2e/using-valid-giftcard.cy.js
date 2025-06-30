@@ -126,7 +126,8 @@ describe("Giftcard gebruiken bij bestelling", () => {
     cy.get('[formControlName="address"]').type("Straatweg");
     cy.get('[formControlName="houseNumber"]').type("42");
     cy.get('[formControlName="postcode"]').type("1234AB");
-    cy.get('[formControlName="phoneNumber"]').type("061234567");
+    cy.get('[formControlName="phoneNumber"]').type("0612345678");
+    cy.get('[formControlName="email"]').type("user@testemail.com");
 
     cy.get("button[type=submit]").click();
   });

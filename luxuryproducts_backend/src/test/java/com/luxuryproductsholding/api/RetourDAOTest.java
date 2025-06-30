@@ -50,7 +50,6 @@ public class RetourDAOTest {
         // Arrange
         Long id = 1L;
         Retour retour = new Retour(2001L, "Charlie", "charlie@example.com", "Issue C", "2024-06-03", "2024-06-07");
-        retour.setId(id);
         when(retourRepository.findById(id)).thenReturn(Optional.of(retour));
 
         // Act

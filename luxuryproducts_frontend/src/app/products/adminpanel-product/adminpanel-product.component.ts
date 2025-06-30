@@ -6,7 +6,7 @@ import {ProductService} from "../../services/product.service";
 import {CartService} from "../../services/cart.service";
 import {RouterLink} from "@angular/router";
 import {VariantService} from "../../services/variant.service";
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import {Observable, switchMap} from "rxjs";
 import {Variant} from "../../models/variant";
 
@@ -24,6 +24,7 @@ export class AdminpanelProductComponent implements OnInit {
     @Input({required: true}) product!: Product;
     private productService= inject(ProductService);
     private variantService= inject(VariantService);
+    private translateService = inject(TranslateService);
     protected products = this.productService.getProducts();
 
     private variant!: Variant;
@@ -43,41 +44,59 @@ export class AdminpanelProductComponent implements OnInit {
             return;
         }
 
-        this.deletingProductIds.add(productId);
+        this.translateService.get('popup.confirm-delete').subscribe((confirmMessage: string) => {
+            if (confirm(confirmMessage)) {
+                this.deletingProductIds.add(productId);
 
-        this.variantService.getVariantByProductId(productId).subscribe(variant => {
-            this.variant = variant;
+                if (product.isGiftcard) {
+                    // For giftcards, don't check for variants
+                    this.productService.deleteProductById(productId).subscribe({
+                        next: () => {
+                            console.log("Giftcard product deleted successfully");
+                            this.productService.loadProducts();
+                            this.deletingProductIds.delete(productId);
+                        },
+                        error: err => {
+                            console.error("Failed to delete giftcard product", err);
+                            this.deletingProductIds.delete(productId);
+                        }
+                    });
+                } else {
+                    this.variantService.getVariantByProductId(productId).subscribe(variant => {
+                        this.variant = variant;
+                        console.log("variants: ", variant);
+                    });
 
-            console.log("variants: ", variant);
+                    if (this.variant !== undefined) {
+                        this.variantService.deleteVariantsByProduct(product).pipe(
+                            switchMap(() => this.productService.deleteProductById(productId))
+                        ).subscribe({
+                            next: () => {
+                                console.log("Product and variants deleted successfully");
+                                this.productService.loadProducts();
+                                this.deletingProductIds.delete(productId);
+                            },
+                            error: err => {
+                                console.error("Failed to delete product or variants", err)
+                                this.deletingProductIds.delete(productId);
+                            }
+                        });
+                    } else {
+                        this.productService.deleteProductById(productId).subscribe({
+                            next: () => {
+                                console.log("Product deleted successfully");
+                                this.productService.loadProducts();
+                                this.deletingProductIds.delete(productId);
+                            },
+                            error: err => {
+                                console.error("Failed to delete product", err);
+                                this.deletingProductIds.delete(productId);
+                            }
+                        });
+                    }
+                }
+            }
         });
-
-        if (this.variant !== undefined) {
-            this.variantService.deleteVariantsByProduct(product).pipe(
-                switchMap(() => this.productService.deleteProductById(productId))
-            ).subscribe({
-                next: () => {
-                    console.log("Product and variants deleted successfully");
-                    this.productService.loadProducts();
-                    this.deletingProductIds.delete(productId);
-                },
-                error: err => {
-                    console.error("Failed to delete product or variants", err)
-                    this.deletingProductIds.delete(productId);
-                }
-            });
-        } else {
-            this.productService.deleteProductById(productId).subscribe({
-                next: () => {
-                    console.log("Product deleted successfully");
-                    this.productService.loadProducts();
-                    this.deletingProductIds.delete(productId);
-                },
-                error: err => {
-                    console.error("Failed to delete product", err);
-                    this.deletingProductIds.delete(productId);
-                }
-            });
-        }
     }
 
     isDeleting(productId: number | undefined): boolean {

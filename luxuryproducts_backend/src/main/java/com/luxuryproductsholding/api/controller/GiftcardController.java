@@ -94,4 +94,5 @@ public class GiftcardController {
         Giftcard giftcard = giftcardService.createGiftcardProduct(giftcardProductDTO);
         return ResponseEntity.ok(giftcard);
     }
+
 }
