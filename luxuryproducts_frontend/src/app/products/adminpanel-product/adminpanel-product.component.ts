@@ -45,8 +45,24 @@ export class AdminpanelProductComponent implements OnInit {
 
         this.deletingProductIds.add(productId);
 
-        this.variantService.getVariantByProductId(productId).subscribe(variant => {
-            this.variant = variant;
+                if (product.isGiftcard) {
+                    
+                    this.productService.deleteProductById(productId).subscribe({
+                        next: () => {
+                            console.log("Giftcard product deleted successfully");
+                            this.productService.loadProducts();
+                            this.deletingProductIds.delete(productId);
+                        },
+                        error: err => {
+                            console.error("Failed to delete giftcard product", err);
+                            this.deletingProductIds.delete(productId);
+                        }
+                    });
+                } else {
+                    this.variantService.getVariantByProductId(productId).subscribe(variant => {
+                        this.variant = variant;
+                        console.log("variants: ", variant);
+                    });
 
             console.log("variants: ", variant);
         });
