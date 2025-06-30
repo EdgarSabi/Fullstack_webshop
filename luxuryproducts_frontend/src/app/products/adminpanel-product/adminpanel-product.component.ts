@@ -11,14 +11,14 @@ import {Observable, switchMap} from "rxjs";
 import {Variant} from "../../models/variant";
 
 @Component({
-    selector: 'app-adminpanel-product',
+  selector: 'app-adminpanel-product',
     imports: [
         ImageSliderComponent,
         AdminpanelProductCardComponent,
         RouterLink, TranslateModule
     ],
-    templateUrl: './adminpanel-product.component.html',
-    styleUrl: './adminpanel-product.component.scss'
+  templateUrl: './adminpanel-product.component.html',
+  styleUrl: './adminpanel-product.component.scss'
 })
 export class AdminpanelProductComponent implements OnInit {
     @Input({required: true}) product!: Product;
@@ -48,8 +48,8 @@ export class AdminpanelProductComponent implements OnInit {
             if (confirm(confirmMessage)) {
                 this.deletingProductIds.add(productId);
 
-                if (product.giftcard) {
-
+                if (product.isGiftcard) {
+                    
                     this.productService.deleteProductById(productId).subscribe({
                         next: () => {
                             console.log("Giftcard product deleted successfully");

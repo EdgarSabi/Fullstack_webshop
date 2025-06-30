@@ -16,20 +16,53 @@
     color: #333;
   }
 
-  .product-carousel {
-    display: flex;
-    width: 400px;
-    height: 600px;
-    justify-content: flex-start;
-    gap: 1rem;
-    margin-bottom: 1rem;
+.product-carousel {
+  display: flex;
+  flex-direction: column; /* <-- belangrijk: van rij naar kolom */
+  align-items: center;    /* centraal uitlijnen */
+  width: 400px;
+  height: auto;
+  gap: 1rem;
+  margin-bottom: 1rem;
 
-    img {
-      width:90%;
-      height: 90%;
-      object-fit: cover;
-      border-radius: 0.5rem;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  img {
+    width: 90%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+}
+
+    .back-button-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 15px;
+    margin-bottom: 15px;
+  }
+
+  .back-button {
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      background-color: #3a7bc8;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    &:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     }
   }
 
