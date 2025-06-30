@@ -38,7 +38,7 @@ public class RetourControllerTest {
                 "2024-06-10",
                 "2024-06-15"
         );
-         // using the setter for ID
+        retour.setId(id); // using the setter for ID
 
         when(retourDAO.getRetourById(id)).thenReturn(retour);
 

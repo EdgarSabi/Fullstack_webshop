@@ -1,84 +1,68 @@
+
 <article class="product-detail">
+
+
+
   <section class="product-carousel">
     <app-image-slider [images]="product()?.imageUrls || []"></app-image-slider>
-
-    <div class="back-button-container">
-      <button class="back-button" (click)="goBack()">← Go Back</button>
-    </div>
   </section>
   <section class="left-side">
-    <h2>{{ product()?.name }}</h2>
+  <h2>{{ product()?.name}}</h2>
 
-    <div class="product-info">
-      <p>
-        {{ "product-detail.description" | translate }}:
-        {{ product()?.description }}
-      </p>
-      <p>{{ "product-detail.brand" | translate }}: {{ product()?.brand }}</p>
-      <p>
-        {{ "product-detail.warranty" | translate }}: {{ product()?.warranty }}
-      </p>
-    </div>
+  <div class="product-info">
 
-    <section *ngIf="!product()?.giftcard">
-      <h4>{{ "product-detail.variants" | translate }}:</h4>
-      <br />
-      <hr />
-      <br />
+    <p>{{ 'product-detail.description' | translate }}: {{ product()?.description }}</p>
+    <p>{{ 'product-detail.brand' | translate }}: {{ product()?.brand }}</p>
+    <p>{{ 'product-detail.warranty' | translate }}: {{ product()?.warranty }}</p>
+  </div>
+
+  <section *ngIf="!product()?.giftcard">
+      <h4>{{ 'product-detail.variants' | translate }}:</h4>
+      <br>
+      <hr>
+      <br>
       <ul class="variant_list" *ngIf="product()?.variants?.length">
-        <li
-          class="variant_list_item"
-          *ngFor="let variant of product()?.variants"
-        >
-          <button
-            class="variant_button"
-            (click)="onSelectBuyVariantNow(variant)"
-          >
-            <strong>SKU:</strong> {{ variant.sku }}<br />
-            <strong>{{ "product-detail.price" | translate }}:</strong> €{{
-              variant.price
-            }}
-            {{ variant.currency }}<br />
-            <strong>{{ "product-detail.stock" | translate }}:</strong>
-            {{ variant.stock }}<br />
-            <br />
-            <strong>{{ "product-detail.attributes" | translate }}:</strong>
-            <ul class="attribute_list" *ngIf="variant.attributes">
-              <li
-                class="attribute_list_item"
-                *ngFor="let attr of variant.attributes | keyvalue"
-              >
-                {{ attr.key }}: {{ attr.value }}
-              </li>
-            </ul>
-            <br />
-            <hr />
-            <strong>{{ "product-detail.add-to-cart" | translate }}</strong>
-            <hr />
-            <br />
-          </button>
-          <br />
-        </li>
+          <li class="variant_list_item" *ngFor="let variant of product()?.variants">
+              <button class="variant_button" (click)="onSelectBuyVariantNow(variant)">
+                  <strong>SKU:</strong> {{ variant.sku }}<br>
+                  <strong>{{ 'product-detail.price' | translate }}:</strong> €{{ variant.price }} {{ variant.currency }}<br>
+                  <strong>{{ 'product-detail.stock' | translate }}:</strong> {{ variant.stock }}<br>
+                  <br>
+                  <strong>{{ 'product-detail.attributes' | translate }}:</strong>
+                  <ul class="attribute_list" *ngIf="variant.attributes">
+                      <li class="attribute_list_item" *ngFor="let attr of variant.attributes | keyvalue">
+                          {{ attr.key }}: {{ attr.value }}
+                      </li>
+                  </ul>
+                  <br>
+                  <hr>
+                  <strong>{{ 'product-detail.add-to-cart' | translate }}</strong>
+                  <hr>
+                  <br>
+              </button>
+              <br>
+          </li>
       </ul>
-      <br />
-      <hr />
-      <br />
-    </section>
+      <br>
+      <hr>
+      <br>
+  </section>
 
-    <section *ngIf="product()?.giftcard" class="prica-and-button">
-      <p>{{ "product-detail.price" | translate }}: €{{ product()?.price }}</p>
-      <button class="buy-now" (click)="onSelectBuyNow()">
-        {{ "product-detail.add-to-cart" | translate }}
-      </button>
-    </section>
+  <section *ngIf="product()?.giftcard" class="prica-and-button">
+  <p>{{ 'product-detail.price' | translate }}: €{{ product()?.price }}</p>
+    <button class="buy-now" (click)="onSelectBuyNow()">{{ 'product-detail.add-to-cart' | translate }}</button>
+  </section>
 
     <div *ngIf="product()?.giftcard" class="specifications">
-      <h3>{{ "product-detail.specifications" | translate }}</h3>
-      <ul>
-        @for(sep of product()?.productSpecifications; track sep.id) {
-        <li>{{ sep.name }} : {{ sep.value }}</li>
-        }
-      </ul>
-    </div>
+    <h3>{{ 'product-detail.specifications' | translate }}</h3>
+    <ul>
+      @for(sep of product()?.productSpecifications; track sep.id) {
+        <li>{{sep.name}} :  {{sep.value}}</li>
+      }
+
+    </ul>
+  </div>
   </section>
+
+
 </article>

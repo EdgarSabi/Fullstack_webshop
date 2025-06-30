@@ -154,8 +154,7 @@
   },
     "popup": {
     "cart-added": "toegevoegd aan winkelwagen",
-    "close": "Sluiten",
-    "confirm-delete": "Weet je zeker dat je dit product wilt verwijderen?"
+    "close": "Sluiten"
   }
 
 }

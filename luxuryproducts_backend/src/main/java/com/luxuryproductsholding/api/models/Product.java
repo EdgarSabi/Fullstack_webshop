@@ -3,7 +3,6 @@ package com.luxuryproductsholding.api.models;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
-import org.hibernate.annotations.Where;
 
 import java.util.List;
 
@@ -26,7 +25,7 @@ public class Product {
     @JsonManagedReference
     private List<ProductSpecifications> productSpecifications;
 
-    @OneToMany(mappedBy = "product", cascade = CascadeType.REMOVE)
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL)
     @JsonManagedReference
     private List<Giftcard> giftcards;
 
@@ -34,8 +33,9 @@ public class Product {
     @JsonManagedReference
     private List<Variant> variants;
 
-    private boolean isGiftcard;
 
+
+    private boolean isGiftcard;
 
 
     @OneToMany(mappedBy= "product", cascade = CascadeType.ALL, orphanRemoval = true)

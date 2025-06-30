@@ -36,7 +36,7 @@ updateGiftcardBalance(code: string, amountUsed: number): Observable<Giftcard> {
   return this.http.post<Giftcard>(`${this.giftCardUrl}/update-balance`, payload);
 }
 
-
+  
   executeGiftcardRedemption(code: string) {
     return this.http.post(`${environment.apiUrl}/giftcards/redeem`, {
       code: code,
@@ -74,5 +74,4 @@ updateGiftcardBalance(code: string, amountUsed: number): Observable<Giftcard> {
       }
     );
   }
-
 }

@@ -153,11 +153,6 @@ public class ProductDAO {
 
         Product product = productOpt.get();
 
-        // First nullify the product reference in giftcards
-        if (product.getGiftcards() != null) {
-            product.getGiftcards().forEach(giftcard -> giftcard.setProduct(null));
-        }
-
         // Clear all collections to avoid cascade issues
         if (product.getGiftcards() != null) {
             product.getGiftcards().clear();
@@ -165,19 +160,11 @@ public class ProductDAO {
             product.setGiftcards(List.of());
         }
 
-        if (!product.isGiftcard()) {
-            try {
-                if (product.getVariants() != null) {
-                    product.getVariants().clear();
-                } else {
-                    product.setVariants(List.of());
-                }
-            } catch (Exception e) {
-                // Silently ignore variant-related errors for giftcards
-                System.out.println("Ignoring variant-related error for product: " + product.getProductId());
-            }
+        if (product.getVariants() != null) {
+            product.getVariants().clear();
+        } else {
+            product.setVariants(List.of());
         }
-
 
         if (product.getProductSpecifications() != null) {
             product.getProductSpecifications().clear();
