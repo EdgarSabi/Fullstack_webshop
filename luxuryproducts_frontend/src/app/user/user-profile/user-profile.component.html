@@ -61,7 +61,7 @@
             >
             <strong
               ><span
-                >{{ "user-profile.total" | translate }}: €{{ order.totalPrice.toFixed(2) }}
+                >{{ "user-profile.total" | translate }}: €{{ order.totalPrice }}
               </span></strong
             >
           </p>
@@ -75,7 +75,7 @@
                           {{ getProductName(orderItem.productId) }}
                           {{ "user-profile.quantity" | translate }}:
                           {{ orderItem.quantity }} - {{ "user-profile.price" | translate }}:
-                          €{{ orderItem.subtotal.toFixed(2) }}
+                          €{{ orderItem.subtotal }}
                   </li>
                   }
               </ul>
@@ -87,7 +87,7 @@
             <ul class="used-giftcards">
               @for (gc of getUniqueGiftcards(order.usedGiftcards); track gc.giftcardCode) {
               <li>
-                <strong>€{{ gc.amountUsed.toFixed(2) }}</strong> {{ "user-profile.paid-with-giftcard-code" | translate }}: {{ gc.giftcardCode }}
+                <strong>€{{ gc.amountUsed }}</strong> {{ "user-profile.paid-with-giftcard-code" | translate }}: {{ gc.giftcardCode }}
               </li>
               }
             </ul>
@@ -107,8 +107,9 @@
                 {{ orderItemVariant.variant?.sku }} -
                 {{ "user-profile.quantity" | translate }}:
                 {{ orderItemVariant.quantity }} -
-                {{ "user-profile.price" | translate }}: €{{ orderItemVariant.subtotal.toFixed(2) }}
-                
+                {{ "user-profile.price" | translate }}: €{{
+                  orderItemVariant.subtotal
+                }}
               </li>
             </ul>
           </div>
@@ -143,7 +144,8 @@
                 }}</span
               >
                 <span>
-                    {{ "user-profile.current" | translate }}: €{{ card.currentBalance.toFixed(2)  }}
+                    {{ "user-profile.current" | translate }}: €
+                    {{ card.currentBalance  }}
                 </span>
             </p>
             <p class="expiry">

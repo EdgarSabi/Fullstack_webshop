@@ -5,6 +5,7 @@ import com.luxuryproductsholding.api.dao.ProductSpecificationsDAO;
 import com.luxuryproductsholding.api.dto.ProductDTO;
 import com.luxuryproductsholding.api.models.Product;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;

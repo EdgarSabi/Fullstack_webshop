@@ -91,6 +91,7 @@ public class OrderDAO {
             }
             OrderItem orderItem = new OrderItem(orderItemDTO.orderItemId, orderItemDTO.quantity, orderItemDTO.subtotal, order, product, variant, false);
 
+
             if (product.isGiftcard()) {
                 List<Giftcard> giftcards = new ArrayList<>();
                 OrderItem savedOrderItem = orderItemRepository.save(orderItem);
@@ -197,7 +198,7 @@ public class OrderDAO {
 
             }).toList();
 
-
+            // Convert UsedGiftcard entities to UsedGiftcardDTOs
             List<UsedGiftcardDTO> usedGiftcardDTOs = order.getUsedGiftcards().stream()
                     .map(usedGiftcard -> new UsedGiftcardDTO(
                             usedGiftcard.getGiftcard().getCode(),

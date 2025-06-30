@@ -18,8 +18,7 @@ public class Giftcard {
 
     private LocalDateTime expiryDate;
 
-    @ManyToOne
-    @JoinColumn(name = "product_id")
+    @ManyToOne(cascade = CascadeType.MERGE)
     @JsonBackReference
     private Product product;
 

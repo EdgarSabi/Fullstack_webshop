@@ -154,7 +154,6 @@
   },
   "popup": {
     "cart-added": "added to cart",
-    "close": "Close",
-    "confirm-delete": "Are you sure you want to remove this product?"
+    "close": "Close"
   }
 }

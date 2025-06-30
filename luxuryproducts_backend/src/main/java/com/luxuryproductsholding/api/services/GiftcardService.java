@@ -4,7 +4,6 @@ import com.luxuryproductsholding.api.dao.GiftcardRepository;
 import com.luxuryproductsholding.api.dao.ImageUrlRepository;
 import com.luxuryproductsholding.api.dao.ProductRepository;
 import com.luxuryproductsholding.api.dao.UserRepository;
-import com.luxuryproductsholding.api.dao.UsedGiftcardRepository;
 import com.luxuryproductsholding.api.dto.GiftcardDTO;
 import com.luxuryproductsholding.api.dto.GiftcardProductDTO;
 import com.luxuryproductsholding.api.dto.ImageUrlDTO;
@@ -13,14 +12,10 @@ import com.luxuryproductsholding.api.models.Giftcard;
 import com.luxuryproductsholding.api.models.ImageUrl;
 import com.luxuryproductsholding.api.models.OrderItem;
 import com.luxuryproductsholding.api.models.Product;
-import com.luxuryproductsholding.api.models.UsedGiftcard;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 import java.security.SecureRandom;
 import java.time.LocalDateTime;
-import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -33,17 +28,14 @@ public class GiftcardService {
     private final UserRepository userRepository;
     private final ProductRepository productRepository;
     private final ImageUrlRepository imageUrlRepository;
-    private final UsedGiftcardRepository usedGiftcardRepository;
 
     @Autowired
     public GiftcardService(GiftcardRepository giftcardRepository, UserRepository userRepository, 
-                          ProductRepository productRepository, ImageUrlRepository imageUrlRepository,
-                          UsedGiftcardRepository usedGiftcardRepository) {
+                          ProductRepository productRepository, ImageUrlRepository imageUrlRepository) {
         this.giftcardRepository = giftcardRepository;
         this.userRepository = userRepository;
         this.productRepository = productRepository;
         this.imageUrlRepository = imageUrlRepository;
-        this.usedGiftcardRepository = usedGiftcardRepository;
     }
 
     public Giftcard createGiftcard(Long productId, Long ownerId, double amount, OrderItem orderItem
@@ -111,8 +103,10 @@ public class GiftcardService {
         Giftcard giftCard = giftcardRepository.findByCode(code)
                 .orElseThrow(() -> new RuntimeException("Gift card not found"));
 
+        // Change owner but don't modify the balance
         changeOwner(giftCard, userId);
 
+        // Set the card user
         CustomUser user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found"));
         giftCard.setCardUser(user);
@@ -233,6 +227,12 @@ public class GiftcardService {
         );
     }
 
+    /**
+     * Creates a new gift card product and an associated gift card.
+     * 
+     * @param giftcardProductDTO The DTO containing the gift card product details
+     * @return The created gift card
+     */
     public Giftcard createGiftcardProduct(GiftcardProductDTO giftcardProductDTO) {
         // Create the product
         Product product = new Product(
@@ -246,6 +246,7 @@ public class GiftcardService {
                 true // isGiftcard = true
         );
 
+        // Save the product
         product = productRepository.save(product);
 
         // Add images if provided
@@ -283,6 +284,4 @@ public class GiftcardService {
         // Save the gift card
         return giftcardRepository.save(giftcard);
     }
-
-
 }
